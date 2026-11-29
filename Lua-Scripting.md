@@ -39,10 +39,41 @@ end)
 | `item_taken` | after a player really took an item. Count pickups here. |
 | `player_damage` / `monster_damage` | before damage lands. Return a number to change it. |
 | `player_death` / `monster_death` | after a death (`monster_death` also gets where it died) |
+| `monster_spawn` | a monster spawned while the level runs (from a script, `spawnentity` or a `target_spawner`). The map's own monsters are there before scripts start; list them with `game.monsters()`. |
+
+The monster events (`monster_damage`, `monster_death`, `monster_spawn`) all end with the monster's entity number, so you can look it up with `game.entity`.
 
 ## Functions, briefly
 
 Printing (`game.bprint`, `cprint`, `centerprint`), reading cvars and the map, a player's name, health, items, weapon, position and facing, giving and using items, and spawning things (`game.spawn(classname, x, y, z)`).
+
+Newer functions, for working with monsters and time:
+
+| Function | Does |
+|---|---|
+| `game.after(seconds, fn)` | runs `fn` once, later. `0` means the next server frame (1/60 s by default). Forgotten on a level change, not saved. Up to 1024 waiting. |
+| `game.monsters()` | entity numbers of every living monster |
+| `game.entity(n)` | a table: `classname`, `health`, `max_health`, `x`, `y`, `z`, `yaw`, `frame`, `player`, `monster`, `alive`, `enemy`. `nil` if the number isn't in use. |
+| `game.damage(n, amount)` | hurts a player or monster like lava does (armor, god mode and the damage events still count) |
+| `game.remove(n)` | removes a monster or item, no death |
+| `game.command(name, fn)` | a console command for players; `fn(player, rest_of_line)`. The game's own commands win, up to 64. |
+
+Entity numbers get reused. Once a monster is removed or its body fades, its number can belong to something else, so look it up again rather than keeping it around.
+
+A small example: every 10 seconds, the monster with the most health gets a little more.
+
+```lua
+local function buff()
+    local best, most = 0, 0
+    for _, n in ipairs(game.monsters()) do
+        local m = game.entity(n)
+        if m.health > most then best, most = n, m.health end
+    end
+    if best > 0 then game.bprint(game.entity(best).classname .. " is getting stronger\n") end
+    game.after(10, buff)
+end
+game.on("level_start", function() game.after(10, buff) end)
+```
 
 `game.state(name)` gives you a table that lasts across level changes and is kept in save games. It holds numbers, strings, booleans and tables, up to 1 MB, and is read back as plain data (no code runs when it loads).
 

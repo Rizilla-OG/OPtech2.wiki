@@ -53,6 +53,8 @@ Each folder in the stack can have `defs/<folder>.items`, written in blocks like 
 
 Weapons take their numbers from the same files: `damage`, `kick`, `pellets`, `spread_h`, `spread_v`, `speed`, `radius_damage`, `damage_radius`. The ten stock weapons and hand grenades read them; anything you leave out keeps the stock value. Quad damage still multiplies. A new weapon made with `"base"` fires like its base, with its own numbers.
 
+`fire_rate` sets how fast any weapon fires, in percent of stock (10 to 400). It speeds up the whole firing animation, so a Machinegun at `200` fires 20 bullets a second and eats ammo twice as fast; raising and lowering the weapon stay at stock speed. At `sv_tickrate 10` a weapon can't beat one shot per server frame, so the Machinegun, Chaingun and HyperBlaster can't go faster there.
+
 ## Monster definitions
 
 `defs/<folder>.monsters` changes stock monsters or adds new ones based on them:
@@ -66,8 +68,19 @@ Weapons take their numbers from the same files: `damage`, `kick`, `pellets`, `sp
 | `scale` | drawn size, 0.1 to 10 (looks only; its box in the world stays) |
 | `damage_percent` | how hard its attacks hit, in percent |
 | `drop_height` | how far it'll drop off a ledge when following a path, 0-256 (see [[Monster Navigation]]) |
+| `speed_percent` | how fast it does everything, 10 to 400: walking, running, attacks, flinches |
+| `aggression` | how eager it is to attack, in percent of stock, 0 to 1000; `0` never attacks |
+| `pain_delay` | seconds before it can flinch again after a flinch, 0 to 60 (stock is about 3) |
 
 A new monster spawns as its base and keeps its own classname.
+
+Notes on the behaviour fields:
+
+- `speed_percent` runs the animation faster or slower. The monster still moves the same distance per animation frame, so a faster animation means faster walking too. At `sv_tickrate 10` nothing goes faster than stock, because the animation can't step more than once per server frame.
+- `aggression` changes the dice roll a monster makes every tenth of a second to decide whether to attack now. Up close, stock monsters always attack; with `aggression` under 100 they roll there too, so `0` really means never. The Mutant, Gekk, Arachnid and Cyborg use their own attack code and ignore it. The Medic and Parasite listen except for healing and draining.
+- `pain_delay` only changes how soon the next flinch can come. Whether a hit causes a flinch at all is still up to the monster (the Tank ignores small hits). On nightmare skill monsters wait 5 seconds unless `pain_delay` says otherwise.
+
+These fields are kept in save games.
 
 ## Material definitions
 
