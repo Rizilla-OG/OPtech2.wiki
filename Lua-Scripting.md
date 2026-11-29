@@ -56,6 +56,9 @@ Newer functions, for working with monsters and time:
 | `game.entity(n)` | a table: `classname`, `health`, `max_health`, `x`, `y`, `z`, `yaw`, `frame`, `player`, `monster`, `alive`, `enemy`. `nil` if the number isn't in use. |
 | `game.damage(n, amount)` | hurts a player or monster like lava does (armor, god mode and the damage events still count) |
 | `game.remove(n)` | removes a monster or item, no death |
+| `game.find(classname)` | entity numbers of every entity of that class |
+| `game.set_frame(n, frame)` | sets an entity's animation frame |
+| `game.set_layer(n, frame, weight)` | a second animation on a skeletal model, weight 0 to 1 (see [[Animation]]) |
 | `game.command(name, fn)` | a console command for players; `fn(player, rest_of_line)`. The game's own commands win, up to 64. |
 
 Entity numbers get reused. Once a monster is removed or its body fades, its number can belong to something else, so look it up again rather than keeping it around.

@@ -13,6 +13,8 @@ They're how the [[Health Bars]] know a monster's health, and how a flare lights 
 | `health` | int16 | live monsters | current health, 0 when dead |
 | `max_health` | int16 | live monsters | full health |
 | `light` | int32 | anything | a light the client adds on the entity (see below) |
+| `layer_frame` | int16 | anything with a skeletal model | the frame of its second animation (see [[Animation]]) |
+| `layer_weight` | uint8 | same | how much of that animation shows, 0 to 100 percent; 0 = none |
 
 `health` and `max_health` are set every frame for live monsters (`G_UpdateNetFields` in `src/game/g_extension.c`) and cleared for everything else.
 

@@ -26,7 +26,7 @@ Quake II `.pak` and zip files (`.pk3`, `.pk2`, `.pkz`, and the re-release's `.kp
 | Format | Notes |
 |---|---|
 | MD2 | stock Quake II |
-| IQM (v2) | **the project's standard animated format.** Skeleton, blend weights and animations are baked into frames when loaded; each IQM animation becomes a frame group named after it. An `.iqm` next to a stock model of the same name replaces it. Little-endian systems only. |
+| IQM (v2) | **the project's standard animated format.** Keeps its skeleton and blend weights, so it's skinned from its bones while drawing (`r_skeletalanimation 1`) and can take animation layers; every frame is also baked, for `r_skeletalanimation 0`. Each IQM animation becomes a frame group named after it. See [[Animation]]. An `.iqm` next to a stock model of the same name replaces it. Little-endian systems only. |
 | MD5, MDR and others | from upstream |
 
 Every format shares one limit: **2048 vertices and 4096 triangles per model**.

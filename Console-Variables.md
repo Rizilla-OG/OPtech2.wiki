@@ -52,6 +52,7 @@ These aren't cvars. They're given with a `-`, only at startup.
 | `cl_wheel_slowtime` | `0.1` | A | **new** How fast the game runs while a wheel is open, single player only. `0.1` is a tenth of normal speed. Your mouse and the drawing keep their normal speed. |
 | `cl_smoothmovers` | `1` | A | **new** At tick rates above 10, monsters and your gun still change their animation every 0.1 s. This spreads each change out so they move smoothly every frame. `0` shows the raw steps. |
 | `cl_predict_movers` | `1` | | **new** Your client predicts lifts and moving platforms too, so standing on a lift doesn't jitter. |
+| `cl_showanimevents` | `0` | | **new** Prints every animation frame event as it fires: entity, frame and what it did. For checking `.anim` files. See [[Animation]]. |
 | `cl_shownav` | `0` | | **new** Draws the monster navigation mesh in single player. `1` the small mesh, `2` the medium one, `3` the large one. See [[Monster Navigation]]. |
 | `cl_cgame` | `""` | | **new** Load the client game (HUD) from this file instead of the game folder's library. For testing. |
 | `cl_cgame_entities` | `1` | | **new** `1`: the game library draws entities and your gun ([[Effects Library]]). `0`: the engine draws them, for comparing. |
