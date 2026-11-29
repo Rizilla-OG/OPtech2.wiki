@@ -38,6 +38,10 @@ Things that don't work yet, work oddly, or have a limit you might run into. The 
 - **The mission pack weapons** aren't on the classic paks unless you have the mission packs; `give all` skips them (see [[Classic vs Re-release Data]]).
 - The flare gun looks like a big tube held low. That's id's own unfinished 1997 model, the same on both data sets, not a bug.
 - A platform crash once seen on mgu2m1 has never come back. If it does, the crash report will catch it (see below).
+- **Physics props collide with a box that doesn't turn.** Quake's movement only knows upright boxes, so a barrel lying on its side blocks a bit more than it looks: its box grows to fit it as it tips. See [[Physics]].
+- **Gibs and loose debris don't block anything.** You walk and shoot through them like before; they get shoved instead.
+- **Rigid bodies aren't in save games.** The entities are; loading gives each one a fresh body where it lies, at rest.
+- **Gibs fall to the floor below a door or lift that's removed** (a `func_explosive` wall). Doors, lifts and trains themselves are solid in the physics world.
 
 ## Network and demos
 

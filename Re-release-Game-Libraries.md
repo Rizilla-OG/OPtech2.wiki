@@ -40,6 +40,7 @@ The bridge checks itself against id's headers: the check `rr-layout` compares 29
 - Looping sound volume and falloff from `target_speaker`.
 - Per-player entities in coop (an item one player took stays for the others).
 - Choosing a returning coop player's old slot (`ClientChooseSlot`).
+- **OpenTech2's extensions**, for a re-release library that asks for them. The engine looks for an exported `OPtech2_GetExtension` in every game library it loads, re-release ones included, and hands over the server extension (pathfinding, and since version 4 the [[Physics]] world). The physics calls take plain numbers, not the game's structures, so re-release games can use them as they are. The Steam engine never asks, so the same library runs unchanged there. See [[Game Library Extensions]].
 
 ## Not yet
 
@@ -59,4 +60,6 @@ If the client can't read a message, it prints the commands before it and the pac
 
 ## q2arpg
 
-q2arpg runs unchanged, built for Linux from a snapshot of its source with the same build wrapper. Its HUD, XP, saves and loads all work. Its files written by relative path (like `q2rpg/loot_stats.csv`) land in your user folder, because game libraries run with the user folder as their working directory. The check `q2arpg` plays it (it skips when the snapshot isn't there).
+q2arpg runs unchanged, built for Linux from a snapshot of its source with the same build wrapper. Its HUD, XP, saves and loads all work.
+
+Its next version (on its `optech2-physics` branch, not released yet) asks for the physics extension: on OpenTech2 its gibs, debris and all its loot (guns, shields, grenade mods, relics, class mods, chest ammo) become rigid bodies that tumble out and lie where they land, guns on their side, instead of hovering and spinning. On the Steam engine it plays exactly as before. Its files written by relative path (like `q2rpg/loot_stats.csv`) land in your user folder, because game libraries run with the user folder as their working directory. The check `q2arpg` plays it (it skips when the snapshot isn't there).

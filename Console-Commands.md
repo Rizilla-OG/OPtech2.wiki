@@ -287,6 +287,7 @@ Use the cvar `timedemo 1` before `demomap` to benchmark: it plays as fast as it 
 | `cl_netstats` | **new** connection totals: messages split and put back together, pieces lost |
 | `cl_configcounts` | **new** how many model and sound configstrings arrived and loaded |
 | `nav_info` | **new** the state of the navigation meshes |
+| `physics` | **new** what's in the physics world: loose bodies (and how many are awake), players and monsters, doors and lifts, brush models built (see [[Physics]]) |
 | `nav_path x1 y1 z1 x2 y2 z2 [medium\|large]` | **new** draw a path (magenta) |
 | `nav_rebuild` | **new** build the navigation mesh again |
 | `rr_edicts [classname]` | **new** a re-release game's entities with health and position |

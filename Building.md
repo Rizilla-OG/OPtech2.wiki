@@ -33,6 +33,21 @@ On Windows the user folder is `Documents\OpenTech2`.
 
 Both CMake and the Makefile are kept working. A new source file goes in **both**: the file lists in `CMakeLists.txt` and the object lists in `Makefile`.
 
+Jolt Physics is the exception: its ~150 source files are found by folder (`file(GLOB_RECURSE ...)` into a static library `optech2_jolt` in CMake, `find` into `JOLT_OBJS_` in the Makefile), so a Jolt update is a matter of replacing the folder.
+
+## Bundled libraries
+
+Included unchanged in the source tree, never reformatted, and left out of the code scans:
+
+| Library | Where | License | For |
+|---|---|---|---|
+| Jolt Physics 5.7.0 | `src/common/physics/jolt` | MIT | rigid bodies (see [[Physics]]) |
+| Recast/Detour 1.6.0 | `src/common/nav/recast` | zlib | navigation meshes (see [[Monster Navigation]]) |
+| Lua 5.4 | `src/game/lua` | MIT | scripts (see [[Lua Scripting]]) |
+| miniz, stb, glad, volk, pl_mpeg, minimp3, HandmadeMath | various | public domain / MIT | files, images, GL/Vulkan loading, video, MP3, math |
+
+Release packages carry Jolt's license as `misc/docs/LICENSE-Jolt.txt`.
+
 ## Code style
 
 - C in id's style: tabs, Allman braces, the return type on its own line (`.clang-format`). The pre-commit hook formats only the lines you changed.
@@ -41,7 +56,7 @@ Both CMake and the Makefile are kept working. A new source file goes in **both**
 
 ## CI
 
-Every push to `main` builds Linux (x86_64 and aarch64), Windows (MinGW and MSVC) and macOS, and runs CodeQL and cppcheck. Results in bundled libraries (Recast/Detour, Lua, stb and others) are filtered out, so the alerts are about our own code. Coverity only runs when started by hand.
+Every push to `main` builds Linux (x86_64 and aarch64), Windows (MinGW and MSVC) and macOS, and runs CodeQL and cppcheck. Results in bundled libraries (Jolt, Recast/Detour, Lua, stb and others) are filtered out, so the alerts are about our own code. Coverity only runs when started by hand.
 
 ## Map tools
 

@@ -35,6 +35,10 @@ Every format shares one limit: **2048 vertices and 4096 triangles per model**.
 
 `misc_model` with spawnflag 1 (ANIMATE) loops `count` frames starting at `frame`, `wait` seconds per frame (0.1 by default).
 
+A model can have a `.anim` file next to it (`models/foo/tris.anim` for `models/foo/tris.iqm`) with frame events (sounds and footsteps on frames, any model) and, for skeletal models, the joint where a second animation layer starts. See [[Animation]].
+
+`misc_physics_prop` places a loose object with any model, a `size`, `mass` and optional `health`, which tumbles, gets pushed, shot and blown around; exploding barrels (`misc_explobox`) behave the same way. See [[Physics]].
+
 `python3 tools/install_test_content.py` installs an IQM showcase map, `optech2_iqm`, with still and looping models. `--extra model.iqm` adds your own.
 
 ## Textures
