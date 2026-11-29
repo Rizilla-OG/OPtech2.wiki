@@ -69,7 +69,7 @@ local function buff()
         local m = game.entity(n)
         if m.health > most then best, most = n, m.health end
     end
-    if best > 0 then game.bprint(game.entity(best).classname .. " is getting stronger\n") end
+    if best > 0 then game.bprint(game.entity(best).classname .. " is the toughest one left\n") end
     game.after(10, buff)
 end
 game.on("level_start", function() game.after(10, buff) end)
