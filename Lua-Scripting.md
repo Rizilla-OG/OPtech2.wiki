@@ -60,7 +60,7 @@ Newer functions, for working with monsters and time:
 
 Entity numbers get reused. Once a monster is removed or its body fades, its number can belong to something else, so look it up again rather than keeping it around.
 
-A small example: every 10 seconds, the monster with the most health gets a little more.
+A small example: every 10 seconds, everyone is told which monster has the most health left.
 
 ```lua
 local function buff()
