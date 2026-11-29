@@ -12,11 +12,39 @@ The plan picked a **hybrid** on 2026-11-20:
 |---|---|
 | players (so movement and prediction feel exactly like Quake II) | gibs and severed heads |
 | monsters | debris from exploding walls, barrels, crates |
-| doors, lifts, trains, projectiles | |
+| projectiles | exploding barrels (`misc_explobox`) |
+| | `misc_physics_prop`: anything a mapper places |
 
-Players and monsters still take part: each one is a moving box in the physics world, so whatever loose body is in their way gets shoved at their speed. They don't feel the gibs back, they walk through them like before.
+Players, monsters, doors, lifts and trains still take part:
 
-Ragdolls and pushable crates are on the list for later in M2.
+- each player and monster is a moving box in the physics world, so whatever loose body is in their way gets shoved at their speed. They walk through gibs like before (gibs are too small to block anything).
+- every brush entity (doors, lifts, trains, rotating things, `func_wall`) is a moving solid built from its own brushes. Lifts carry what's on them, doors push things out of the way, a rotating door sweeps them.
+
+Ragdolls are on the list for later.
+
+## Props
+
+Props are the solid ones: you bump into them, stand on them, and push them.
+
+- **Exploding barrels** (`misc_explobox`, mass 400) tip over, roll, slide when you walk into them and get blown around, and still explode the same way when shot. With `g_physics 0` they're the stock barrels you shove along the floor.
+- **`misc_physics_prop`** is for mappers (and scripts): a loose object with any model.
+
+| Key | Meaning |
+|---|---|
+| `model` | its model (needed) |
+| `size` | its box, full size, `"x y z"`; the origin is the middle of the box's bottom, like a barrel's. Default `32 32 32`. |
+| `mass` | default 100; a player is 200, a barrel 400 |
+| `health` | it breaks into debris after this much damage. Without it, it can't break: shots just push it. |
+| `skinnum` | its skin |
+
+From Lua: `game.spawn("misc_physics_prop", x, y, z, {model = "models/objects/barrels/tris.md2", mass = 50})`.
+
+How they behave:
+
+- **Walking into one** shoves it the way you face, at walking pace (160 units per second) if it's no heavier than you, slower if it is: a barrel goes at half that. Monsters shove at their own speed.
+- **Shots and blasts** move heavy things less than light ones, by the square root of the weight difference, so a 400 barrel still hops when a rocket lands next to it.
+- **Collision**: Quake's movement only knows boxes that don't turn, so you collide with a box that grows to fit the prop as it tips over. A barrel lying on its side is a bit wider to walk around than it looks.
+- **Doors and trains** don't get blocked by props any more (they used to crush a barrel in the way): the door's solid in the physics world pushes the prop instead.
 
 ## Turning it off
 
@@ -24,7 +52,7 @@ Ragdolls and pushable crates are on the list for later in M2.
 
 ## What it does, in detail
 
-- **When a map loads**, the engine turns every solid brush of the world (walls, floors, windows) into one big triangle mesh for Jolt. The console says how many: `Physics: 19807 world triangles` for base1. Doors and lifts aren't in it yet, so gibs fall through a closed door's space if one is closed after they land (rare).
+- **When a map loads**, the engine turns every solid brush of the world (walls, floors, windows) into one big triangle mesh for Jolt. The console says how many: `Physics: 19807 world triangles` for base1. Each door, lift and train gets its own mesh the first frame it's seen, moved with it every frame after.
 - **Every server frame** (60 a second by default), before the game runs, the engine moves every player's and monster's box to where they are and steps the world one frame. The game then copies each body's place and turn onto its entity.
 - **Gibs** are boxes 6 units wide, the head and gear 12, debris 8. Flesh barely bounces (0.1), metal and debris more (0.4, 0.3). Friction keeps them from sliding forever.
 - **Explosions** push every body in their blast radius outward and a little up, harder near the middle (5 units per second per point of damage, up to 900). Never down: pushing something into the floor sent it through the map in testing.
