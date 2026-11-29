@@ -6,8 +6,6 @@ That's done by [Jolt Physics](https://github.com/jrouwe/JoltPhysics) (v5.7.0, MI
 
 ## What uses it and what doesn't
 
-The plan picked a **hybrid** on 2026-11-20:
-
 | Moves the Quake II way | Rigid bodies (Jolt) |
 |---|---|
 | players (so movement and prediction feel exactly like Quake II) | gibs and severed heads |
