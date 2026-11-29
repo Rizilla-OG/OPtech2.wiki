@@ -21,8 +21,8 @@ Each table starts with a `version` number. When the engine and the game disagree
 | Name | Version | Who calls it | What it's for |
 |---|---|---|---|
 | `optech2_pmove` | 1 | client | the game's own player movement, so prediction stays right when a mod changes movement |
-| `optech2_fx` | 10 | client | client effects drawn by the game library: temp entities, muzzle flashes, trails, events, entity models, the view weapon, lights, health bars. See [[Effects Library]]. |
-| `optech2_server` | 3 | server | engine services for the game: pathfinding (`GetPathToGoal`, `GetPathToGoalSized`) and `LocalSound` (a sound only one player hears) |
+| `optech2_fx` | 11 | client | client effects drawn by the game library: temp entities, muzzle flashes, trails, events, entity models, the view weapon, lights, health bars, animation layers and frame events. See [[Effects Library]] and [[Animation]]. |
+| `optech2_server` | 4 | server | engine services for the game: pathfinding (`GetPathToGoal`, `GetPathToGoalSized`), `LocalSound` (a sound only one player hears) and rigid body physics (see [[Physics]]) |
 | `optech2_netfields` | 1 | server | the game's own entity fields sent to clients. See [[Net Fields]]. |
 
 ### `optech2_pmove`
@@ -48,6 +48,14 @@ The engine hands the game an import table through `SetImport` when the game load
 | `GetPathToGoal` | 1 | a walking path on the navigation mesh, the re-release's way: start, goal, flags and move distance in; a return code, the next two points, path length and corners out (`optech2_path.h`) |
 | `GetPathToGoalSized` | 2 | the same for a monster of a given half width and height; the engine uses the smallest mesh it fits |
 | `LocalSound` | 3 | a sound only this player hears, at full volume wherever they are (the compass beep) |
+| `PhysAddBox` | 4 | a loose box body: middle, angles, half size, mass, speed, turn speed, bounce, friction in; its body number out (0: none) |
+| `PhysRemove` | 4 | takes a body out |
+| `PhysGetState` | 4 | where a body is, its angles and speed, and whether it sleeps; false once it's gone |
+| `PhysImpulse` | 4 | a push (mass times speed) at a point, or its middle |
+| `PhysRadialPush` | 4 | pushes every body near a point outwards (an explosion) |
+| `PhysBodyCount` | 4 | how many bodies there are |
+
+The engine steps the physics world each server frame before calling the game, with every player and monster pushing bodies. Details on [[Physics]].
 
 If the server extension doesn't connect, our game falls back to 10 Hz with the server (it used to run six times slow).
 

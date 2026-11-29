@@ -82,6 +82,7 @@ These aren't cvars. They're given with a `-`, only at startup.
 
 | Cvar | Default | Flags | What it does |
 |---|---|---|---|
+| `g_physics` | `1` | A | **new** Gibs and debris are rigid bodies that tumble, bounce, settle and get pushed around. `0` gives the stock gibs. See [[Physics]]. |
 | `g_monster_nav` | `1` | | **new** Monsters find their way with the navigation mesh. `0` stock chasing only. `2` also logs lift rides, drops, jumps, climbs and teleports. `3` also draws each monster's path (single player). |
 | `g_classic_balance` | `0` | A | **new** `1` uses the 1997 damage and health numbers instead of the re-release's (railgun 150 instead of 125, and so on). Health changes take effect on the next map. |
 | `g_skip_cameras` | `0` | A | **new** `1` lets you skip every camera scene with any button, not only the ones the map marks as skippable. |
