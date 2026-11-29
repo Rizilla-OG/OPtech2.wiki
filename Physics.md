@@ -66,7 +66,7 @@ How they behave:
 
 - Up to 4096 bodies at once. More gibs than that keep the stock movement.
 - Bodies don't block players, monsters or shots: a gib on the floor is still something you walk through.
-- Re-release game libraries (q2arpg and other re-release mods) have their own gib code and don't use it.
+- Re-release game libraries (id's own and re-release mods) have their own gib code, so they use physics only if they ask for it (see [[Re-release Game Libraries]]). id's game doesn't. q2arpg's next version does: its gibs, debris and all its loot become rigid bodies on OpenTech2, and it plays as before on the Steam engine.
 
 ## For programmers
 
