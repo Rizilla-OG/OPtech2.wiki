@@ -4,6 +4,10 @@ Gibs, heads and debris are real objects in OpenTech2. They tumble when they fly,
 
 That's done by [Jolt Physics](https://github.com/jrouwe/JoltPhysics) (v5.7.0, MIT license), bundled with the engine.
 
+![Gibs from two soldiers scattered on base1's floor around a pair of exploding barrels, one gib resting on top of a barrel](images/physics_gibs_props.png)
+
+*Two soldiers' worth of gibs where they came to rest, one of them on top of a barrel.*
+
 ## What uses it and what doesn't
 
 | Moves the Quake II way | Rigid bodies (Jolt) |
@@ -65,6 +69,10 @@ How they behave:
 - Up to 4096 bodies at once. More gibs than that keep the stock movement.
 - Bodies don't block players, monsters or shots: a gib on the floor is still something you walk through.
 - Re-release game libraries (id's own and re-release mods) have their own gib code, so they use physics only if they ask for it (see [[Re-release Game Libraries]]). id's game doesn't. q2arpg's next version does: its gibs, debris and all its loot become rigid bodies on OpenTech2, and it plays as before on the Steam engine.
+
+![Three guns from q2arpg lying on their sides on the floor, rarity beams rising from them](images/physics_q2arpg_loot.png)
+
+*q2arpg's loot on OpenTech2: dropped guns tumble out and lie on their sides, instead of hovering and spinning.*
 
 ## Coming later
 
