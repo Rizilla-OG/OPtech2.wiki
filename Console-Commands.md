@@ -276,6 +276,8 @@ Use the cvar `timedemo 1` before `demomap` to benchmark: it plays as fast as it 
 | `dir <pattern>` | list files: `dir maps/*.bsp` |
 | `link <from> <to>` | make one path read from another |
 | `savemap` | save the current map's file to `maps/<checksum>.bsp` |
+| `materials` | **new** list every surface material (see [[Materials]]) |
+| `material` | **new** name the texture and material of the surface in front of you |
 
 ## Information and debugging
 

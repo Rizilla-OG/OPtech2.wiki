@@ -23,7 +23,7 @@ Re-release maps' `target_speaker`s carry a volume and a falloff for their loop (
 
 ## Footsteps
 
-With the re-release data, step sounds depend on the floor: `player/steps/<material>N.wav`, only versions that exist (most materials have 4 or 5). The engine and the game library share one lookup. With the classic data you get the stock footsteps.
+Step sounds depend on the floor's material: each material names its step sounds, and the versions that exist are used (up to 8). With the re-release data every texture already has a material. With the classic data you get the stock footsteps, unless a materials file gives textures a material. See [[Materials]].
 
 ## Music
 

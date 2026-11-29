@@ -37,7 +37,7 @@ Most checks run with `fixedtime 16667`: every frame moves the engine's clock on 
 | Movement and timing | `pmove`, `lift`, `tickrate`, `damage` |
 | Saves | `savegame` (save, load in the same game and in a fresh one, compare every entity) |
 | Network | `multiplayer`, `coop`, `network`, `packet-split`, `net-fields` |
-| Mods | `test-mod`, `mod-stack`, `scripts`, `item-defs`, `weapon-defs`, `monster-defs` |
+| Mods | `test-mod`, `mod-stack`, `scripts`, `item-defs`, `weapon-defs`, `monster-defs`, `materials` |
 | Monsters | `clear-shot`, `dodging`, `monster-attacks` |
 | Navigation | `navigation`, `monster-nav`, `ledge-drops`, `jumps`, `leaps`, `ladders`, `lifts` |
 | Re-release | `rr-game`, `rr-saves`, `rr-prediction`, `rr-hud`, `rr-debugdraw`, `rr-paths`, `rr-demos`, `rr-layout`, `q2arpg` |

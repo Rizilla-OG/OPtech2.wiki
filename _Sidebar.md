@@ -19,6 +19,7 @@
 - [[Monster AI]]
 - [[Monster Navigation]]
 - [[Maps Models and Limits]]
+- [[Materials]]
 - [[Sound and Video]]
 - [[Re-release Game Libraries]]
 

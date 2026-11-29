@@ -69,6 +69,10 @@ Weapons take their numbers from the same files: `damage`, `kick`, `pellets`, `sp
 
 A new monster spawns as its base and keeps its own classname.
 
+## Material definitions
+
+`defs/<folder>.materials` says what each texture is made of and which footstep sounds it makes. See [[Materials]].
+
 ## Saves and changed items
 
 Saves don't break when a mod adds or removes items. Game and level saves end with a table of item classnames, and loading maps the saved item numbers to the current ones: inventories, the weapon in hand, items lying in the level. An item the game no longer has is dropped with a message. A weapon in hand that's gone becomes the Blaster.

@@ -233,6 +233,7 @@ These are sent to the server as your player info.
 | `timegraph`, `debuggraph` | `0` | | Draw frame time / debug graphs. |
 | `graphheight`, `graphscale`, `graphshift` | `32`, `1`, `0` | | Size, scale and offset of those graphs. |
 | `cin_force43` | `1` | A | Show videos at 4:3 whatever your screen's shape. |
+| `cl_splash` | `1` | A | **new** Show the OpenTech2 logo splash on a plain start (about 3 s, any key skips it). `0` turns it off. |
 | `cl_skipHud` | `0` | A | `1` hides the HUD (re-release HUD). |
 | `cl_notifytime` | `5` | A | How long kill feed and chat lines stay, in seconds (re-release HUD). |
 | `scr_maxlines` | `4` | A | How many kill feed and chat lines show at once (re-release HUD). |

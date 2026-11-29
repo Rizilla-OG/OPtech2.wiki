@@ -68,6 +68,7 @@ Re-release mods (a folder with `game_x64.so` / `game_x64.dll`) run too: see [[Re
 
 ## First things worth knowing
 
+- On a plain start you see the OpenTech2 logo for about 3 seconds before the demo loop. Any key skips it; `cl_splash 0` turns it off.
 - The server runs at **60 Hz** by default, not 10. `sv_tickrate 10` before starting a map gives stock timing. See [[Tick Rate]].
 - The console is a modern see-through panel by default. `con_style 0` gives the classic picture.
 - Menus use the re-release look on re-release data and the classic look on classic data (`ui_menustyle -1`). `ui_menustyle 0` forces classic, `1` forces the re-release look.
