@@ -9,30 +9,38 @@ Project page: https://rizilla-og.github.io/OPtech2/
 ## Pages
 
 **Playing**
-- [[Getting Started]]: installing, pointing the engine at your data, the user folder
-- [[Classic vs Re-release Data]]: what changes with each data set, model swaps, items that need the re-release paks
-- [[Console Variables]]: every OpenTech2 cvar, its default and what it does
-- [[Console Commands]]: every OpenTech2 command
-- [[Health Bars]]: monster health bars over the HUD
+- [[Getting Started]]
+- [[Classic vs Re-release Data]]
+- [[Console Variables]]
+- [[Console Commands]]
+- [[Weapon and Powerup Wheels]]
+- [[Health Bars]]
+- [[Re-release Features]]
+- [[Quake II 64]]
+- [[Saves]]
 
 **How it works**
-- [[Tick Rate]]: the 60 Hz server and what still runs at 10 Hz
-- [[Networking]]: protocol 2027, packet splitting, rate limiting, net stats
-- [[Net Fields]]: game-defined fields in every entity's network state
-- [[Monster Navigation]]: navigation meshes, lifts, ledge drops, jumps, ladders, teleporters
-- [[Re-release Game Libraries]]: running id's 2023 game DLL and mods built on it (q2arpg)
+- [[Tick Rate]]
+- [[Prediction]]
+- [[Networking]]
+- [[Net Fields]]
+- [[Monster AI]]
+- [[Monster Navigation]]
+- [[Maps Models and Limits]]
+- [[Sound and Video]]
+- [[Re-release Game Libraries]]
 
 **Modding**
-- [[Game Library Extensions]]: `OPtech2_GetExtension` and every extension table
-- [[Effects Library]]: the client effects that live in the game library (fx extension, version 10)
-- [[Mod Folders and Definitions]]: `fs_mods`, item, weapon and monster definitions
-- [[Lua Scripting]]: gameplay scripts and the sandbox
-- [[Data Menus]]: menus as text files with Lua
+- [[Game Library Extensions]]
+- [[Effects Library]]
+- [[Mod Folders and Definitions]]
+- [[Lua Scripting]]
+- [[Data Menus]]
 
 **Development**
-- [[Building]]: Linux, Windows cross-build, CI
-- [[Testing]]: `run_all.py`, the fixed clock, each check
-- [[Known Quirks]]: open bugs and limits worth knowing about
+- [[Building]]
+- [[Testing]]
+- [[Known Quirks]]
 
 ## Milestones
 

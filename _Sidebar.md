@@ -5,13 +5,21 @@
 - [[Classic vs Re-release Data]]
 - [[Console Variables]]
 - [[Console Commands]]
+- [[Weapon and Powerup Wheels]]
 - [[Health Bars]]
+- [[Re-release Features]]
+- [[Quake II 64]]
+- [[Saves]]
 
 **How it works**
 - [[Tick Rate]]
+- [[Prediction]]
 - [[Networking]]
 - [[Net Fields]]
+- [[Monster AI]]
 - [[Monster Navigation]]
+- [[Maps Models and Limits]]
+- [[Sound and Video]]
 - [[Re-release Game Libraries]]
 
 **Modding**

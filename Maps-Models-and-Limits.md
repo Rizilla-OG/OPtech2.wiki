@@ -1,0 +1,81 @@
+# Maps, models and limits
+
+## Map formats
+
+OpenTech2 loads Quake II maps and Quake III maps:
+
+| Format | Notes |
+|---|---|
+| IBSP 38 | the stock Quake II format |
+| QBSP / XBSP | extended Quake II maps (bigger limits), as ericw-tools writes with `-qbism` |
+| BSPX | extra lumps, like decoupled lightmaps (a lightmap scale separate from the texture scale; GL3 draws them) |
+| IBSP 46 | Quake III maps |
+
+Quake 1, Hexen 2, Half-Life, Daikatana, SiN, Heretic II, Kingpin and Doom maps were removed.
+
+A `maps/<map>.ent` file replaces a map's entities (`sv_entfile 1`, the default). It can be any size.
+
+Maps with more than 256 areas fail with a clear message (more would overflow the network's area bits).
+
+## Pack files
+
+Quake II `.pak` and zip files (`.pk3`, `.pk2`, `.pkz`, and the re-release's `.kpf`). Other games' pack formats were removed.
+
+## Models
+
+| Format | Notes |
+|---|---|
+| MD2 | stock Quake II |
+| IQM (v2) | **the project's standard animated format.** Skeleton, blend weights and animations are baked into frames when loaded; each IQM animation becomes a frame group named after it. An `.iqm` next to a stock model of the same name replaces it. Little-endian systems only. |
+| MD5, MDR and others | from upstream |
+
+Every format shares one limit: **2048 vertices and 4096 triangles per model**.
+
+`gun_model` takes a full path with extension (`gun_model models/mygun.iqm`) as well as the old short form.
+
+`misc_model` with spawnflag 1 (ANIMATE) loops `count` frames starting at `frame`, `wait` seconds per frame (0.1 by default).
+
+`python3 tools/install_test_content.py` installs an IQM showcase map, `optech2_iqm`, with still and looping models. `--extra model.iqm` adds your own.
+
+## Textures
+
+True-color textures (PNG, TGA, JPG) load at their own size; no `.wal` file needed. Tested up to 4096x4096. The software renderer squeezes them into the 256-color palette, so colors it doesn't have (like bright magenta) come out wrong.
+
+## Limits
+
+| Limit | Stock | OpenTech2 |
+|---|---|---|
+| entities in a level (`MAX_EDICTS`, `maxentities`) | 1024 / 2048 | 8192 |
+| entities in one client frame | 256 (not enforced) | 1024, enforced (the nearest are sent) |
+| client entity buffer | 1024 | 16384 |
+| images (HUD pictures, icons) per map | 256 | 2048 |
+| brush models per map | `MAX_MAP_*` bounds | as many as the model configstrings allow |
+| render entities | 512 | 4096 |
+| particles | 4096 | 16384 |
+| dynamic lights | 32 | 128 (Vulkan: 32) |
+| explosions, beams, lasers | 64 each | 256 each |
+| sustained effects | 32 | 128 |
+| sound channels | 32 | 128 |
+| queued sounds | 128 | 512 |
+| player stats sent | 32 | 64 |
+| mods in the mods list | 32 | no limit |
+| `.ent` override size | lump size + 256 KB | any size |
+| players walking beyond ±4096 units | no | yes (tested on a 12288-unit hall) |
+
+## Speed with many entities
+
+- Doors, lifts and other pushers only test entities near their move, not every entity.
+- The server's area tree splits down to 256-unit cells, 8 levels deep (was always 4).
+- On the stress map (3800 entities) a server frame takes 0.85 ms idle and 3 ms in a 300-soldier fight at 60 Hz, at about 550-700 fps.
+
+## Test maps
+
+Scripts in `tests/maps/` write and compile test maps with ericw-tools:
+
+| Script | Map |
+|---|---|
+| `make_limits_map.py` | a 12288-unit hall with 320 brush models and 300 sound speakers, plus a shadow room (`--luxel N` for decoupled lightmaps) |
+| `make_stress_map.py` | a 6144-unit room: 3000 items, 500 spinning pillars, 300 soldiers (`--soldiers N`) |
+| `make_nav_map.py`, `make_lift_map.py`, `make_plat_map.py`, `make_ledge_map.py`, `make_jump_map.py`, `make_leap_map.py`, `make_ladder_map.py`, `make_cover_map.py` | navigation and AI tests |
+
+`python3 tools/install_test_content.py` builds them and copies them into your game folder; then `map optech2_limits`, `map optech2_stress` or `map optech2_iqm`.
