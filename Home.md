@@ -57,9 +57,7 @@ Project page: https://rizilla-og.github.io/OPtech2/
 
 ## By the numbers
 
-How much OpenTech2 has added to Yamagi Quake II Remaster since the fork on 2026-11-20. Counted with `python3 tools/code_stats.py` in the engine repo (lines git sees as added and removed since upstream commit `511b7b0e2`), and brought up to date as features land.
-
-As of 2026-11-29 (branch `m2-physics`):
+How much OpenTech2 has added to Yamagi Quake II Remaster since the fork. Counted with `python3 tools/code_stats.py` in the engine repo (lines git sees as added and removed since upstream commit `511b7b0e2`), and brought up to date as features land.
 
 | What | Lines added | Lines removed | Files |
 |---|---|---|---|
@@ -70,5 +68,5 @@ As of 2026-11-29 (branch `m2-physics`):
 | Bundled libraries (Jolt, Recast/Detour, Lua) | 162,542 | 0 | 649 |
 | Everything | 236,301 | 7,500 | 1,084 |
 
-The bundled libraries are other people's code, included unchanged (see [[Building]]). Leaving them out, OpenTech2 is about 64,000 lines of new code, tests and docs in nine days. This wiki isn't counted.
+The bundled libraries are other people's code, included unchanged (see [[Building]]). Leaving them out, OpenTech2 is about 64,000 lines of new code, tests and docs. This wiki isn't counted.
 
