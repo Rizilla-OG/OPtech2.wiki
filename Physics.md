@@ -68,6 +68,12 @@ How they behave:
 - Bodies don't block players, monsters or shots: a gib on the floor is still something you walk through.
 - Re-release game libraries (id's own and re-release mods) have their own gib code, so they use physics only if they ask for it (see [[Re-release Game Libraries]]). id's game doesn't. q2arpg's next version does: its gibs, debris and all its loot become rigid bodies on OpenTech2, and it plays as before on the Steam engine.
 
+## Coming later
+
+- **The mission packs in our own game:** The Reckoning's acid gibs and a player's own head still fly the stock way.
+- **The re-release base game and its expansions** (The Reckoning, Ground Zero, Call of the Machine, Quake II 64 on re-release data): id's game library for them comes with the Steam version and can't be changed, so physics there needs our own build of id's open game source with the same small hook q2arpg uses.
+- **Other mods:** any game library can ask for physics (see [[Re-release Game Libraries]]); a ready-made header and a how-to for modders are planned.
+
 ## For programmers
 
 The engine side is `src/common/physics/physics.cpp` behind the C functions in `src/common/header/physics.h`. Quake units are divided by 32 going in (Jolt's margins are tuned for metres), so a player is 1.75 m tall; gravity is `sv_gravity` scaled the same way. Three layers: the world (static), loose bodies, and movers (kinematic boxes moved with `MoveKinematic`, or placed when they jumped more than 64 units in a frame, which is a teleport).
