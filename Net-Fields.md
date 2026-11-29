@@ -1,0 +1,81 @@
+# Net fields
+
+In stock Quake II, the server sends every entity to the client as a fixed set of fields: position, angles, model, frame, a few effect flags. If a mod wanted the client to know something else, say a monster's health, there was nowhere to put it.
+
+Net fields fix that. **The game library names some fields of its own entities, and the engine sends them to clients** along with the normal entity state, only when they change. The client side of the game library then reads them by name.
+
+They're how the [[Health Bars]] know a monster's health, and how a flare lights up a room.
+
+## What our game sends
+
+| Field | Type | Set on | Meaning |
+|---|---|---|---|
+| `health` | int16 | live monsters | current health, 0 when dead |
+| `max_health` | int16 | live monsters | full health |
+| `light` | int32 | anything | a light the client adds on the entity (see below) |
+
+`health` and `max_health` are set every frame for live monsters (`G_UpdateNetFields` in `src/game/g_extension.c`) and cleared for everything else.
+
+### The `light` field
+
+One number holds a whole light:
+
+| Bits | Holds |
+|---|---|
+| 24-31 | radius / 8 (so 8 to 2040 units) |
+| 16-23 | red, 0-255 |
+| 8-15 | green |
+| 0-7 | blue |
+
+Game code makes one with `NetLight(radius, red, green, blue)` (colors 0 to 1) and puts it in `ent->net.light`. The effects library adds a light there every frame, with a little flicker, as long as the field isn't 0. The flare gun uses `NetLight(320, 0.6, 1.0, 0.5)`.
+
+Net fields aren't kept in save games, so set them where they get set again after a load (a think function, for example). The flare sets its light on every think.
+
+## Adding your own (game side)
+
+1. Add the member to `edict_net_t` in `src/game/header/local.h`.
+2. Add a line to the `netfields` table in `src/game/g_extension.c`: its name, type and offset in the edict.
+
+```c
+static const optech2_netfield_t netfields[] = {
+	{"health", OPTECH2_NETFIELD_INT16, offsetof(edict_t, net.health)},
+	{"max_health", OPTECH2_NETFIELD_INT16, offsetof(edict_t, net.max_health)},
+	{"light", OPTECH2_NETFIELD_INT32, offsetof(edict_t, net.light)},
+};
+```
+
+Types: `INT8`, `INT16`, `INT32` and `FLOAT`. A game can have **at most 16** (`OPTECH2_MAX_NETFIELDS` in `shared.h`).
+
+The table goes to the engine through the `optech2_netfields` extension (see [[Game Library Extensions]]). The engine checks it right after the game's `Init`.
+
+## Reading them (client side)
+
+In the game library's client code ([[Effects Library]]):
+
+```c
+int field = fxi->NetFieldIndex("health");   // -1 if this server doesn't have it
+optech2_netvalue_t now, before;
+if (field >= 0 && fxi->EntityNetField(entnum, field, &now, &before))
+	/* now.i is the value in this frame, before.i in the previous one */;
+```
+
+Look the index up again now and then (our code does it once a second). A new server or map can bring a different list.
+
+## How they travel
+
+- When a client connects (and at the start of a demo) the server sends the list of names and types once, after the server data (`svc_netfields`).
+- Each frame, as the server builds an entity's state, it copies the field values in. Changed ones go in the entity delta under bit `U_NETFIELDS`, as zigzag varints, so small numbers take a byte or two.
+- Only on protocol 2027. A stock or re-release client never sees them.
+- They're in client demos and server demos too.
+
+## Seeing them
+
+`netfields` in the console lists the fields the server sent. `netfields all` prints every entity in view that has any field set:
+
+```
+netfield entity 50 health 0 max_health 0 light 681181055
+```
+
+(681181055 is 0x2899FF7F: radius 40 × 8 = 320, color 99 FF 7F.)
+
+The check `net-fields` lists the fields, shoots a Supertank and checks its health went down, fires a flare and checks its light, and plays the demo back to see the values again.

@@ -1,0 +1,50 @@
+# Building
+
+## Linux
+
+You need CMake, a C and C++ compiler (the HUD code is C++20 and the navigation library is C++), SDL3, and optionally OpenAL, FFmpeg (for videos), curl and Vulkan headers.
+
+```sh
+git clone https://github.com/Rizilla-OG/OPtech2.git
+cd OPtech2
+cmake --workflow --preset default
+```
+
+That one command configures, builds and copies everything into place.
+
+| Where | What |
+|---|---|
+| `build/` | the CMake build folder (use this for `cmake --build build`) |
+| `build/release/` | what you run: `OpenTech2`, `OpenTech2-server`, the renderers, `baseq2/` (game library, menus, fonts, `yq2.cfg`) |
+
+Run it with `build/release/OpenTech2 -datadir <your Quake II folder>` (see [[Getting Started]]).
+
+The Vulkan renderer is built by default (`VK_RENDERER` in the preset). FFmpeg videos (`.ogv`, `.mpg`, `.avi`) are on when FFmpeg is found.
+
+## Windows
+
+CI builds Windows with both MinGW and MSVC, and the release zips come from those CI builds.
+
+To build locally on Linux, cross-compile with MinGW using the Makefile on a clean export of the tree (`git archive`). `game.dll` is linked fully static, so its C++ runtime and winpthread are inside it. To test under Wine, copy `libwinpthread`, `libgcc` and `libstdc++` DLLs from `/usr/x86_64-w64-mingw32` next to the executable.
+
+On Windows the user folder is `Documents\OpenTech2`.
+
+## Two build systems
+
+Both CMake and the Makefile are kept working. A new source file goes in **both**: the file lists in `CMakeLists.txt` and the object lists in `Makefile`.
+
+## Code style
+
+- C in id's style: tabs, Allman braces, the return type on its own line (`.clang-format`). The pre-commit hook formats only the lines you changed.
+- Comments on OpenTech2 changes start with `optech2:`, so they stand out from upstream code.
+- Every change gets a line in `CHANGES.md`. See `CONTRIBUTING.md`.
+
+## CI
+
+Every push to `main` builds Linux (x86_64 and aarch64), Windows (MinGW and MSVC) and macOS, and runs CodeQL and cppcheck. Results in bundled libraries (Recast/Detour, Lua, stb and others) are filtered out, so the alerts are about our own code. Coverity only runs when started by hand.
+
+## Map tools
+
+The test maps need ericw-tools 2.x. `python3 tools/get_ericw_tools.py` downloads the tested release (2.0.0-alpha11, sha256 checked) into `build/tools/ericw-tools/`, where the map scripts look by default.
+
+`python3 tools/install_test_content.py` builds the test maps and the IQM test model and copies them into your game folder (only `maps/optech2_*` and `models/optech2/`; your configs and saves aren't touched), then prints the commands to play them.

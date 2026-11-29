@@ -1,0 +1,62 @@
+# Re-release game libraries
+
+The 2023 re-release changed the game library API a lot (game API 2023, client game API 2022). OpenTech2 can load those libraries as they are: id's own stock game built from [quake2-rerelease-dll](https://github.com/id-Software/quake2-rerelease-dll), and mods built on it, like q2arpg.
+
+## How to run one
+
+Put the library in a game folder as **`game_x64.so`** (Linux) or **`game_x64.dll`** (Windows), instead of the usual `game.so`. The engine notices the name and loads it through the re-release bridge. The client side (HUD, movement prediction) comes from the same file.
+
+```sh
+./OpenTech2 -datadir ".../Quake 2/rerelease" +set game rrstock
+```
+
+`tools/rerelease/stock_game` builds id's stock game for Linux out of the source tree; it also takes a mod's sources and version file.
+
+Folders with a loadable game library show up in the mods menu even without a pak.
+
+## How it works
+
+The re-release's game code expects a different engine. A bridge (`src/server/sv_game_rr.c`) sits between them:
+
+- it keeps engine copies of the game's entities, for linking, collision and snapshots,
+- maps configstrings between the re-release's layout and ours, both ways,
+- converts player state, commands, entity flags and effects,
+- sends localized prints as `svc_locprint`,
+- lets players and projectiles block only the traces that ask for them.
+
+The bridge checks itself against id's headers: the check `rr-layout` compares 299 struct sizes and offsets.
+
+## What works
+
+- Playing, saving and loading. Saves use the game's own JSON format (`WriteGameJson` and friends) in the usual save folders, and the game's `CanSave` is asked first. Saves load while the player is dead.
+- Level changes: a level you leave is kept and comes back as you left it.
+- `autosave` and `restart_level`, and "Restart level" at the top of the load menu.
+- Movement prediction with the library's own movement code, so client and server agree exactly (no prediction misses).
+- The HUD, kill feed, chat (`say` / `say_team` work; the server answers them itself, because id's library leaves chat to Steam's lobby system), center prints, the scoreboard and player tags.
+- Weapon and powerup wheels, with slow motion and gamepad.
+- Compass trail arrows and points of interest, damage direction indicators, hit markers.
+- Debug drawing (`Draw_Line`, `_Bounds`, world text and the rest), single player and listen servers. With id's game, `g_debug_monster_kills 1` boxes the monsters left to kill.
+- Pathfinding from our navigation mesh (see [[Monster Navigation]]).
+- Looping sound volume and falloff from `target_speaker`.
+- Per-player entities in coop (an item one player took stays for the others).
+- Choosing a returning coop player's old slot (`ClientChooseSlot`).
+
+## Not yet
+
+- Bots (planned for M5; they need engine-side AI).
+- Health bars and other [[Net Fields]]: the re-release's game doesn't define any.
+
+## Debugging
+
+| Command / cvar | Does |
+|---|---|
+| `sv_rr_msglog 1` | logs every message the game sends |
+| `sv_rr_pathlog 1` | logs every path request and answer |
+| `rr_edicts [classname]` | lists the game's entities with health and position |
+| `cl_showmiss 2` | prints each axis of a prediction miss |
+
+If the client can't read a message, it prints the commands before it and the packet's bytes. The server logs that message even without `sv_rr_msglog`, naming the game function that wrote it.
+
+## q2arpg
+
+q2arpg runs unchanged, built for Linux from a snapshot of its source with the same build wrapper. Its HUD, XP, saves and loads all work. Its files written by relative path (like `q2rpg/loot_stats.csv`) land in your user folder, because game libraries run with the user folder as their working directory. The check `q2arpg` plays it (it skips when the snapshot isn't there).

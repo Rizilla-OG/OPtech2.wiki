@@ -1,0 +1,74 @@
+# Game library extensions
+
+A Quake II game library (`game.so` / `game.dll`) talks to the engine through two fixed tables: `game_import_t` (what the engine offers) and `game_export_t` (what the game offers). Changing those tables breaks every mod ever built. So OpenTech2 keeps them as they are and adds everything new through **extensions** instead.
+
+The idea is simple. A game library that wants OpenTech2's extras exports one more function:
+
+```c
+void *OPtech2_GetExtension(const char *name);
+```
+
+The engine calls it with a name. The game returns a pointer to a table for that name, or `NULL` if it doesn't know it. A game library without the function, like a mission pack or a stock mod, runs exactly as before and just doesn't get the extras.
+
+Our game's side lives in `src/game/g_extension.c`. All the tables are in `src/common/header/optech2_ext.h`, with a comment on every field.
+
+## Versions
+
+Each table starts with a `version` number. When the engine and the game disagree on the version, the engine prints why and falls back to its own code for that part. When we add something to a table we bump its version, so an old game library never gets handed a field it doesn't know.
+
+## The extensions
+
+| Name | Version | Who calls it | What it's for |
+|---|---|---|---|
+| `optech2_pmove` | 1 | client | the game's own player movement, so prediction stays right when a mod changes movement |
+| `optech2_fx` | 10 | client | client effects drawn by the game library: temp entities, muzzle flashes, trails, events, entity models, the view weapon, lights, health bars. See [[Effects Library]]. |
+| `optech2_server` | 3 | server | engine services for the game: pathfinding (`GetPathToGoal`, `GetPathToGoalSized`) and `LocalSound` (a sound only one player hears) |
+| `optech2_netfields` | 1 | server | the game's own entity fields sent to clients. See [[Net Fields]]. |
+
+### `optech2_pmove`
+
+```c
+typedef struct {
+	int version;      /* OPTECH2_PMOVE_EXT_VERSION */
+	int pmove_size;   /* sizeof(pmove_t) the game was built with */
+	void (*PmoveEx)(pmove_t *pmove, int *origin);
+} optech2_pmove_ext_t;
+```
+
+Player movement is game code in OpenTech2. The shared movement code (`src/common/shared/pmove.c`) is compiled into the game library, the server runs the game's copy, and the client predicts with the game's copy too. If a mod makes jumping twice as high, prediction follows it, with no jitter. If the version or the struct size doesn't match, the client uses the engine's own copy and says so.
+
+`pmove_t` carries `airaccelerate` itself (it used to be an engine global).
+
+### `optech2_server`
+
+The engine hands the game an import table through `SetImport` when the game loads, and `NULL` when it unloads.
+
+| Call | Since | Does |
+|---|---|---|
+| `GetPathToGoal` | 1 | a walking path on the navigation mesh, the re-release's way: start, goal, flags and move distance in; a return code, the next two points, path length and corners out (`optech2_path.h`) |
+| `GetPathToGoalSized` | 2 | the same for a monster of a given half width and height; the engine uses the smallest mesh it fits |
+| `LocalSound` | 3 | a sound only this player hears, at full volume wherever they are (the compass beep) |
+
+If the server extension doesn't connect, our game falls back to 10 Hz with the server (it used to run six times slow).
+
+### `optech2_netfields`
+
+```c
+typedef struct {
+	int version;
+	int count;
+	const optech2_netfield_t *fields;  /* name, type, offset in the game's edict_t */
+} optech2_netfields_ext_t;
+```
+
+Read once, right after the game's `Init`. See [[Net Fields]].
+
+## The client game module
+
+Separate from these extensions, the client also looks for **`GetCGameAPI`** in the game library: the re-release's client game API (2022). Our game library has one, built from id's own re-release HUD code (`src/game/rerelease/`, C++20). It draws the HUD, layouts, inventory, center prints, the kill feed and chat, and now [[Health Bars]].
+
+Without a client game module the engine's built-in HUD draws as before. `cl_cgame <path>` loads a module from another file, for testing.
+
+## Writing your own game library
+
+Start from `src/game/`. It already exports `GetGameAPI`, `GetCGameAPI` and `OPtech2_GetExtension`. The test mod in `mods/testmod/` shows a new weapon with its own client effect (temp entity 201, a double helix), built with no engine change at all; the check `test-mod` builds it and makes sure no engine source was touched.

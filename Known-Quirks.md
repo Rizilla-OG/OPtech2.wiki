@@ -1,0 +1,75 @@
+# Known quirks
+
+Things that don't work yet, work oddly, or have a limit you might run into. The developers' own list is [`TODO.md`](https://github.com/Rizilla-OG/OPtech2/blob/main/TODO.md) in the repo.
+
+## Renderers
+
+**Vulkan**
+- Slow on big maps: it's held back by the CPU. Call of the Machine's mgu2m1 runs at about 16 fps. Being fixed in M3.
+- A flat brown rectangle sometimes flickers in the lower right of the screen.
+- Only the first 32 dynamic lights are used (the GL and software renderers use 128).
+
+**OpenGL 1**
+- Screenshots come out black.
+
+**OpenGL 3 / 4**
+- Every texture is treated as having alpha, even solid ones. Nothing looks wrong, but it costs a little speed.
+- The TrueType console text looks blocky in GL4 at small window sizes (around 800x600 with `con_textscale 0.8`).
+
+**Software renderer**
+- True-color (PNG/TGA) textures are squeezed into the 256-color palette, so colors it doesn't have (bright magenta, for example) come out wrong.
+- TGA skins on models have a drawing bug.
+
+**All renderers**
+- Models are limited to 2048 vertices and 4096 triangles, whatever the format (MD2, IQM and the rest).
+- IQM models load on little-endian systems only (every PC and Mac today).
+- Re-release HUD pictures with partial transparency draw solid.
+
+## Screenshots
+
+- `screenshot png` taken less than a second apart at 2560x1440 can drop shots (writing the PNG takes that long).
+- With GL3, a 2560x1440 window can render at 3200x1800 on some desktops (display scaling). Resize the window if screenshots come out the wrong size.
+
+## Game
+
+- **Health bars sit a little high** over big monsters. The engine only knows a monster's size in 8-unit steps, rounded up. At HUD scale 1 they're 2 pixels tall.
+- **Monster hearing** stays at a 0.6 s window for now. A narrower one breaks hearing at 60 Hz.
+- **Monster navigation** doesn't use trains or doors as lifts yet, and leaves out some narrow spots from re-release `.nav` files.
+- **The mission pack weapons** aren't on the classic paks unless you have the mission packs; `give all` skips them (see [[Classic vs Re-release Data]]).
+- The flare gun looks like a big tube held low. That's id's own unfinished 1997 model, the same on both data sets, not a bug.
+- A platform crash once seen on mgu2m1 has never come back. If it does, the crash report will catch it (see below).
+
+## Network and demos
+
+- **Server demos** (`serverrecord`) don't play back in the client: their frames carry no player state. This is the same upstream. Client demos (`record`) work.
+- Downloading from a remote server has no automated check yet.
+- The `light` and `health` [[Net Fields]] only reach OpenTech2 clients on protocol 2027.
+
+## Prediction
+
+- Jumping on a moving lift can miss a tick around takeoff and landing.
+- With re-release game libraries, being hit in combat can give 3-7 unit prediction misses for a few frames.
+
+## Console
+
+- `delay` holds at most 128 commands at once.
+
+## Re-release game libraries
+
+- No bots yet (they need engine-side AI; planned for M5).
+
+## Platform
+
+- The `cl_perf` overlay's system stats are Linux only, and its GPU stats need an AMD card (amdgpu).
+
+## When something crashes
+
+A fatal error or a crash writes a report to `crashes/crash-<date>-<time>.txt` in your user folder (`~/.local/share/OpenTech2/`, or `Documents\OpenTech2\` on Windows). It holds:
+
+- the reason and message,
+- a backtrace as module + offset (`addr2line -f -C -e <module> <offset>` turns one into a function and line),
+- the map, game, renderer and tick rate,
+- the command line,
+- the last 16 KB of console output, kept in memory, so it's there even with the log file off.
+
+On Windows the error box names the report. Please attach it to a bug report.

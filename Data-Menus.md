@@ -1,0 +1,63 @@
+# Data menus
+
+Every menu in OpenTech2 is a text file, with an optional Lua script for anything that needs logic. A mod changes a menu by shipping its own copy of the file, with no C and no rebuild.
+
+The full reference (every page key, item key, condition, Lua function and command) is in the repo: [`mods/MENUS.md`](https://github.com/Rizilla-OG/OPtech2/blob/main/mods/MENUS.md).
+
+## Where they live
+
+- The stock pages ship in `baseq2/menus/` (copied there from `stuff/menus/` on every build).
+- A page is `menus/<name>.menu`, in the game folder or any mod folder. The topmost folder's copy wins.
+- A page named like a stock menu replaces it everywhere it opens from: `menus/options.menu` replaces `menu_options`, whether you get there from ESC's main menu or from another menu's link.
+- `menu <name>` opens a page. `menu_builtin <name>` opens the old C menu anyway. The C menus are all still in the engine, as a fallback.
+
+Every stock menu has a data page: main, single player, multiplayer, options, video, game and HUD options, key bindings (four pages), gamepad, sticks and gyro, load and save, join server, start server, address book, player setup, mods, level select, download options, deathmatch flags, credits and quit.
+
+## What a page looks like
+
+Pages use the same `"key" "value"` blocks as map entities and the definition files:
+
+```
+{
+"title" "Game"
+}
+{
+"type" "slider"
+"label" "mouse speed"
+"cvar" "sensitivity"
+"min" "1"
+"max" "20"
+}
+{
+"type" "action"
+"label" "video options"
+"command" "menu video"
+}
+```
+
+Item types: `slider`, `choice`, `toggle`, `action`, `field`, `bind`, `label`, `space`, and `list` (filled by a Lua function).
+
+## Lua on a page
+
+A page can come with `menus/<name>.lua`. It runs every time the page opens, in its own environment, inside the same sandbox as gameplay scripts but with tighter limits: 1,000,000 instructions per call and 16 MB.
+
+- `"type" "list" "source" "fn"`: `fn()` returns the entries (`label`, `command`, `status`, `action = function`, or a `type` to make a real slider, choice and so on).
+- `"lua" "fn"` on an action runs `fn()` when it's picked.
+- `"if" "lua:fn"` shows the item only when `fn()` says so.
+- The page key `"open" "fn"` runs before the items are built; `"keys" "fn"` gets asked about each key press first.
+
+A script error or endless loop is reported and the page carries on.
+
+## The two looks
+
+| `ui_menustyle` | Look |
+|---|---|
+| `-1` (default) | follows the data: re-release look on re-release data, classic on classic |
+| `0` | classic: the 1997 pictures and bitmap font |
+| `1` | re-release look: a dark panel with an amber edge, 14-unit rows, a bar on the selected row, labels left and values right, TrueType text |
+
+In the re-release look the mouse works everywhere: hovering selects, clicking picks (a click on a slider's bar sets that value), the right button goes back and the wheel scrolls. The stock C menus are drawn in that look too.
+
+## For checks
+
+`presskey <key>` and `menu_pointer <x> <y>` (both need `developer 1`) press a key or place the mouse pointer as if you did, so automated checks can drive menus. The check `data-menus` compares each data page with the stock one pixel for pixel and works through saving, binding and the like.
