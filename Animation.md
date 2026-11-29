@@ -9,7 +9,7 @@ Quake II models change frame ten times a second, and the client slides between t
 - `r_skeletalanimation 1` (default): the renderer moves the bones and bends the mesh around them every frame you see. Turns between frames are blended as rotations, so arms swing instead of shrinking through the middle.
 - `r_skeletalanimation 0`: every frame was baked into a plain mesh when the model loaded, and the renderer slides between those like an MD2.
 
-IQM models used to load the second way only: the loader baked the frames and threw the bones away. Since 2026-11-29 they keep their skeleton.
+IQM models load both ways: they keep their skeleton, and every frame is also baked for `r_skeletalanimation 0`.
 
 Plain MD2 models have no bones. Layers do nothing on them; frame events work.
 
