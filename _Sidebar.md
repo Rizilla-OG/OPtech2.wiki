@@ -23,6 +23,7 @@
 - [[Physics]]
 - [[Materials]]
 - [[Sound and Video]]
+- [[Text and Languages]]
 - [[Re-release Game Libraries]]
 
 **Modding**

@@ -31,6 +31,7 @@ Project page: https://rizilla-og.github.io/OPtech2/
 - [[Physics]]
 - [[Materials]]
 - [[Sound and Video]]
+- [[Text and Languages]]
 - [[Re-release Game Libraries]]
 
 **Modding**
@@ -53,7 +54,7 @@ Project page: https://rizilla-og.github.io/OPtech2/
 |---|---|
 | M0: fork, rename, build | done |
 | M1: limits, tick rate, networking, saves, IQM | done |
-| M2: game code owns the client (HUD, effects, movement), re-release parity, navigation, data menus, Lua, net fields, materials, behaviour definitions, animation layers, physics, the in-game editor (live editing, modder tools, box volumes), the TrenchBroom loop | nearly done (23 of 25 tasks; left: scalable Unicode text, achievements) |
+| M2: game code owns the client (HUD, effects, movement), re-release parity, navigation, data menus, Lua, net fields, materials, behaviour definitions, animation layers, physics, the in-game editor (live editing, modder tools, box volumes), the TrenchBroom loop, scalable Unicode text and languages | nearly done (24 of 25 tasks; left: achievements) |
 | M3: multi-threaded renderer (OpenGL on its own thread), the Vulkan renderer's speed on big maps | next |
 | M4: materials, per-pixel lights, shadow maps, a light editor | later |
 | M5: sound occlusion and reverb, large outdoor spaces, hot reload, a Blender pipeline, re-release bots | later |
@@ -64,12 +65,12 @@ How much OpenTech2 has added to Yamagi Quake II Remaster since the fork. Counted
 
 | What | Lines added | Lines removed | Files |
 |---|---|---|---|
-| Our C/C++ engine and game code | 54,377 | 7,070 | 256 |
+| Our C/C++ engine and game code | 55,549 | 7,574 | 258 |
 | Re-release client game code, brought in and adapted | 8,005 | 0 | 11 |
-| Tests and tools | 13,504 | 0 | 88 |
-| Docs in the repo (CHANGES, mods/*.md, README) | 3,888 | 379 | 21 |
+| Tests and tools | 13,667 | 0 | 89 |
+| Docs in the repo (CHANGES, mods/*.md, README) | 3,919 | 379 | 21 |
 | Bundled libraries (Jolt, Recast/Detour, Lua, Dear ImGui) | 233,730 | 0 | 662 |
-| Everything | 322,557 | 7,646 | 1,119 |
+| Everything | 323,991 | 8,150 | 1,123 |
 
-The bundled libraries are other people's code, included unchanged (see [[Building]]). Leaving them out, OpenTech2 is about 80,000 lines of new code, tests and docs. This wiki isn't counted.
+The bundled libraries are other people's code, included unchanged (see [[Building]]). Leaving them out, OpenTech2 is about 81,000 lines of new code, tests and docs. This wiki isn't counted.
 

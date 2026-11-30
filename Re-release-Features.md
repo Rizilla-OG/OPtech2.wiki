@@ -42,7 +42,7 @@ The re-release's numbers are used where they differ from 1997: railgun 125 damag
 - **Level changes**: flag 16 (no end of unit screen) and 64 (leave at once) are followed.
 - **Items bob** with `g_itemsbobeffect 1`.
 - **The HUD hides** in intermissions on Quake II 64 levels and in deathmatch, and there's no crosshair or wheel while you're frozen (camera scenes, intermissions).
-- **Localized text**: with the re-release data, map messages and the HUD use its localization file (`Q2Game.kpf`). `language` picks the language.
+- **Localized text**: with the re-release data, map messages, the HUD and the menus' translated items use its localization files (`Q2Game.kpf`). **Options → language** picks one of its six languages and switches at once; Japanese and Korean text draws with the re-release's own fonts. See [[Text and Languages]].
 - **Episodes**: with the re-release data, the new game menu lists its episodes (Quake II, Call of the Machine, The Reckoning, Ground Zero, Quake II 64) and starts each with its own intro.
 - **Default keys** follow the re-release's own `default.cfg` (see [[Getting Started]]).
 - **Weapon and powerup wheels**: see [[Weapon and Powerup Wheels]].

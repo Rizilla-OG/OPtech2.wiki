@@ -64,7 +64,8 @@ These aren't cvars. They're given with a `-`, only at startup.
 | `con_style` | `1` | A | **new** `1` the modern console: a dark see-through panel with an accent line. `0` the classic console picture. |
 | `con_alpha` | `0.82` | A | **new** How solid the modern console is, from `0` (invisible) to `1` (solid). |
 | `con_textscale` | `0.8` | A | **new** Console text size, compared with the menus. |
-| `r_ttffont` | `Hack-Regular` | A | **new** The TrueType font for the console and HUD text, from `baseq2/fonts/`. `""` uses the old bitmap font. If the font isn't found, Hack is used. |
+| `r_ttffont` | `Hack-Regular` | A | **new** The first font for all text (console, HUD, menus), from `fonts/` in any game folder (`.ttf` or `.otf`). Text is drawn at its on-screen size, so it's sharp at any scale. `""` uses the old bitmap font (ASCII only). If the font isn't found, Hack is used. See [[Text and Languages]]. |
+| `r_ttffont_fallback` | `NotoSans-Bold;NotoSansJP-Regular;NotoSansKR-Regular` | A | **new** Fonts, separated by `;`, that draw the characters the first font lacks, in order. The defaults come with the re-release data (Japanese, Korean, many symbols). Takes effect on `vid_restart`. |
 | `ui_menustyle` | `-1` | A | **new** Menu look. `-1` follows the data (re-release look on re-release data, classic on classic), `0` classic, `1` re-release. See [[Data Menus]]. |
 
 ### Server and network
@@ -123,7 +124,7 @@ These aren't cvars. They're given with a `-`, only at startup.
 | `cddir` | `""` | N | An old second data folder (the CD). |
 | `game` | `""` | L S | The mod folder in use. Empty means `baseq2`. |
 | `fs_debug` | `0` | | `1` prints every file the game looks for and where it found it. |
-| `language` | `english` | A | Language for re-release texts. Needs `Q2Game.kpf` (the re-release data). |
+| `language` | `english` | A | Language for re-release texts (`localization/loc_<language>.txt`): english, french, german, italian, russian, spanish with the re-release data. **Options → language** sets it and switches at once; from the console, follow it with `menu_language`. See [[Text and Languages]]. |
 | `maptype` | `0` | A | Kept from upstream for reading surface flags; OpenTech2 only loads Quake II and Quake III maps, so leave it at `0`. |
 | `map_noareas` | `0` | | `1` ignores a map's areas, so doors no longer block what you can see. For checking maps. |
 | `paused` | `0` | | Whether the game is paused (set by `pause`). |

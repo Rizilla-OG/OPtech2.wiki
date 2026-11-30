@@ -34,6 +34,7 @@ Most checks run with `fixedtime 16667`: every frame moves the engine's clock on 
 |---|---|
 | Drawing | `screenshots`, `screenshots-vk` (window; compared with references), `textures`, `iqm-models`, `big-maps`, `limits-map`, `stress-map` |
 | Client game and effects | `cgame`, `cgame-entities` (game library drawing vs engine drawing, pixel for pixel), `health-bars`, `data-menus`, `crash-report` |
+| Text | `unicode-text` (typing and editing UTF-8 in the console and chat, the printed text whole, Japanese drawn through the fallback font and the language switch on the re-release data) |
 | Movement and timing | `pmove`, `lift`, `tickrate`, `damage` |
 | Saves | `savegame` (save, load in the same game and in a fresh one, compare every entity) |
 | Network | `multiplayer`, `coop`, `network`, `packet-split`, `net-fields` |

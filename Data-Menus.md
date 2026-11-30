@@ -60,4 +60,4 @@ In the re-release look the mouse works everywhere: hovering selects, clicking pi
 
 ## For checks
 
-`presskey <key>` and `menu_pointer <x> <y>` (both need `developer 1`) press a key or place the mouse pointer as if you did, so automated checks can drive menus. The check `data-menus` compares each data page with the stock one pixel for pixel and works through saving, binding and the like.
+`presskey <key>`, `typetext <text>` and `menu_pointer <x> <y>` (all need `developer 1`) press a key or place the mouse pointer as if you did, so automated checks can drive menus. The check `data-menus` compares each data page with the stock one pixel for pixel and works through saving, binding and the like.

@@ -232,8 +232,10 @@ Use the cvar `timedemo 1` before `demomap` to benchmark: it plays as fast as it 
 | `menu_newgame <skill>`, `menu_episode <n>`, `menu_pickstart` | **new** single player starts, for data pages |
 | `menu_beginserver`, `menu_searchservers`, `menu_setmod` | **new** multiplayer and mods, for data pages |
 | `menu_deletesave`, `menu_joypreset`, `menu_calibrategyro`, `menu_oggenable`, `menu_console` | **new** things only C could do, for data pages to call |
+| `menu_language` | **new** the game's text and the open menus switch to the `language` cvar's translation |
 | `menu_pointer <x> <y>` | **new** (developer) put the menu pointer somewhere |
 | `presskey <key>` | **new** (developer) press a key as if typed |
+| `typetext <text>` | **new** (developer) type text as the keyboard or an input method would, UTF-8 included |
 | `playermodels` | list the player models found |
 
 ## Video and screen
