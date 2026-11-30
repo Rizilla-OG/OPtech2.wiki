@@ -62,6 +62,7 @@ Newer functions, for working with monsters and time:
 | `game.set_frame(n, frame)` | sets an entity's animation frame |
 | `game.set_layer(n, frame, weight)` | a second animation on a skeletal model, weight 0 to 1 (see [[Animation]]) |
 | `game.command(name, fn)` | a console command for players; `fn(player, rest_of_line)`. The game's own commands win, up to 64. |
+| `game.achievement(player, id)` | the player earns an achievement: a popup, and it's kept in their list (see [[Achievements]]) |
 
 Entity numbers get reused. Once a monster is removed or its body fades, its number can belong to something else, so look it up again rather than keeping it around.
 

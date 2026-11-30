@@ -236,6 +236,9 @@ Use the cvar `timedemo 1` before `demomap` to benchmark: it plays as fast as it 
 | `menu_pointer <x> <y>` | **new** (developer) put the menu pointer somewhere |
 | `presskey <key>` | **new** (developer) press a key as if typed |
 | `typetext <text>` | **new** (developer) type text as the keyboard or an input method would, UTF-8 included |
+| `achievements` | **new** list the achievements, earned ones ticked (see [[Achievements]]) |
+| `achievement_unlock <id>` | **new** earn one (cheats or developer; for testing) |
+| `achievement_reset [id]` | **new** forget one earned achievement, or all |
 | `playermodels` | list the player models found |
 
 ## Video and screen

@@ -10,6 +10,7 @@
 - [[Re-release Features]]
 - [[Quake II 64]]
 - [[Saves]]
+- [[Achievements]]
 
 **How it works**
 - [[Tick Rate]]
