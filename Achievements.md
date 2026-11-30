@@ -37,12 +37,12 @@ Hidden achievements show as **???** until you earn them.
 | `ACH_rogue` | Ground Zero | finish Ground Zero |
 | `ACH_mg2` | Call of the Machine | finish Call of the Machine |
 | `ACH_n64` | Sixty-Four | finish Quake II 64 |
-| `OT2_RAGDOLL_PHYSICS` | Ragdoll Physics | knock a physics prop or barrel 512 units with one explosion (OpenTech2 only) |
+| `OT2_RAGDOLL_PHYSICS` | Ragdoll Physics | knock a physics prop or barrel 256 units with one explosion (OpenTech2 only) |
 
 The first thirteen come from the re-release's maps (a `target_achievement` at the end of each unit and
 campaign), so they need the re-release data; the names and descriptions are OpenTech2's. **Ragdoll Physics**
 uses OpenTech2's physics: throw a grenade or fire a rocket next to a loose prop (`misc_physics_prop`) or a
-barrel, and if it travels 512 units (bounces included, within five seconds) the player whose explosion did it
+barrel, and if it travels 256 units (bounces included, within five seconds) the player whose explosion did it
 earns it. Light props fly furthest.
 
 ## Where they're kept
@@ -100,5 +100,5 @@ at once, plays `misc/secret.wav` and queues the popup. In multiplayer each playe
 any other page (see [[Data Menus]]).
 
 Ragdoll Physics lives in OpenTech2's game: an explosion caused by a player marks the physics props and barrels in
-its radius with that player; each frame a marked one adds up how far it moved, and at 512 units the game gives
+its radius with that player; each frame a marked one adds up how far it moved, and at 256 units the game gives
 the achievement to that player.
