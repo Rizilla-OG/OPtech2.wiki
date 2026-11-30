@@ -63,7 +63,7 @@ Re-release map entities our game understands, plus one of our own:
 | `trigger_health_relay` | fires once when a monster pointing at it with `healthtarget` is down to `speed` of its health (0.5 = half), then removes itself. Good for "the boss is getting angry" moments |
 | `trigger_coop_relay` | like a `trigger_relay`, but in co-op it only fires when every player is inside its box; the others are told to come (`message`, `message2`). AUTO_FIRE checks every `wait` seconds by itself |
 | `trigger_safe_fall` | a player who touches it while in the air takes no damage on the next landing, and monsters don't hear it (Quake II PSX) |
-| `info_nav_lock` | when fired, locks or unlocks the doors it targets for navigation |
+| `info_nav_lock` | when fired, locks or unlocks the doors it targets for navigation: monster paths avoid a locked door (see [[Monster Navigation]]) |
 | monster keys | `healthtarget` (see above) and `itemtarget` (fired when the item the monster drops is picked up) |
 | mover keys | `noise_start`, `noise_middle`, `noise_end` replace a door's, lift's or train's sounds; "" or "0" silences one |
 | any entity | `alpha` (0 to 1, see-through) |

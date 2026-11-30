@@ -36,7 +36,8 @@ The bridge checks itself against id's headers: the check `rr-layout` compares 29
 - Weapon and powerup wheels, with slow motion and gamepad.
 - Compass trail arrows and points of interest, damage direction indicators, hit markers.
 - Debug drawing (`Draw_Line`, `_Bounds`, world text and the rest), single player and listen servers. With id's game, `g_debug_monster_kills 1` boxes the monsters left to kill.
-- Pathfinding from our navigation mesh (see [[Monster Navigation]]).
+- Pathfinding from our navigation mesh (see [[Monster Navigation]]), avoiding the doors the game marks locked for navigation.
+- Beams with a model of their own (the parasite's proboscis, Call of the Machine's shambler lightning) drawn as that model laid end to end, as the re-release does; laser beams as lasers.
 - Looping sound volume and falloff from `target_speaker`.
 - Per-player entities in coop (an item one player took stays for the others).
 - Choosing a returning coop player's old slot (`ClientChooseSlot`).

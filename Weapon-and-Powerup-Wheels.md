@@ -14,7 +14,7 @@ Like the re-release, OpenTech2 has two radial menus for picking a weapon or a po
 2. Move the mouse, or the right stick, toward one. Its name and ammo show in the middle.
 3. Let go to switch to it.
 
-- Items without enough ammo are greyed out.
+- Items without enough ammo are dimmed (to 55%, the one you point at to 80%), still readable, so you can see what they are.
 - With a gamepad, the cursor goes where the stick leans and stays on the last item when the stick comes back to the middle.
 - The Power Screen and Power Shield sit on the powerup wheel as on/off items.
 

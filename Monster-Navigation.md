@@ -92,6 +92,23 @@ They jump at the speed that lands them on the far side.
 
 **Teleporters**: a monster whose path goes through a teleporter is sent on like a player. Monsters that just wander onto a pad are still ignored. A teleport costs next to nothing however far it goes.
 
+## Locked doors
+
+Doors are part of the mesh: where each door closes is its own little area, walked like any floor. A door
+can be **locked for navigation**, and then its doorway is left out of every monster's path, so monsters go
+another way instead of running into a door that won't open for them.
+
+- A `func_door` with a `targetname` (one that a button, trigger or another entity opens, not one that opens
+  when you walk into it) starts locked, as in the re-release.
+- An `info_nav_lock` with that door as its `target` toggles the lock when it's fired: fire it when the door
+  should count as passable (for example from the same button that opens it).
+- A locked door that is open doesn't block: only where it stands counts, so once it has slid out of the
+  doorway, monsters path through.
+- It works the same in re-release game libraries: they mark their locked doors themselves (the
+  re-release's own lock flag) and the engine reads it each frame.
+
+`nav_path x1 y1 z1 x2 y2 z2` shows it: across a locked doorway the path stops at the door ("partial").
+
 ## Re-release game libraries
 
 Re-release games ask for paths with `GetPathToGoal`. Their monsters, the compass and `g_debug_monster_kills` all use it. The engine answers from this same mesh, picking the mesh for the monster's size from where the request starts. In stock re-release terms our ladder and teleporter links read as walking, and a long jump may go up to 320 units. `sv_rr_pathlog 1` logs each request and answer.
