@@ -49,6 +49,30 @@ Brush entities can't be copied or added: their brushes are in the map file.
 They can be changed, moved (an `origin` key moves the whole brush model) and
 deleted.
 
+## Live editing
+
+What you change happens in the game right away. Drag a soldier's arrow and the real soldier slides
+along with it. Change a key, say its spawnflags, and the soldier respawns with the new value. Placing,
+copying, deleting, undo and redo all show up in the level at once, so you can try things and see them
+straight away.
+
+There's a **Live** checkbox in the editor window. Untick it when you'd rather only move the boxes for a
+while (with a pack of monsters awake nearby, for example); whatever you changed meanwhile goes through
+when you tick it again.
+
+A few things to know:
+- Live changes are in the running level only until you **save**. Reload the map without saving and
+  they're gone.
+- The world's own keys (sky, fog, music) need a reload.
+- It works on the machine running the level: single player, or the host of a game.
+- The game library has to help (it does the respawning). OpenTech2's own game does, and q2arpg is
+  getting it. Mods that don't still get the boxes, and Save and reload.
+
+For mod makers: the game library answers `OPtech2_GetExtension("optech2_edit")` with three functions:
+find the entity a map entity spawned as (map entities are numbered by their place in the level's
+entity text), spawn or respawn an entity from its keys, and remove one. See `optech2_edit_ext_t` in
+`common/header/optech2_ext.h`.
+
 ## Entity definitions (FGD files)
 
 The editor knows what every class is and which keys it takes from **FGD files**, the same entity
