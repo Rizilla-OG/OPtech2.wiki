@@ -59,3 +59,18 @@ Re-release map entities our game understands, plus one of our own:
 | `misc_flare` | Quake II 64's glowing map flares |
 | `misc_model` spawnflag 1 (OpenTech2) | loops `count` frames from `frame`, `wait` seconds each (0.1 by default) |
 | light styles 12-14 | the re-release's extra light styles (Quake II 64 uses them) |
+| `target_healthbar` | a boss health bar at the top of the screen for the monster it targets, with `message` as its name. Two can show at once; `delay` keeps it up that many seconds after the boss dies; PVS_ONLY shows it only to players who can see the boss's area. When Jorg dies, his bar moves over to the Makron. Call of the Machine uses these on 12 maps |
+| `trigger_health_relay` | fires once when a monster pointing at it with `healthtarget` is down to `speed` of its health (0.5 = half), then removes itself. Good for "the boss is getting angry" moments |
+| `trigger_coop_relay` | like a `trigger_relay`, but in co-op it only fires when every player is inside its box; the others are told to come (`message`, `message2`). AUTO_FIRE checks every `wait` seconds by itself |
+| `trigger_safe_fall` | a player who touches it while in the air takes no damage on the next landing, and monsters don't hear it (Quake II PSX) |
+| `info_nav_lock` | when fired, locks or unlocks the doors it targets for navigation |
+| monster keys | `healthtarget` (see above) and `itemtarget` (fired when the item the monster drops is picked up) |
+| mover keys | `noise_start`, `noise_middle`, `noise_end` replace a door's, lift's or train's sounds; "" or "0" silences one |
+| any entity | `alpha` (0 to 1, see-through) |
+
+These are what Quake II PSX and Call of the Machine maps need. On Linux, the PSX folder only has a Windows
+game library, so its maps run on our game: all 20 of its single player maps load with no unknown entities.
+
+![A red boss health bar at the top of the screen, about half full, with "Test Tank" over it](images/rr_boss_healthbar.png)
+
+*A boss bar after the tank lost about half its health.*
