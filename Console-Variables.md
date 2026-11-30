@@ -92,6 +92,13 @@ These aren't cvars. They're given with a `-`, only at startup.
 | `g_damagelog` | `0` | | **new** `1` prints every hit, every monster dodge and every monster shot. For testing. |
 | `g_monster_freeze` | `0` | | **new** `1` makes monsters stand still. They still take damage. For testing. |
 
+### Editor
+
+| Cvar | Default | Flags | What it does |
+|---|---|---|---|
+| `editor_watch` | `1` | A | **new** The [[TrenchBroom Loop]]: saving the level's `.map` compiles it and reloads the level. `0` stops watching the file (`editor_compile` still works). |
+| `editor_tools` | (empty) | A | **new** The folder holding ericw-tools (`qbsp`, `vis`, `light`) for the [[TrenchBroom Loop]]. Empty: an `ericw-tools` folder next to the game, or the source tree's `build/tools/ericw-tools`. |
+
 ## General
 
 | Cvar | Default | Flags | What it does |

@@ -31,6 +31,7 @@
 - [[Mod Folders and Definitions]]
 - [[Lua Scripting]]
 - [[In-Game Editor]]
+- [[TrenchBroom Loop]]
 - [[Data Menus]]
 
 **Development**

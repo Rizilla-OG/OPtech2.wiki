@@ -278,12 +278,23 @@ The [[In-Game Editor]] for map entities; these work with it open or closed.
 | `editor_select <number or classname>` | pick an entity by its number, or the first of a class |
 | `editor_set <key> <value>` | set a key on the picked entity; `""` removes the key |
 | `editor_add <classname> [x y z]` | add an entity there (else in front of the camera) and pick it |
-| `editor_delete` | delete the picked entity |
+| `editor_select_add <number or classname>` | pick one more, or every entity of a class |
+| `editor_picked` | print the picked entities (number, class, origin, target, targetname) |
+| `editor_nudge <x> <y> <z>` | move the picked entities |
+| `editor_drop` | drop the picked point entities to the floor |
+| `editor_copy` | copy the picked point entities one grid step over, and pick the copies |
+| `editor_link <number>` | the picked entities trigger that one (their `target` becomes its `targetname`, made up if it has none) |
+| `editor_grid [size]` | show or set the grid, 1 to 256 units |
+| `editor_focus` | fly the editor camera to the picked entities |
+| `editor_camera <x> <y> <z> [pitch yaw]` | put the editor camera there (scripts, screenshots) |
+| `editor_delete` | delete the picked entities |
 | `editor_undo`, `editor_redo` | undo, redo |
 | `editor_save` | write the changes to `maps/<map>.edits` |
 | `editor_reload` | save and start the map again |
 | `editor_bake` | save, then write the changes into a copy of the map |
 | `editor_export [source.map]` | write `maps/<map>.ent`, or the changes into a copy of the map's source |
+| `editor_source [path]` | show or set the level's `.map` for the [[TrenchBroom Loop]] (remembered per map) |
+| `editor_compile [full]` | compile the level's `.map` now (fast, or at release quality) and reload it |
 
 ## Files
 

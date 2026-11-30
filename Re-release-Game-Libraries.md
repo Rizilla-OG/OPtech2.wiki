@@ -63,3 +63,18 @@ If the client can't read a message, it prints the commands before it and the pac
 q2arpg runs unchanged, built for Linux from a snapshot of its source with the same build wrapper. Its HUD, XP, saves and loads all work.
 
 Its next version (on its `optech2-physics` branch, not released yet) asks for the physics extension: on OpenTech2 its gibs, debris and all its loot (guns, shields, grenade mods, relics, class mods, chest ammo) become rigid bodies that tumble out and lie where they land, guns on their side, instead of hovering and spinning. On the Steam engine it plays exactly as before. Its files written by relative path (like `q2rpg/loot_stats.csv`) land in your user folder, because game libraries run with the user folder as their working directory. The check `q2arpg` plays it (it skips when the snapshot isn't there).
+
+## The in-game editor and re-release games
+
+The [[In-Game Editor]] works on re-release game libraries too: the boxes, the inspector, edits files, bake
+and export work with any of them, and changes happen live in the running level when the game library
+answers OpenTech2's `optech2_edit` extension (q2arpg does, from 0.9.12; id's stock game doesn't, so there
+changes show after Save and reload).
+
+Box volumes need nothing extra: the re-release's own trigger code already takes `mins` and `maxs` keys
+in place of brushes (Paril added that for the re-release), so a `trigger_multiple` placed as a box in the
+editor works in any re-release game. q2arpg also has `misc_spawn_zone` (the same keys as ours) and
+`loot_zone` (kills inside it drop better loot).
+
+The [[TrenchBroom Loop]] doesn't care which game library is running: it compiles the map and loads it
+again, and the game library spawns its entities as usual.

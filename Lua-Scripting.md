@@ -40,6 +40,8 @@ end)
 | `player_damage` / `monster_damage` | before damage lands. Return a number to change it. |
 | `player_death` / `monster_death` | after a death (`monster_death` also gets where it died) |
 | `monster_spawn` | a monster spawned while the level runs (from a script, `spawnentity` or a `target_spawner`). The map's own monsters are there before scripts start; list them with `game.monsters()`. |
+| `zone_enter` | a player walked into a `trigger_lua` zone. Gets the zone's name (its `zone` key, else its targetname) and the player's number. |
+| `zone_leave` | a player came out of a `trigger_lua` zone, died in it, left the game, or the zone was turned off. Same arguments. |
 
 The monster events (`monster_damage`, `monster_death`, `monster_spawn`) all end with the monster's entity number, so you can look it up with `game.entity`.
 
@@ -100,3 +102,27 @@ lua print(game.map(), game.health(1))
 ```
 
 The check `scripts` plays the survival example mod.
+
+## Zones: reacting to where players are
+
+A `trigger_lua` in the map (brushes, or a box volume placed in the [[In-Game Editor]] with no compile)
+turns a part of the level into a named zone your script hears about:
+
+```lua
+local visits = {}
+
+game.on("zone_enter", function(zone, player)
+  visits[zone] = (visits[zone] or 0) + 1
+  if zone == "secret_lab" and visits[zone] == 1 then
+    game.centerprint(player, "You found the lab!")
+    game.give(player, "Quad Damage", 1)
+  end
+end)
+
+game.on("zone_leave", function(zone, player)
+  if zone == "boss_arena" then game.cprint(player, "Running away?") end
+end)
+```
+
+Give the trigger a `zone` key (`secret_lab`) or just a `targetname`. Using the trigger turns it on and
+off, and spawnflag 1 (Start off) keeps it off until something uses it.
