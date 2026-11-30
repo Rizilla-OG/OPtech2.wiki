@@ -14,6 +14,10 @@ libraries such as q2arpg. It needs the GL3 or GL4 renderer for now
 
 *The editor on base1, with a dead soldier picked: its keys on the right, the arrows and ring to move and turn it.*
 
+> **The editor is experimental.** Treat it as unsafe for now: only use it on maps and game folders you have
+> backed up. If anything goes wrong, please [open an issue on GitHub](https://github.com/Rizilla-OG/OPtech2/issues)
+> so it doesn't get lost.
+
 ## Opening it
 
 Press **F8**, or type `editor` in the console. Single player pauses while the
