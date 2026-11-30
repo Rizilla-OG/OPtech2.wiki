@@ -35,6 +35,8 @@ Things that don't work yet, work oddly, or have a limit you might run into. The 
 - **Health bars sit a little high** over big monsters. The engine only knows a monster's size in 8-unit steps, rounded up. At HUD scale 1 they're 2 pixels tall.
 - **Monster hearing** stays at a 0.6 s window for now. A narrower one breaks hearing at 60 Hz.
 - **Monster navigation** doesn't use trains or doors as lifts yet, and leaves out some narrow spots from re-release `.nav` files.
+- **Monsters often get stuck on corners**: they turn too tight around a corner and scrape along the wall. Being looked into.
+- **Exploding barrels sometimes have no explosion**: the pieces go flying, but the blast effect doesn't show. Being looked into.
 - **The mission pack weapons** aren't on the classic paks unless you have the mission packs; `give all` skips them (see [[Classic vs Re-release Data]]).
 - The flare gun looks like a big tube held low. That's id's own unfinished 1997 model, the same on both data sets, not a bug.
 - A platform crash once seen on mgu2m1 has never come back. If it does, the crash report will catch it (see below).
