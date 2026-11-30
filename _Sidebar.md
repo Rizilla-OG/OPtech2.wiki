@@ -30,6 +30,7 @@
 - [[Effects Library]]
 - [[Mod Folders and Definitions]]
 - [[Lua Scripting]]
+- [[In-Game Editor]]
 - [[Data Menus]]
 
 **Development**

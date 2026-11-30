@@ -268,6 +268,23 @@ Use the cvar `timedemo 1` before `demomap` to benchmark: it plays as fast as it 
 | `snd_restart` | restart the sound system |
 | `ogg <command>` | music: `ogg play <track>`, `ogg stop`, `ogg skip`, `ogg toggle`, `ogg mute`, `ogg info` |
 
+## Editor
+
+The [[In-Game Editor]] for map entities; these work with it open or closed.
+
+| Command | What it does |
+|---|---|
+| `editor` | open or close the editor (F10) |
+| `editor_select <number or classname>` | pick an entity by its number, or the first of a class |
+| `editor_set <key> <value>` | set a key on the picked entity; `""` removes the key |
+| `editor_add <classname> [x y z]` | add an entity there (else in front of the camera) and pick it |
+| `editor_delete` | delete the picked entity |
+| `editor_undo`, `editor_redo` | undo, redo |
+| `editor_save` | write the changes to `maps/<map>.edits` |
+| `editor_reload` | save and start the map again |
+| `editor_bake` | save, then write the changes into a copy of the map |
+| `editor_export [source.map]` | write `maps/<map>.ent`, or the changes into a copy of the map's source |
+
 ## Files
 
 | Command | What it does |
