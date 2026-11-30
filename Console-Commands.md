@@ -274,7 +274,7 @@ The [[In-Game Editor]] for map entities; these work with it open or closed.
 
 | Command | What it does |
 |---|---|
-| `editor` | open or close the editor (F10) |
+| `editor` | open or close the editor (F8) |
 | `editor_select <number or classname>` | pick an entity by its number, or the first of a class |
 | `editor_set <key> <value>` | set a key on the picked entity; `""` removes the key |
 | `editor_add <classname> [x y z]` | add an entity there (else in front of the camera) and pick it |

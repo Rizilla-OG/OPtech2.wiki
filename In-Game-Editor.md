@@ -16,8 +16,8 @@ libraries such as q2arpg. It needs the GL3 or GL4 renderer for now
 
 ## Opening it
 
-Press **F10**, or type `editor` in the console. Single player pauses while the
-editor is open; press F10 again to go back to the game.
+Press **F8**, or type `editor` in the console. Single player pauses while the
+editor is open; press F8 again to go back to the game.
 
 | To | Do |
 |---|---|
@@ -48,6 +48,41 @@ an entity of any class 128 units in front of the camera.
 Brush entities can't be copied or added: their brushes are in the map file.
 They can be changed, moved (an `origin` key moves the whole brush model) and
 deleted.
+
+## Entity definitions (FGD files)
+
+The editor knows what every class is and which keys it takes from **FGD files**, the same entity
+definition format TrenchBroom and other map editors use. It reads every `fgd/<name>.fgd` in the game
+folders in play: baseq2, any `fs_mods` folders, and the game folder. When two folders define the same
+class, the one higher up the stack wins, so a mod can change the stock classes too.
+
+OpenTech2 ships `fgd/optech2.fgd` for the stock game. It's written from the game code itself (the
+entity notes id left above each spawn function, and the tables of keys the game reads), so it lists
+exactly what our game spawns: 459 classes. Mods ship their own; q2arpg's re-release FGD works as it is.
+
+With definitions, each key gets the right kind of field:
+
+| Key type | You get |
+|---|---|
+| classname | a searchable list of the defined classes (point classes for point entities, brush classes for brush entities) |
+| choices | a dropdown with each value's name |
+| flags (spawnflags) | the number, plus a named checkbox for each bit: Ambush, Trigger spawn, Not in Easy, Coop only... |
+| color | a colour picker (keeps a light's fourth number, its brightness) |
+| target_destination | type a name, or pick one of the map's targetnames from the list |
+| integer, float | number-only fields |
+
+Hover over a key's name for its label, help text, type and default. **Add a key this class has...**
+lists the keys the class takes that the entity doesn't have yet, filled with their defaults. Boxes in
+the view take the definition's size and colour where the class gives one. Keys the definitions don't
+know stay plain text fields, so anything a mod reads still works.
+
+![The Entity window with a soldier picked: its spawnflags as named checkboxes, Trigger spawn ticked](images/editor_fgd_spawnflags.png)
+
+*A soldier's spawnflags as checkboxes; the classname is a dropdown.*
+
+![The Entity window with the world picked: fog colours as red, green and blue numbers with a colour swatch](images/editor_fgd_colors.png)
+
+*The world's fog colours get colour pickers.*
 
 ## How changes are kept: edit files
 
@@ -140,7 +175,7 @@ them.
 
 | Command | Does |
 |---|---|
-| `editor` | opens or closes the editor (F10) |
+| `editor` | opens or closes the editor (F8) |
 | `editor_select <number or classname>` | picks an entity by its number, or the first of a class |
 | `editor_set <key> <value>` | sets a key on the picked entity; `""` removes it |
 | `editor_add <classname> [x y z]` | adds an entity there (else in front of the camera) and picks it |
