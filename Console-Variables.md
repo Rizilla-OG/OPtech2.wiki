@@ -329,7 +329,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 
 | Cvar | Default | Flags | What it does |
 |---|---|---|---|
-| `vid_renderer` | `gl3` | A | Which renderer: `gl3` OpenGL 3.2, `gl4` OpenGL 4.6, `gles3` OpenGL ES 3, `gl1` OpenGL 1.4, `vk` Vulkan, `soft` software. Needs `vid_restart`. |
+| `vid_renderer` | `gl3` | A | Which renderer: `gl3` OpenGL 3.2, `vk` Vulkan, `soft` software (from M3 only for tests). The M2 download also has `gl4` OpenGL 4.6, `gles3` OpenGL ES 3 and `gl1` OpenGL 1.4, retired in M3: a setting naming one starts OpenGL 3. Needs `vid_restart`. |
 | `vid_fullscreen` | `0` | A | `0` window, `1` real fullscreen (changes the display mode), `2` borderless fullscreen window. |
 | `r_mode` | `4` | | Resolution. `-1` uses `r_customwidth` and `r_customheight`, `-2` your desktop's size. See the list below. |
 | `r_customwidth`, `r_customheight` | `1024`, `768` | A | The resolution for `r_mode -1`. |
@@ -406,7 +406,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `gl_showbbox` | `0` | | Draw entities' bounding boxes. |
 | `gl_overbrightbits`, `gl_modulate` | `0`, `1` | A | Older names kept for configs. |
 
-### OpenGL 1.4 / ES 1 (`gl1`, `gles1`)
+### OpenGL 1.4 / ES 1 (`gl1`, `gles1`): retired in M3
 
 | Cvar | Default | Flags | What it does |
 |---|---|---|---|
@@ -447,7 +447,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `gl3_debugcontext` | `0` | | Debugging: driver warnings and errors in the console. Slow. |
 | `gl3_libgl` | `""` | A | The OpenGL library to load. |
 
-### OpenGL 4.6 (`gl4`)
+### OpenGL 4.6 (`gl4`): retired in M3
 
 The same settings with `gl4_` instead of `gl3_`: `gl4_intensity` (1.5), `gl4_intensity_2D` (1.5), `gl4_overbrightbits` (1.3), `gl4_colorlight` (1), `gl4_particle_size` (40), `gl4_particle_fade_factor` (1.2), `gl4_particle_square` (0), `gl4_usefbo` (1), `gl4_debugcontext` (0), `gl4_libgl` ("").
 

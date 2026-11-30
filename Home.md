@@ -6,6 +6,16 @@ This wiki documents the engine's features and its quirks in detail: what each se
 
 Project page: https://rizilla-og.github.io/OPtech2/
 
+## Why OpenTech2
+
+It doesn't try to out-feature Unreal or Unity; it stands out where they are weak:
+
+- **Instant iteration. Change anything. Blink. It's there.** Edit a running level live ([[In-Game Editor]]), save a map in TrenchBroom and play it seconds later ([[TrenchBroom Loop]]); next comes hot reload of everything a mod or game changes.
+- **Moddable by default.** Every game ships with the in-game editor, Lua ([[Lua Scripting]]), plain-text data files and stacked mod folders: players get the tools the developer used.
+- **Tiny and fast.** A small download that starts in a second and runs at hundreds of frames a second on a Steam Deck or an old laptop, with low latency for fast shooters.
+- **The home of the boomer shooter.** Real Quake movement and feel, brush levels and TrenchBroom out of the box, modern rendering on top, a Classic look for purists.
+- **Free and open.** GPL, no royalties, no runtime fees.
+
 ## Pages
 
 **Playing**
@@ -59,7 +69,7 @@ Project page: https://rizilla-og.github.io/OPtech2/
 | M3: multi-threaded renderer and presentation: Vulkan (the flagship) and OpenGL 3 drawn from a threaded frontend, Vulkan's speed on big maps, frame pacing, FreeSync-aware frame caps, FSR 1 upscaling, a new video menu with presets (GL1, GL4 and GLES3 retire) | next |
 | M3.5: temporal image quality: TAA, AMD FSR 2/3 upscaling, FSR 3 frame generation on Vulkan | later |
 | M4: materials, per-pixel lights, shadow maps, global illumination, optional ray tracing, HDR output, a light editor | later |
-| M5: sound occlusion and reverb, large outdoor spaces, hot reload, a Blender pipeline, re-release bots | later |
+| M5: hot reload of everything ("Change anything. Blink. It's there."), Steam Workshop from the editor, replays, test checks for modders, one-click game packaging, sound occlusion and reverb, large outdoor spaces, a Blender pipeline, re-release bots | later |
 
 ## By the numbers
 

@@ -2,7 +2,7 @@
 
 ## Downloads
 
-Releases are on the [releases page](https://github.com/Rizilla-OG/OPtech2/releases). Every release is a pre-release with its own tag (`m1`, `m2-preview-2` ... `m2-preview-6`). There are Linux and Windows zips. All renderers ship in every download, Vulkan included.
+Releases are on the [releases page](https://github.com/Rizilla-OG/OPtech2/releases). Every release is a pre-release with its own tag (`m1`, `m2-preview-2` ... `m2-preview-7`, then `m2`, the finished modding milestone). There are Linux and Windows downloads, and q2arpg comes in the Linux and 64-bit Windows ones. Every renderer ships in each download, Vulkan included; from M3 on there are two, Vulkan and OpenGL 3 (see [[Console Variables]]).
 
 The engine ships no game data. You need a copy of Quake II: the 1997 game, the 2023 re-release, or both.
 

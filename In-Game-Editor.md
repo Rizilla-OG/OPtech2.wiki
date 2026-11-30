@@ -7,8 +7,8 @@ changes. Brushes (walls, floors, doors' shapes) aren't edited here: that stays
 in your map editor (TrenchBroom, J.A.C.K., NetRadiant).
 
 The editor works with every game: the stock game, mods, and re-release game
-libraries such as q2arpg. It needs the GL3 or GL4 renderer for now
-(`vid_renderer gl3`).
+libraries such as q2arpg. In the M2 download it needs the GL3 or GL4 renderer
+(`vid_renderer gl3`); M3 brings it to Vulkan.
 
 ![The editor open on base1: the main window and the Entities list on the left, the Entity window with a dead soldier's keys on the right, coloured boxes around the map's entities, and the move and turn gizmo on the picked soldier](images/editor_gizmo_inspector.png)
 
@@ -388,8 +388,8 @@ editor_reload
 
 The editor's windows are [Dear ImGui](https://github.com/ocornut/imgui) (v1.93.1, MIT license), bundled
 with the engine. The renderer draws them through two calls added to the renderer interface
-(`UITexture` and `DrawUITriangles`, renderer API 13), which GL3 and GL4 have so far. The other
-renderers will get them later.
+(`UITexture` and `DrawUITriangles`, renderer API 13), which GL3 and GL4 have in the M2 download;
+Vulkan gets them in M3.
 
 The boxes and the gizmo are drawn over the view in screen space. Picking casts a ray from the
 mouse through the view and takes the nearest box it hits (a point entity inside a brush entity
@@ -407,6 +407,6 @@ the compilers as separate processes, one after another, so the game never waits 
 
 ## Still to come
 
-- the editor on the GL1, GLES3, software and Vulkan renderers
+- the editor on Vulkan (M3; GL1, GL4 and GLES3 retire in M3, and the software renderer stays only for tests)
 - monsters (not just players) in Lua zones
 - more box volume kinds as the game needs them

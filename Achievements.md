@@ -39,8 +39,10 @@ Hidden achievements show as **???** until you earn them.
 | `ACH_n64` | Sixty-Four | finish Quake II 64 |
 | `OT2_RAGDOLL_PHYSICS` | Ragdoll Physics | knock a physics prop or barrel 256 units with one explosion (OpenTech2 only) |
 
-The first thirteen come from the re-release's maps (a `target_achievement` at the end of each unit and
-campaign), so they need the re-release data; the names and descriptions are OpenTech2's. **Ragdoll Physics**
+The first thirteen come from the re-release's maps: the map that ends a unit or a campaign names one in its
+worldspawn `"achievement"` key (base2 for unit 1, ware2, security, mine3, fact1, power2, biggun, strike, boss2 for
+the ending, and the expansions' finales), and you earn it on the end-of-unit screen. So they need the re-release
+data; the names and descriptions are OpenTech2's. **Ragdoll Physics**
 uses OpenTech2's physics: throw a grenade or fire a rocket next to a loose prop (`misc_physics_prop`) or a
 barrel, and if it travels 256 units (bounces included, within five seconds) the player whose explosion did it
 earns it. Light props fly furthest.
@@ -85,6 +87,8 @@ Give them:
 
 - **In a map:** a `target_achievement` with an `"achievement"` key, fired like any target. Everyone in the
   game earns it. Works in OpenTech2's game and in re-release game libraries alike.
+- **At the end of a unit:** an `"achievement"` key on the map's worldspawn, the re-release's way: everyone earns
+  it when a changelevel with `*` (leaving the unit) fires on that map.
 - **From Lua:** `game.achievement(player, "MYMOD_FIRST_BLOOD")` gives it to one player (see [[Lua Scripting]]).
 - **From a game library:** send `svc_achievement` (33) and the id as a string, to one client or all.
 
@@ -95,7 +99,7 @@ An id no file defines is still earned and shown by its id, so a typo shows up in
 The client keeps the list (`client/cl_achievements.c`): it reads each folder's definitions when the game folder
 changes, and when the server sends `svc_achievement` it marks the achievement earned, writes `achievements.txt`
 at once, plays `misc/secret.wav` and queues the popup. In multiplayer each player keeps their own: a
-`target_achievement` reaches everyone, `game.achievement` only that player. The page is a data menu page
+`target_achievement` or a unit's worldspawn achievement reaches everyone, `game.achievement` only that player. The page is a data menu page
 (`menus/achievements.menu` with `achievements.lua`, using `menu.achievements()`), so a mod can restyle it like
 any other page (see [[Data Menus]]).
 

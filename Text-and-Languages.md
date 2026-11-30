@@ -112,7 +112,7 @@ Typing works as you'd expect in any text field. A few details:
 
 ## How it works
 
-The text code is shared by every renderer (GL1, GL3, GL4, GLES3, Vulkan, software) in
+The text code is shared by every renderer (Vulkan, GL3 and software; GL1, GL4 and GLES3 in the M2 download) in
 `client/refresh/files/font.c`, using stb_truetype:
 
 - Characters are made on demand in **pages** of 64 neighbouring characters at one pixel size (and one for
