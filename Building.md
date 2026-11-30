@@ -44,6 +44,7 @@ Included unchanged in the source tree, never reformatted, and left out of the co
 | Jolt Physics 5.7.0 | `src/common/physics/jolt` | MIT | rigid bodies (see [[Physics]]) |
 | Recast/Detour 1.6.0 | `src/common/nav/recast` | zlib | navigation meshes (see [[Monster Navigation]]) |
 | Lua 5.4 | `src/game/lua` | MIT | scripts (see [[Lua Scripting]]) |
+| Dear ImGui 1.93.1 | `src/client/editor/imgui` | MIT | the editor's windows (see [[In-Game Editor]]) |
 | miniz, stb, glad, volk, pl_mpeg, minimp3, HandmadeMath | various | public domain / MIT | files, images, GL/Vulkan loading, video, MP3, math |
 
 Release packages carry Jolt's license as `misc/docs/LICENSE-Jolt.txt`.
@@ -56,7 +57,7 @@ Release packages carry Jolt's license as `misc/docs/LICENSE-Jolt.txt`.
 
 ## CI
 
-Every push to `main` builds Linux (x86_64 and aarch64), Windows (MinGW and MSVC) and macOS, and runs CodeQL and cppcheck. Results in bundled libraries (Jolt, Recast/Detour, Lua, stb and others) are filtered out, so the alerts are about our own code. Coverity only runs when started by hand.
+Every push to `main` builds Linux (x86_64 and aarch64), Windows (MinGW and MSVC) and macOS, and runs CodeQL and cppcheck. Results in bundled libraries (Jolt, Recast/Detour, Lua, Dear ImGui, stb and others) are filtered out, so the alerts are about our own code. Coverity only runs when started by hand.
 
 ## Map tools
 

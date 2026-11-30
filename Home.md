@@ -69,5 +69,5 @@ How much OpenTech2 has added to Yamagi Quake II Remaster since the fork. Counted
 | Bundled libraries (Jolt, Recast/Detour, Lua, Dear ImGui) | 233,730 | 0 | 662 |
 | Everything | 312,480 | 7,586 | 1,103 |
 
-The bundled libraries are other people's code, included unchanged (see [[Building]]). Leaving them out, OpenTech2 is about 64,000 lines of new code, tests and docs. This wiki isn't counted.
+The bundled libraries are other people's code, included unchanged (see [[Building]]). Leaving them out, OpenTech2 is about 73,000 lines of new code, tests and docs. This wiki isn't counted.
 
