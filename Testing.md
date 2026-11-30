@@ -40,6 +40,7 @@ Most checks run with `fixedtime 16667`: every frame moves the engine's clock on 
 | Mods | `test-mod`, `mod-stack`, `scripts`, `item-defs`, `weapon-defs`, `monster-defs`, `behavior-defs`, `materials` |
 | Animation | `anim-layers` (a skeletal model's second animation, whole body and from a joint; frame events) |
 | Physics | `physics` (gibs land and settle, get shoved and blown around, survive a save; props and barrels; a crate riding a moving train; `g_physics 0`) |
+| Editor | `map-edits` (an edits file moves, deletes and adds entities; the same after `editor_bake`, in a fresh run from the baked map, and from `editor_export`'s `.ent`) |
 | Monsters | `clear-shot`, `dodging`, `monster-attacks` |
 | Navigation | `navigation`, `monster-nav`, `ledge-drops`, `jumps`, `leaps`, `ladders`, `lifts` |
 | Re-release | `rr-game`, `rr-saves`, `rr-prediction`, `rr-hud`, `rr-debugdraw`, `rr-paths`, `rr-demos`, `rr-layout`, `q2arpg` |

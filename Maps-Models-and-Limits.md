@@ -15,6 +15,8 @@ Quake 1, Hexen 2, Half-Life, Daikatana, SiN, Heretic II, Kingpin and Doom maps w
 
 A `maps/<map>.ent` file replaces a map's entities (`sv_entfile 1`, the default). It can be any size.
 
+A `maps/<map>.edits` file changes a map's entities instead of replacing them: moves, deletes, adds and key changes, applied when the map loads (after any `.ent` file). The [[In-Game Editor]] writes it; that page describes the format.
+
 Maps with more than 256 areas fail with a clear message (more would overflow the network's area bits).
 
 ## Pack files
