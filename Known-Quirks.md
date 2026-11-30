@@ -9,12 +9,8 @@ Things that don't work yet, work oddly, or have a limit you might run into. The 
 - A flat brown rectangle sometimes flickers in the lower right of the screen.
 - Only the first 32 dynamic lights are used (the GL and software renderers use 128).
 
-**OpenGL 1**
-- Screenshots come out black.
-
-**OpenGL 3 / 4**
+**OpenGL 3**
 - Every texture is treated as having alpha, even solid ones. Nothing looks wrong, but it costs a little speed.
-- The TrueType console text looks blocky in GL4 at small window sizes (around 800x600 with `con_textscale 0.8`).
 
 **Software renderer**
 - True-color (PNG/TGA) textures are squeezed into the 256-color palette, so colors it doesn't have (bright magenta, for example) come out wrong.
