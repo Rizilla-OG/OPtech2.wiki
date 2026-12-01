@@ -15,7 +15,7 @@ That one command configures, builds and copies everything into place.
 | Where | What |
 |---|---|
 | `build/` | the CMake build folder (use this for `cmake --build build`) |
-| `build/release/` | what you run: `OpenTech2`, `OpenTech2-server`, the renderers, `baseq2/` (game library, menus, fonts, `yq2.cfg`) |
+| `build/release/` | what you run: `OpenTech2`, `OpenTech2-server`, the renderers, `baseq2/` (game library, menus, fonts, `op2.cfg`) |
 
 Run it with `build/release/OpenTech2 -datadir <your Quake II folder>` (see [[Getting Started]]).
 

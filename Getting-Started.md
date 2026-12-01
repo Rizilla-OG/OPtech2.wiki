@@ -47,7 +47,7 @@ Going back to `baseq2` from a mod keeps writing to the user folder (an old upstr
 
 ## Default keys
 
-The builds ship `baseq2/yq2.cfg`, which runs after `default.cfg`. It matches the re-release's own keys:
+The builds ship `baseq2/op2.cfg`, which runs after `default.cfg`. It matches the re-release's own keys:
 
 | Key | Action |
 |---|---|

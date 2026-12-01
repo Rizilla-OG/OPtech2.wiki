@@ -27,7 +27,7 @@ You can also set them on the command line with `+set`: `./OpenTech2 +set sv_tick
 | U | userinfo: sent to the server as part of your player info |
 | N | can't be set in the console (command line only, or set by the engine) |
 
-Where a default says *shipped*, it's the value from `baseq2/yq2.cfg`, the config the builds ship, which runs after the engine sets its own defaults.
+Where a default says *shipped*, it's the value from `baseq2/op2.cfg`, the config the builds ship, which runs after the engine sets its own defaults.
 
 ## Command-line arguments
 
