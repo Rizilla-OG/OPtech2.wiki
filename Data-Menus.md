@@ -37,6 +37,24 @@ Pages use the same `"key" "value"` blocks as map entities and the definition fil
 
 Item types: `slider`, `choice`, `toggle`, `action`, `field`, `bind`, `label`, `space`, and `list` (filled by a Lua function).
 
+**Disabled items (new in M3):** any item takes `disabled`, a condition written like `if`. While it holds, the
+item is shown dimmed and still selectable, but does nothing, and `disabled_status` replaces its help line to say
+why. The video menu uses it for options that can't work right now:
+
+```
+{
+"type" "choice"
+"label" "upscaler"
+"cvar" "r_upscaler"
+"options" "AMD FSR 1=1;nearest=0"
+"disabled" "lua:native_scale"
+"disabled_status" "nothing to upscale at render scale 1"
+}
+```
+
+`menu_cursor <n>` puts the top page's cursor on its item `n`: the video pages switch tabs with a `page` choice
+whose Lua opens the next page in place of this one and keeps the cursor on that row.
+
 ## Lua on a page
 
 A page can come with `menus/<name>.lua`. It runs every time the page opens, in its own environment, inside the same sandbox as gameplay scripts but with tighter limits: 1,000,000 instructions per call and 16 MB.

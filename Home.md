@@ -41,6 +41,7 @@ It doesn't try to out-feature Unreal or Unity; it stands out where they are weak
 - [[Animation]]
 - [[Physics]]
 - [[Materials]]
+- [[Graphics and Display]]
 - [[Sound and Video]]
 - [[Text and Languages]]
 - [[Re-release Game Libraries]]
@@ -77,12 +78,12 @@ How much OpenTech2 has added to Yamagi Quake II Remaster since the fork. Counted
 
 | What | Lines added | Lines removed | Files |
 |---|---|---|---|
-| Our C/C++ engine and game code | 56,247 | 7,578 | 259 |
+| Our C/C++ engine and game code | 63,840 | 36,145 | 292 |
 | Re-release client game code, brought in and adapted | 8,005 | 0 | 11 |
-| Tests and tools | 13,813 | 0 | 90 |
-| Docs in the repo (CHANGES, mods/*.md, README) | 4,012 | 380 | 22 |
+| Tests and tools | 14,090 | 0 | 93 |
+| Docs in the repo (CHANGES, mods/*.md, README) | 4,280 | 380 | 22 |
 | Bundled libraries (Jolt, Recast/Detour, Lua, Dear ImGui) | 233,730 | 0 | 662 |
-| Everything | 325,081 | 8,155 | 1,129 |
+| Everything | 337,810 | 37,291 | 1,178 |
 
 The bundled libraries are other people's code, included unchanged (see [[Building]]). Leaving them out, OpenTech2 is about 82,000 lines of new code, tests and docs. This wiki isn't counted.
 

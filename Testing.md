@@ -2,6 +2,14 @@
 
 OpenTech2 has about 50 automated checks. Each one starts the real game (usually hidden, with no window or sound), plays a short script, and checks what came out: console lines, screenshots, saves, network traffic. One command runs them all.
 
+## Hidden windows (new in M3)
+
+A few checks need a real OpenGL or Vulkan window: the screenshot regression, the stress and texture maps, the
+test mod. With [gamescope](https://github.com/ValveSoftware/gamescope) installed they run inside a headless
+gamescope session (`tests/hidden_display.py`): the same GPU rendering, nothing on your desktop and nothing that
+steals your focus. `OPTECH2_SHOW_WINDOWS=1` shows them again; without gamescope they open as before. The
+screenshot references are taken this way (800x600, whatever your desktop's scaling).
+
 ## Running them
 
 ```sh

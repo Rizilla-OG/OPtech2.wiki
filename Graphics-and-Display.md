@@ -1,0 +1,81 @@
+# Graphics and display
+
+From M3, OpenTech2 has two renderers:
+
+- **Vulkan** (`vid_renderer vk`): the flagship. It gets every new feature first. It needs a Vulkan 1.2 GPU.
+- **OpenGL 3** (`vid_renderer gl3`): for wide compatibility. It needs OpenGL 3.2; FSR 1 needs 3.3.
+
+The OpenGL 1.4, OpenGL 4.6 and ES renderers are retired. A config that still names one starts OpenGL 3. The
+software renderer stays only for the automated tests (see [[Testing]]).
+
+## The video menu
+
+Options → video has five pages. Move to the **page** row and press left or right to switch; the cursor stays on
+that row, so you can keep flipping.
+
+| Page | What's on it |
+|---|---|
+| display | renderer, video mode, fullscreen, ui scale, vertical sync, variable refresh, max fps, background fps, brightness, field of view |
+| quality | texture filter, anisotropic filtering, multisampling, the renderer's colour settings, bloom, dynamic light, cel shading (outline width, light steps) |
+| upscaling | render scale, upscaler (AMD FSR 1 or nearest), sharpening |
+| performance | AMD Anti-Lag 2, fps counter, performance overlay |
+| advanced | Vulkan's pixel size and colour boost |
+
+The **preset** row at the top of every page sets many options at once:
+
+| Preset | What it does |
+|---|---|
+| low | render scale 0.75 with FSR 1, light sharpening, no anisotropic, no multisampling, no bloom |
+| medium | full scale, 4x anisotropic, no multisampling, no bloom |
+| high | full scale, 8x anisotropic, 4x multisampling, no bloom |
+| ultra | full scale, 16x anisotropic, 8x multisampling (or your GPU's most), light sharpening, bloom |
+| classic | the original look at today's speed: square texture pixels (nearest), no smoothing, no bloom |
+| custom | shown when your settings match none of the above |
+
+Changes that restart the video (renderer, mode, vertical sync, multisampling) wait across all pages until
+**apply**. Every option has a help line at the bottom. Options that can't work right now are dimmed, and the help
+line says why: the upscaler at render scale 1, the outline settings with cel shading off, Anti-Lag 2 off Vulkan
+or without the driver support, Vulkan's advanced options on OpenGL 3.
+
+![The upscaling page](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_video_menu_upscaling.png)
+
+## Frame pacing and vertical sync
+
+- `r_vsync`: `0` off (lowest latency, may tear), `1` on (default), `2` adaptive (tears only when a frame is
+  late), `3` mailbox on Vulkan (no tearing, no cap).
+- `vid_maxfps 0` (the default) is automatic: with vertical sync, the display's refresh rate; with
+  `vid_vrr 1`, a few frames under it, so every frame stays inside a FreeSync or G-Sync display's range.
+- `vid_maxfps_background` (30) caps the game while its window isn't in front.
+- The frame pacer sleeps until the next frame instead of spinning, so a capped game no longer keeps a CPU
+  core at 100%.
+
+## AMD Anti-Lag 2
+
+On Vulkan with a driver that has `VK_AMD_anti_lag` (RADV and AMD's drivers on RDNA cards), `vk_antilag 1`
+(the default) lets the driver time each frame so your input is read as late as possible. On other drivers and
+on OpenGL 3 it's dimmed in the menu and does nothing.
+
+## Render scale, FSR 1 and sharpening
+
+`r_renderscale` (0.25 to 1) draws the 3D view smaller and scales it up; the HUD and menus stay sharp.
+`r_upscaler 1` uses AMD FidelityFX Super Resolution 1 (clean edges), `0` nearest (big square pixels).
+`r_sharpen` (0 to 1) is AMD's contrast adaptive sharpening and works at any scale, full scale too.
+
+![Native, half with nearest, half with FSR 1, FSR 1 with sharpening](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_fsr1_vulkan_grid.png)
+
+## Cel shading
+
+`r_celshading 1` gives a comic book look on both renderers: dark outlines where the view's depth bends or
+jumps (models and world edges) and models lit in a few flat steps. `r_cel_outline` sets the line width
+(1.5 pixels), `r_cel_bands` the number of light steps (3). A game can turn it on by default in its own config.
+On Vulkan the outlines are left out while multisampling is on (the toon lighting stays).
+
+![Cel shading off and on](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_cel_vulkan_off_on.png)
+
+## Speed on big maps
+
+Vulkan keeps the whole world on the GPU from M3 and only sends what to draw each frame. Call of the
+Machine's mgu2m1 went from 36 to about 1000 frames a second in `timerefresh`, its worst dips in play from 45 to
+400.
+
+Every cvar is in [[Console Variables]] (Video, and the Vulkan section).

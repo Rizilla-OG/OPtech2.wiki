@@ -5,11 +5,14 @@ Things that don't work yet, work oddly, or have a limit you might run into. The 
 ## Renderers
 
 **Vulkan**
-- Slow on big maps: it's held back by the CPU. Call of the Machine's mgu2m1 runs at about 16 fps. Being fixed in M3.
+- Slow on big maps in the M2 download (Call of the Machine's mgu2m1 at about 16 to 40 fps). Fixed on `main` for the next preview: the world stays on the GPU, about 1000 fps on the same view.
+- With multisampling on, cel shading has no outlines (only the toon lighting) for now.
 - A flat brown rectangle sometimes flickers in the lower right of the screen.
 - Only the first 32 dynamic lights are used (the GL and software renderers use 128).
 
 **OpenGL 3**
+- AMD FSR 1 needs OpenGL 3.3; on older drivers a reduced render scale is stretched plainly.
+- At a reduced render scale, particles keep their full pixel size.
 - Every texture is treated as having alpha, even solid ones. Nothing looks wrong, but it costs a little speed.
 
 **Software renderer**

@@ -23,6 +23,7 @@
 - [[Animation]]
 - [[Physics]]
 - [[Materials]]
+- [[Graphics and Display]]
 - [[Sound and Video]]
 - [[Text and Languages]]
 - [[Re-release Game Libraries]]

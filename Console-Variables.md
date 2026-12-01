@@ -114,7 +114,9 @@ These aren't cvars. They're given with a `-`, only at startup.
 | `busywait` | `1` | A | `1` waits for the next frame by spinning the CPU, which is very accurate but keeps a core busy. `0` sleeps instead: kinder to the CPU but less exact, especially on Windows. |
 | `cl_async` | `1` | A | `1` draws frames separately from the game's network frames, so you can draw at any frame rate without the movement bugs high frame rates used to cause. `0` runs everything in lockstep like the 1997 game. |
 | `cl_maxfps` | `-1` | A | How often the client sends and handles network frames when `cl_async` is on. `-1` picks a good rate to go with `vid_maxfps`. Values between 45 and 90 work best. |
-| `vid_maxfps` | `300` | A | The highest frame rate drawn. Vsync can hold it lower. |
+| `vid_maxfps` | `0` | A | The highest frame rate drawn. `0` (the default from M3) is automatic: the display's refresh rate with vsync, a few frames under it with `vid_vrr 1`, else 300. Before M3 the default was 300. |
+| `vid_vrr` | `0` | A | **new in M3** `1`: your display is FreeSync or G-Sync. With `vid_maxfps 0` the game then stays a few frames under the refresh rate, so every frame lands in the variable refresh range. |
+| `vid_maxfps_background` | `30` | A | **new in M3** The highest frame rate while the game window isn't in front. `0` no limit. |
 | `timedemo` | `0` | | `1` plays demos as fast as possible and prints the frame rate and frame times (average, median, 95th and 99th percentile, worst). |
 | `host_speeds` | `0` | | `1` prints how long each part of a frame took, in milliseconds. |
 | `log_stats` | `0` | | `1` writes frame stats to `stats.log`. |
@@ -339,7 +341,13 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `vid_highdpiaware` | `1` | A | `1` renders at your display's real resolution when it's scaled (Wayland). `0` lets the desktop scale the window, which can blur. |
 | `vid_pauseonfocuslost` | `0` | U A | When the window loses focus: `0` pause, `1` keep running, `2` pause and unpause when it's back. |
 | `vid_gamma` | `1.0` | A | Brightness. Higher is brighter. |
-| `r_vsync` | `1` | A | Wait for the monitor between frames to stop tearing. `2` adaptive vsync. |
+| `r_vsync` | `1` | A | Waiting for the monitor between frames. `0` off (no waiting, may tear; Vulkan uses immediate mode), `1` on, `2` adaptive (tears only when a frame is late), `3` mailbox (Vulkan: no tearing and no frame cap; plain vsync on OpenGL 3). On by default from M3. |
+| `r_renderscale` | `1` | A | **new in M3** Draws the 3D view at this fraction of its size (0.25 to 1) and scales it up: faster on slower GPUs. The HUD and menus stay sharp. |
+| `r_upscaler` | `1` | A | **new in M3** How a smaller view is scaled up: `1` AMD FidelityFX Super Resolution 1 (clean edges), `0` nearest (big square pixels). FSR on OpenGL 3 needs OpenGL 3.3. |
+| `r_sharpen` | `0` | A | **new in M3** AMD contrast adaptive sharpening (FSR 1's RCAS), `0` off to `1` strongest, at any render scale. |
+| `r_celshading` | `0` | A | **new in M3** `1`: cel shading, a comic book look: dark outlines where the view's depth bends or jumps (models and world edges), models lit in a few flat steps. Vulkan leaves the outlines out while multisampling is on. |
+| `r_cel_outline` | `1.5` | A | **new in M3** Cel shading's line width in pixels. |
+| `r_cel_bands` | `3` | A | **new in M3** How many flat light steps cel shaded models get. |
 | `r_anisotropic` | `0` | A | Anisotropic texture filtering: `2`, `4`, `8`, `16`. Sharper floors at an angle, almost free. |
 | `r_msaa_samples` | `0` | A | Anti-aliasing samples: `2`, `4`, `8`, `16`. Only counts your GPU supports are offered (`vid_msaa_max`). |
 | `vid_msaa_max` | `-1` | | **new** Set by the renderer: the most anti-aliasing samples your GPU gives. |
@@ -456,7 +464,7 @@ The same settings with `gl4_` instead of `gl3_`: `gl4_intensity` (1.5), `gl4_int
 | Cvar | Default | Flags | What it does |
 |---|---|---|---|
 | `vk_device` | `-1` | A | Which GPU. `-1` picks the best one. |
-| `vk_intensity` | `2` | | Color intensity. |
+| `vk_intensity` | `1.5` | | Color intensity. `1.5` from M3 (was `2`), as bright as OpenGL 3. |
 | `vk_overbrightbits` | `1.0` | A | Lighting brightness. |
 | `vk_underwater` | `1` | A | The underwater wobble. |
 | `vk_postprocess` | `1` | A | Screen effects after drawing (gamma, underwater). |
@@ -472,6 +480,7 @@ The same settings with `gl4_` instead of `gl3_`: `gl4_intensity` (1.5), `gl4_int
 | `vk_particle_att_a`, `_b`, `_c` | `0.01`, `0`, `0.01` | A | How particles shrink with distance. |
 | `vk_picmip` | `0` | | Lower texture detail. |
 | `vk_finish` | `0` | A | Wait for the GPU after each frame. |
+| `vk_antilag` | `1` | A | **new in M3** AMD Anti-Lag 2, where the driver has `VK_AMD_anti_lag` (RADV and AMD's own drivers on RDNA cards): the driver times each frame so input is read as late as possible. `0` off. |
 | `vk_molten_fastmath`, `vk_molten_metalbuffer` | `0` | A | macOS (MoltenVK) options. |
 
 Vulkan only uses the first 32 dynamic lights; see [[Known Quirks]].

@@ -219,7 +219,7 @@ Use the cvar `timedemo 1` before `demomap` to benchmark: it plays as fast as it 
 | `menu_playerconfig` | player setup |
 | `menu_downloadoptions` | what to download from servers |
 | `menu_options` | options |
-| `menu_video` | video options |
+| `menu_video` | video options (from M3: the display page; `menu video_quality`, `video_upscaling`, `video_performance`, `video_advanced` open the others) |
 | `menu_keys`, `menu_multiplayer_keys` | key bindings |
 | `menu_joy`, `menu_sticks`, `menu_gyro` | gamepad, sticks, gyro |
 | `menu_buttons`, `menu_altbuttons` | gamepad button bindings, normal and alternate |
@@ -229,6 +229,7 @@ Use the cvar `timedemo 1` before `demomap` to benchmark: it plays as fast as it 
 | `menu <name>` | **new** open a data menu page (see [[Data Menus]]) |
 | `menu_builtin <name>` | **new** open the stock C menu instead of its data page |
 | `menu_back`, `menu_close`, `menu_reload` | **new** go back, close, rebuild the page |
+| `menu_cursor <n>` | **new in M3** put the top page's cursor on its item `n` (from 0) |
 | `menu_newgame <skill>`, `menu_episode <n>`, `menu_pickstart` | **new** single player starts, for data pages |
 | `menu_beginserver`, `menu_searchservers`, `menu_setmod` | **new** multiplayer and mods, for data pages |
 | `menu_deletesave`, `menu_joypreset`, `menu_calibrategyro`, `menu_oggenable`, `menu_console` | **new** things only C could do, for data pages to call |
