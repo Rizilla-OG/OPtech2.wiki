@@ -55,3 +55,13 @@ A client without the mod's library skips those types instead of disconnecting.
 - Only read entities the client already has (`EntityState` returns false for others). Asking for unknown ones could move the entity list mid-frame.
 - Register models again in `RegisterMedia` and drop pointers in `ClearModels`. `vid_restart` throws the renderer away, and `snd_restart` throws sounds away.
 - Refresh client state before drawing (`GetState`). The values from last frame, or from the last level, are stale.
+
+
+## WorldVisible (version 13)
+
+`WorldVisible(from, to)`: true when no map geometry is between the two points. q2arpg uses it so a monster's
+bar shows only when the monster can be seen (unless it's after a player). A re-release game library (like q2arpg)
+can offer the effects extension too: it may hand every effect back to the engine and still read other entities'
+net fields with `NetFieldIndex` and `EntityNetField`, and their boxes with `EntityBox`.
+
+![q2arpg's monster bars on OpenTech2](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_q2arpg_monster_bars.png)

@@ -351,6 +351,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `r_cel_creases` | `1` | A | **new in M3** Cel shading's corner lines (where walls and faces meet) width in pixels; `0` none. Thinner than the outline looks inked. |
 | `r_cel_wobble` | `0` | A | **new in M3** Lines waver like a pen stroke by up to this many pixels; `0` straight. The pattern turns with the view. |
 | `r_cel_ink` | `000000` | A | **new in M3** The lines' colour: hex (`2a1a10`, dark brown) or `r g b` from 0 to 1. |
+| `g_fx_test` | `""` | | **new in M3** Our game: an effect shader on every live monster, `<effect>,<amount>` (`1` frozen, `2` burning, `3` shock, `4,0.5` half dissolved, `5` hologram, `6` ghost; `0` none). For trying them. See [[Net Fields]]. |
 | `r_cel_bands` | `3` | A | **new in M3** How many flat light steps cel shaded models get. |
 | `r_anisotropic` | `4` | A | Anisotropic texture filtering: `2`, `4`, `8`, `16`. Sharper floors at an angle, almost free. `4` by default from M3 (was `0`). |
 | `r_msaa_samples` | `0` | A | Anti-aliasing samples: `2`, `4`, `8`, `16`. Only counts your GPU supports are offered (`vid_msaa_max`). |

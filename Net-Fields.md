@@ -15,6 +15,8 @@ They're how the [[Health Bars]] know a monster's health, and how a flare lights 
 | `light` | int32 | anything | a light the client adds on the entity (see below) |
 | `layer_frame` | int16 | anything with a skeletal model | the frame of its second animation (see [[Animation]]) |
 | `layer_weight` | uint8 | same | how much of that animation shows, 0 to 100 percent; 0 = none |
+| `fx` | int32 | anything with a model | **new in M3** an effect shader on its model (see below) |
+| `fx_color` | int32 | same | the effect's colour, `0xRRGGBB`; 0 = the effect's own |
 
 `health` and `max_health` are set every frame for live monsters (`G_UpdateNetFields` in `src/game/g_extension.c`) and cleared for everything else.
 
@@ -32,6 +34,30 @@ One number holds a whole light:
 Game code makes one with `NetLight(radius, red, green, blue)` (colors 0 to 1) and puts it in `ent->net.light`. The effects library adds a light there every frame, with a little flicker, as long as the field isn't 0. The flare gun uses `NetLight(320, 0.6, 1.0, 0.5)`.
 
 Net fields aren't kept in save games, so set them where they get set again after a load (a think function, for example). The flare sets its light on every think.
+
+### The `fx` field (effect shaders)
+
+Any game library that sends net fields named `fx` and `fx_color` gets effect shaders on its models, drawn by the
+engine on Vulkan and OpenGL 3:
+
+| Bits of `fx` | Holds |
+|---|---|
+| 0-7 | the effect: 1 frozen, 2 burning, 3 shock, 4 dissolve, 5 hologram, 6 ghost (0 none) |
+| 8-15 | how strong, 0-255 (for dissolve: how much is gone) |
+
+| Effect | Looks |
+|---|---|
+| frozen | ice blue, frosted edges, a few glints |
+| burning | charred, flame bands crawling up, a bright rim |
+| shock | thin arcs crawling over it, flickering |
+| dissolve | eaten away by noise as the amount rises, with a glowing edge (raise it over a second or two for a death) |
+| hologram | see-through, one colour, scanlines running up |
+| ghost | see-through, pale, glowing at the edges |
+
+`fx_color` tints it (`0xRRGGBB`); 0 keeps each effect's own colour. In our game, `g_fx_test 1` puts frozen on
+every live monster, `g_fx_test 4,0.5` half-dissolves them, `g_fx_test 0` stops.
+
+![The six effects on a soldier, Vulkan above, OpenGL 3 below](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_model_fx_vulkan_gl3.png)
 
 ## Adding your own (game side)
 

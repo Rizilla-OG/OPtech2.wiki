@@ -80,3 +80,37 @@ Without a client game module the engine's built-in HUD draws as before. `cl_cgam
 ## Writing your own game library
 
 Start from `src/game/`. It already exports `GetGameAPI`, `GetCGameAPI` and `OPtech2_GetExtension`. The test mod in `mods/testmod/` shows a new weapon with its own client effect (temp entity 201, a double helix), built with no engine change at all; the check `test-mod` builds it and makes sure no engine source was touched.
+
+
+## World text (server extension version 6)
+
+`WorldText(player, origin, text, style)` puts text floating at a point in the world: damage numbers, pickups,
+names, status. `player` is a client number (from 0) for one player only, `-1` for everyone who can see the spot.
+Clients on our protocol draw it outlined over the view, under the HUD; it pops in, rises and shrinks away, and
+hides behind walls if its style says so.
+
+| Style | Look |
+|---|---|
+| `damage` | white, pops a little, hidden behind walls |
+| `damage_crit` | yellow, bigger, pops more |
+| `damage_fire`, `damage_shock`, `damage_corrosive`, `damage_cryo`, `damage_explosive` | the element's colour |
+| `damage_shield` | blue, a little smaller |
+| `pickup` | green, bigger, rises higher, seen through walls |
+| `status` | orange, rises a little |
+| `default` | white |
+
+A game or mod changes them or adds its own in `worldtext.txt` (in its folder), a line each:
+
+```
+// name  red green blue  size  rise  life  pop  walls  spread
+damage_crit  1 0.85 0.2  1.4  36  1.0  0.8  1  12
+```
+
+Colours 0 to 1; size the text's scale; rise how far it floats up, in units; life in seconds; pop how much
+bigger it starts; walls 1 hidden behind walls, 0 seen through; spread how far apart numbers at the same spot
+land. q2arpg sends its damage numbers this way on OpenTech2 (exact values, one per monster hit).
+
+The server extension also takes games built for an older version: they get the table with their own version
+number, so nothing they know moves.
+
+![q2arpg's damage numbers on OpenTech2](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_worldtext_q2arpg_damage.png)
