@@ -55,7 +55,8 @@ or without the driver support, Vulkan's advanced options on OpenGL 3.
 ## AMD Anti-Lag 2
 
 On Vulkan with a driver that has `VK_AMD_anti_lag` (RADV and AMD's drivers on RDNA cards), `vk_antilag 1`
-(the default) lets the driver time each frame so your input is read as late as possible. On other drivers and
+lets the driver time each frame so your input is read as late as possible. It's off by default: with it on, the
+renderer draws on the main thread instead of its own, which costs some frame rate. On other drivers and
 on OpenGL 3 it's dimmed in the menu and does nothing.
 
 ## Render scale, FSR 1 and sharpening

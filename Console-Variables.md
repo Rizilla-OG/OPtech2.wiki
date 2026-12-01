@@ -350,6 +350,8 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `r_upscaler` | `1` | A | **new in M3** How a smaller view is scaled up: `1` AMD FidelityFX Super Resolution 1 (clean edges), `0` nearest (big square pixels). FSR on OpenGL 3 needs OpenGL 3.3. |
 | `r_sharpen` | `0` | A | **new in M3** AMD contrast adaptive sharpening (FSR 1's RCAS), `0` off to `1` strongest, at any render scale. |
 | `r_smaa` | `1` | A | **new in M3** SMAA anti-aliasing: smooths jagged edges on the finished image (after the upscale; on Vulkan the cel outlines too), for much less than multisampling. `0` off. `2` and `3` show its edges and blending weights instead, for debugging. |
+| `r_threaded` | `1` | A | **new in M3** The renderer draws on its own thread: the game builds the next frame while the one before is drawn and shown (one frame more latency, more frames per second). `0` draws on the main thread, as before. The software renderer, and Vulkan with `vk_antilag 1`, always draw on the main thread. |
+| `r_syncdebug` | `0` | | **new in M3** Shows when the game has to wait for the renderer: `1` prints each frame that did, `2` every wait and what caused it. A frame of play should need none. |
 | `r_celshading` | `0` | A | **new in M3** `1`: cel shading, a comic book look: dark outlines where the view's depth bends or jumps (models and world edges), models lit in a few flat steps. The outlines work with multisampling too. |
 | `r_cel_outline` | `1.5` | A | **new in M3** Cel shading's silhouette (outer edge) width in pixels; `0` none. |
 | `r_cel_creases` | `1` | A | **new in M3** Cel shading's corner lines (where walls and faces meet) width in pixels; `0` none. Thinner than the outline looks inked. |
@@ -490,7 +492,7 @@ The same settings with `gl4_` instead of `gl3_`: `gl4_intensity` (1.5), `gl4_int
 | `vk_particle_att_a`, `_b`, `_c` | `0.01`, `0`, `0.01` | A | How particles shrink with distance. |
 | `vk_picmip` | `0` | | Lower texture detail. |
 | `vk_finish` | `0` | A | Wait for the GPU after each frame. |
-| `vk_antilag` | `1` | A | **new in M3** AMD Anti-Lag 2, where the driver has `VK_AMD_anti_lag` (RADV and AMD's own drivers on RDNA cards): the driver times each frame so input is read as late as possible. `0` off. |
+| `vk_antilag` | `0` | A | **new in M3** AMD Anti-Lag 2, where the driver has `VK_AMD_anti_lag` (RADV and AMD's own drivers on RDNA cards): the driver times each frame so input is read as late as possible. `1` on; the renderer then draws on the main thread instead of its own (see `r_threaded`). |
 | `vk_molten_fastmath`, `vk_molten_metalbuffer` | `0` | A | macOS (MoltenVK) options. |
 
 Vulkan only uses the first 32 dynamic lights; see [[Known Quirks]].
