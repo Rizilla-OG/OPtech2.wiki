@@ -326,4 +326,5 @@ The [[In-Game Editor]] for map entities; these work with it open or closed.
 | `nav_rebuild` | **new** build the navigation mesh again |
 | `rr_edicts [classname]` | **new** a re-release game's entities with health and position |
 | `crashtest fatal\|drop\|segv\|abort` | **new** (developer) make a crash report on purpose |
+| `update_open` | **new in M3** opens the newest release's download page in your browser (after the update check found one) |
 | `z_stats` | memory use |

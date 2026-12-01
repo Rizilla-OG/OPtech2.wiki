@@ -271,6 +271,9 @@ These are sent to the server as your player info.
 | `cl_footsteps` | `1` | | Play footstep sounds. |
 | `cl_laseralpha` | `0.3` | | How see-through laser beams are, from `0` invisible to `1` solid. |
 | `cl_explosion_fx` | `1` | ✓ | **new in M3** Explosions as a toon fireball (white-hot through yellow and orange to smoke, cooling and breaking apart), bright streaks shooting out, dark debris and hot sparks, and a hard flash. A game can colour them (see [[Game Library Extensions]], `Explosion`). `0` keeps Quake's own (the classic look). |
+| `cl_update_check` | `1` | ✓ | **new in M3** A few seconds after start, ask GitHub whether a newer OpenTech2 is out (one request, nothing else sent). When one is, the console says so and the main menu shows **Update available**. Builds made from source never check. In Options → game and HUD. |
+| `cl_update_previews` | `1` in previews, `0` in full releases | ✓ | **new in M3** Count preview releases as updates, not only finished milestones. In Options → game and HUD. |
+| `cl_update_found`, `cl_update_version` | `0`, `""` | | **new in M3** Read only: whether the update check found a newer release, and its tag. |
 | `cl_r1q2_lightstyle` | `1` | A | Rocket light colors as in R1Q2. `0` the 1997 colors. |
 | `cl_limitsparksounds` | `0` | A | `1` limits the sounds from shooting power screens and shields to 16, which helps some OpenAL setups that go quiet under too many sounds. |
 | `cl_model_preview_start` | `84` | A | Player setup: first animation frame of the model preview (the salute). `-1` no animation. |
