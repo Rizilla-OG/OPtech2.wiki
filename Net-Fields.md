@@ -61,6 +61,20 @@ engine on Vulkan and OpenGL 3:
 
 Effect 11 (fireball) is the engine's own, for explosions (see [[Console Variables]], `cl_explosion_fx`).
 
+**A mod's own effects (new in M3):** numbers 32 to 255 are defined by the mod in `effects.txt` in its folder, a
+line each: a name, a built-in look, its colour, and how it's tuned (speed, pattern size, rim glow, how see-through):
+
+```
+// number  name         look      red green blue  speed  size  rim  see_through
+32         plasma_burn  burning   0.3 0.6 1.0     2.5    0.5   1.5  0
+33         toxic_ghost  ghost     0.4 1.0 0.2     1      1     2    0.8
+```
+
+The game sends the number like a built-in one (`g_fx_test 32` in our game). The full column list is in the
+engine repo's `mods/EFFECTS.md`. A line that doesn't read is printed in the console and left out.
+
+![Built-in looks (top) and recipes built on them (bottom)](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_model_fx_recipes.png)
+
 `fx_color` tints it (`0xRRGGBB`); 0 keeps each effect's own colour. In our game, `g_fx_test 1` puts frozen on
 every live monster, `g_fx_test 4,0.5` half-dissolves them, `g_fx_test 7,1,1` makes them glow through walls,
 `g_fx_test 9,0.6` breaks their shields, `g_fx_test 0` stops.
