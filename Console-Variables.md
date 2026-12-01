@@ -337,7 +337,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 |---|---|---|---|
 | `vid_renderer` | `gl3` | A | Which renderer: `gl3` OpenGL 3.2, `vk` Vulkan, `soft` software (from M3 only for tests). The M2 download also has `gl4` OpenGL 4.6, `gles3` OpenGL ES 3 and `gl1` OpenGL 1.4, retired in M3: a setting naming one starts OpenGL 3. Needs `vid_restart`. |
 | `vid_fullscreen` | `0` | A | `0` window, `1` real fullscreen (changes the display mode), `2` borderless fullscreen window. |
-| `r_mode` | `4` | | Resolution. `-1` uses `r_customwidth` and `r_customheight`, `-2` your desktop's size. See the list below. |
+| `r_mode` | `-2` | A | Resolution. `-1` uses `r_customwidth` and `r_customheight`, `-2` your desktop's size. See the list below. |
 | `r_customwidth`, `r_customheight` | `1024`, `768` | A | The resolution for `r_mode -1`. |
 | `vid_displayindex` | `0` | A | Which monitor to use. |
 | `vid_displayrefreshrate` | `-1` | A | Your monitor's refresh rate. `-1` asks the system. Set it if your driver reports it wrong (59 instead of 59.95). |
@@ -359,7 +359,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `r_cel_ink` | `000000` | A | **new in M3** The lines' colour: hex (`2a1a10`, dark brown) or `r g b` from 0 to 1. |
 | `g_fx_test` | `""` | | **new in M3** Our game: an effect shader on every live monster, `<effect>,<amount>` (`1` frozen, `2` burning, `3` shock, `4,0.5` half dissolved, `5` hologram, `6` ghost, `7` glow, `8` shield, `9,0.6` shield breaking, `10` paint; `0` none; a third number `1` also shows them through walls, e.g. `7,1,1`). For trying them. See [[Net Fields]]. |
 | `r_cel_bands` | `3` | A | **new in M3** How many flat light steps cel shaded models get. |
-| `r_anisotropic` | `4` | A | Anisotropic texture filtering: `2`, `4`, `8`, `16`. Sharper floors at an angle, almost free. `4` by default from M3 (was `0`). |
+| `r_anisotropic` | `16` | A | Anisotropic texture filtering: `0` off, `2`, `4`, `8`, `16`. Keeps floors and walls seen at an angle sharp instead of smeared, for almost no cost. `16` by default from M3 (was `0`). |
 | `r_msaa_samples` | `0` | A | Anti-aliasing samples: `2`, `4`, `8`, `16`. Only counts your GPU supports are offered (`vid_msaa_max`). |
 | `vid_msaa_max` | `-1` | | **new** Set by the renderer: the most anti-aliasing samples your GPU gives. |
 
