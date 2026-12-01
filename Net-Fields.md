@@ -42,8 +42,9 @@ engine on Vulkan and OpenGL 3:
 
 | Bits of `fx` | Holds |
 |---|---|
-| 0-7 | the effect: 1 frozen, 2 burning, 3 shock, 4 dissolve, 5 hologram, 6 ghost (0 none) |
-| 8-15 | how strong, 0-255 (for dissolve: how much is gone) |
+| 0-7 | the effect: 1 frozen, 2 burning, 3 shock, 4 dissolve, 5 hologram, 6 ghost, 7 glow, 8 shield, 9 shield break, 10 paint (0 none) |
+| 8-15 | how strong, 0-255 (for dissolve: how much is gone; for shield break: how much is left) |
+| 16 | seen through walls: a faint glowing copy is drawn over the world too |
 
 | Effect | Looks |
 |---|---|
@@ -53,9 +54,20 @@ engine on Vulkan and OpenGL 3:
 | dissolve | eaten away by noise as the amount rises, with a glowing edge (raise it over a second or two for a death) |
 | hologram | see-through, one colour, scanlines running up |
 | ghost | see-through, pale, glowing at the edges |
+| glow | a soft pulsing light at the edges and a touch of the colour (q2arpg: floor loot by rarity) |
+| shield | a bubble floating just off the body: a cage of glowing hex edges with a light sweeping up; the amount sets how bright (a hit's flash, a faint recharge shimmer) |
+| shield break | the bubble coming apart cell by cell, crackling, as the amount drops to 0 |
+| paint | the model recoloured to `fx_color` by brightness, keeping its texture's detail, with a pulsing rim (q2arpg: red and white loot chests; team colours) |
+
+Effect 11 (fireball) is the engine's own, for explosions (see [[Console Variables]], `cl_explosion_fx`).
 
 `fx_color` tints it (`0xRRGGBB`); 0 keeps each effect's own colour. In our game, `g_fx_test 1` puts frozen on
-every live monster, `g_fx_test 4,0.5` half-dissolves them, `g_fx_test 0` stops.
+every live monster, `g_fx_test 4,0.5` half-dissolves them, `g_fx_test 7,1,1` makes them glow through walls,
+`g_fx_test 9,0.6` breaks their shields, `g_fx_test 0` stops.
+
+![The shield and shield break, Vulkan and OpenGL 3](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_model_fx_shield_vulkan_gl3.png)
+
+![q2arpg's loot chests painted red and white](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_q2arpg_chest_paint_vulkan_gl3.png)
 
 ![The six effects on a soldier, Vulkan above, OpenGL 3 below](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_model_fx_vulkan_gl3.png)
 

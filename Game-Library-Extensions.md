@@ -114,3 +114,16 @@ The server extension also takes games built for an older version: they get the t
 number, so nothing they know moves.
 
 ![q2arpg's damage numbers on OpenTech2](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_worldtext_q2arpg_damage.png)
+
+## Coloured explosions (server extension version 7)
+
+`Explosion(origin, type, color, scale)` sets off an explosion in a colour: `type` is the temp entity it would be
+(`TE_ROCKET_EXPLOSION`, `TE_GRENADE_EXPLOSION`, `TE_EXPLOSION1_NP`...), which picks its sound and model; `color` is
+`0xRRGGBB` (0 keeps the fire's own orange); `scale` its size (1 normal). With `cl_explosion_fx` on, the fireball's
+bands, the streaks and the light all follow the colour. Players on our protocol get it as a coloured explosion,
+everyone else gets the plain temp entity, so a game calls it in place of writing the temp entity. q2arpg uses it
+for its element blasts:
+
+![q2arpg's fire, shock, corrosive and cryo blasts](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_explosion_elements_q2arpg.png)
+
+Games built for server extension 5 or 6 still connect; they get the table without the newer calls.

@@ -270,6 +270,7 @@ These are sent to the server as your player info.
 | `cl_entities` | `1` | | Draw entities at all. |
 | `cl_footsteps` | `1` | | Play footstep sounds. |
 | `cl_laseralpha` | `0.3` | | How see-through laser beams are, from `0` invisible to `1` solid. |
+| `cl_explosion_fx` | `1` | ✓ | **new in M3** Explosions as a toon fireball (white-hot through yellow and orange to smoke, cooling and breaking apart), bright streaks shooting out, dark debris and hot sparks, and a hard flash. A game can colour them (see [[Game Library Extensions]], `Explosion`). `0` keeps Quake's own (the classic look). |
 | `cl_r1q2_lightstyle` | `1` | A | Rocket light colors as in R1Q2. `0` the 1997 colors. |
 | `cl_limitsparksounds` | `0` | A | `1` limits the sounds from shooting power screens and shields to 16, which helps some OpenAL setups that go quiet under too many sounds. |
 | `cl_model_preview_start` | `84` | A | Player setup: first animation frame of the model preview (the salute). `-1` no animation. |
@@ -351,7 +352,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `r_cel_creases` | `1` | A | **new in M3** Cel shading's corner lines (where walls and faces meet) width in pixels; `0` none. Thinner than the outline looks inked. |
 | `r_cel_wobble` | `0` | A | **new in M3** Lines waver like a pen stroke by up to this many pixels; `0` straight. The pattern turns with the view. |
 | `r_cel_ink` | `000000` | A | **new in M3** The lines' colour: hex (`2a1a10`, dark brown) or `r g b` from 0 to 1. |
-| `g_fx_test` | `""` | | **new in M3** Our game: an effect shader on every live monster, `<effect>,<amount>` (`1` frozen, `2` burning, `3` shock, `4,0.5` half dissolved, `5` hologram, `6` ghost; `0` none). For trying them. See [[Net Fields]]. |
+| `g_fx_test` | `""` | | **new in M3** Our game: an effect shader on every live monster, `<effect>,<amount>` (`1` frozen, `2` burning, `3` shock, `4,0.5` half dissolved, `5` hologram, `6` ghost, `7` glow, `8` shield, `9,0.6` shield breaking, `10` paint; `0` none; a third number `1` also shows them through walls, e.g. `7,1,1`). For trying them. See [[Net Fields]]. |
 | `r_cel_bands` | `3` | A | **new in M3** How many flat light steps cel shaded models get. |
 | `r_anisotropic` | `4` | A | Anisotropic texture filtering: `2`, `4`, `8`, `16`. Sharper floors at an angle, almost free. `4` by default from M3 (was `0`). |
 | `r_msaa_samples` | `0` | A | Anti-aliasing samples: `2`, `4`, `8`, `16`. Only counts your GPU supports are offered (`vid_msaa_max`). |
