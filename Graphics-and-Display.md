@@ -81,6 +81,14 @@ jumps (models and world edges) and models lit in a few flat steps. `r_cel_outlin
 (1.5 pixels), `r_cel_bands` the number of light steps (3). A game can turn it on by default in its own config.
 On Vulkan the outlines are left out while multisampling is on (the toon lighting stays).
 
+**Hand-drawn line work:** every part is its own setting, off when 0. `r_cel_outline` (outer edges) and
+`r_cel_creases` (corners where faces meet) set the two line widths; a thick outline with thin corner lines looks
+inked. `r_cel_wobble` makes lines waver like a pen stroke. `r_cel_ink` colours them (black, or a dark brown such as
+`2a1a10` for a softer look). Corners get their lines from any angle: the test is how the slope of the distance
+turns, which a flat surface never does.
+
+![Outlines; plus corner lines; plus wobble; dark brown ink](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_cel_lines_vulkan_outline_corners_wobble_ink.png)
+
 ![Cel shading off and on](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_cel_vulkan_off_on.png)
 
 ## Speed on big maps

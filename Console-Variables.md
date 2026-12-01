@@ -347,7 +347,10 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `r_sharpen` | `0` | A | **new in M3** AMD contrast adaptive sharpening (FSR 1's RCAS), `0` off to `1` strongest, at any render scale. |
 | `r_smaa` | `1` | A | **new in M3** SMAA anti-aliasing: smooths jagged edges on the finished image (after the upscale; on Vulkan the cel outlines too), for much less than multisampling. `0` off. `2` and `3` show its edges and blending weights instead, for debugging. |
 | `r_celshading` | `0` | A | **new in M3** `1`: cel shading, a comic book look: dark outlines where the view's depth bends or jumps (models and world edges), models lit in a few flat steps. Vulkan leaves the outlines out while multisampling is on. |
-| `r_cel_outline` | `1.5` | A | **new in M3** Cel shading's line width in pixels. |
+| `r_cel_outline` | `1.5` | A | **new in M3** Cel shading's silhouette (outer edge) width in pixels; `0` none. |
+| `r_cel_creases` | `1` | A | **new in M3** Cel shading's corner lines (where walls and faces meet) width in pixels; `0` none. Thinner than the outline looks inked. |
+| `r_cel_wobble` | `0` | A | **new in M3** Lines waver like a pen stroke by up to this many pixels; `0` straight. The pattern turns with the view. |
+| `r_cel_ink` | `000000` | A | **new in M3** The lines' colour: hex (`2a1a10`, dark brown) or `r g b` from 0 to 1. |
 | `r_cel_bands` | `3` | A | **new in M3** How many flat light steps cel shaded models get. |
 | `r_anisotropic` | `4` | A | Anisotropic texture filtering: `2`, `4`, `8`, `16`. Sharper floors at an angle, almost free. `4` by default from M3 (was `0`). |
 | `r_msaa_samples` | `0` | A | Anti-aliasing samples: `2`, `4`, `8`, `16`. Only counts your GPU supports are offered (`vid_msaa_max`). |
