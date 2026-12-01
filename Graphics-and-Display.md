@@ -46,8 +46,11 @@ or without the driver support, Vulkan's advanced options on OpenGL 3.
 - `vid_maxfps 0` (the default) is automatic: with vertical sync, the display's refresh rate; with
   `vid_vrr 1`, a few frames under it, so every frame stays inside a FreeSync or G-Sync display's range.
 - `vid_maxfps_background` (30) caps the game while its window isn't in front.
-- The frame pacer sleeps until the next frame instead of spinning, so a capped game no longer keeps a CPU
-  core at 100%.
+- The frame pacer sleeps until just before the next frame instead of spinning, so a capped game no longer keeps
+  a CPU core at 100%. It learns how much a sleep overshoots on your system and spins only for that last bit (a
+  few hundred microseconds on Linux), so frames land as exactly as before for about half the CPU of the first
+  pacer. On Windows 10 1803 and newer it sleeps on a high-resolution timer.
+- `vid_maxfps` between 0 and 1 counts as 1; below 0 means automatic.
 
 ## AMD Anti-Lag 2
 
@@ -79,7 +82,8 @@ SMAA leaves low-contrast edges alone on purpose, so dark scenes change less. `r_
 `r_celshading 1` gives a comic book look on both renderers: dark outlines where the view's depth bends or
 jumps (models and world edges) and models lit in a few flat steps. `r_cel_outline` sets the line width
 (1.5 pixels), `r_cel_bands` the number of light steps (3). A game can turn it on by default in its own config.
-On Vulkan the outlines are left out while multisampling is on (the toon lighting stays).
+The outlines work with multisampling on too (on Vulkan since M3 preview 2; before that they were left out
+while multisampling was on, so the High and Ultra presets seemed to turn cel shading off).
 
 **Hand-drawn line work:** every part is its own setting, off when 0. `r_cel_outline` (outer edges) and
 `r_cel_creases` (corners where faces meet) set the two line widths; a thick outline with thin corner lines looks

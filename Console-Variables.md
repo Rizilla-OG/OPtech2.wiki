@@ -111,10 +111,10 @@ These aren't cvars. They're given with a `-`, only at startup.
 | `colorterminal` | `1` | A | Color the text the game prints to a terminal. |
 | `timescale` | `1` | | Speeds up or slows down the game: `0.5` is half speed. Needs `cheats` in multiplayer. |
 | `fixedtime` | `0` | | **changed** Each frame moves the clock on by exactly this many microseconds, however long it really took. `16667` = one 60 Hz tick per frame. Used by the automated checks so everything lines up tick for tick. |
-| `busywait` | `1` | A | `1` waits for the next frame by spinning the CPU, which is very accurate but keeps a core busy. `0` sleeps instead: kinder to the CPU but less exact, especially on Windows. |
+| `busywait` | `1` | A | The last moment before a frame (shorter than a sleep can be trusted to land, learned as the game runs): `1` spins the CPU for it, which is exact; `0` sleeps instead, kinder to the CPU but less exact, especially on Windows. Further from a frame the pacer always sleeps. |
 | `cl_async` | `1` | A | `1` draws frames separately from the game's network frames, so you can draw at any frame rate without the movement bugs high frame rates used to cause. `0` runs everything in lockstep like the 1997 game. |
 | `cl_maxfps` | `-1` | A | How often the client sends and handles network frames when `cl_async` is on. `-1` picks a good rate to go with `vid_maxfps`. Values between 45 and 90 work best. |
-| `vid_maxfps` | `0` | A | The highest frame rate drawn. `0` (the default from M3) is automatic: the display's refresh rate with vsync, a few frames under it with `vid_vrr 1`, else 300. Before M3 the default was 300. |
+| `vid_maxfps` | `0` | A | The highest frame rate drawn. `0` (the default from M3) is automatic: the display's refresh rate with vsync, a few frames under it with `vid_vrr 1`, else 300. Before M3 the default was 300. Between 0 and 1 counts as 1; below 0 is automatic. |
 | `vid_vrr` | `0` | A | **new in M3** `1`: your display is FreeSync or G-Sync. With `vid_maxfps 0` the game then stays a few frames under the refresh rate, so every frame lands in the variable refresh range. |
 | `vid_maxfps_background` | `30` | A | **new in M3** The highest frame rate while the game window isn't in front. `0` no limit. |
 | `timedemo` | `0` | | `1` plays demos as fast as possible and prints the frame rate and frame times (average, median, 95th and 99th percentile, worst). |
@@ -272,7 +272,7 @@ These are sent to the server as your player info.
 | `cl_laseralpha` | `0.3` | | How see-through laser beams are, from `0` invisible to `1` solid. |
 | `cl_explosion_fx` | `1` | ✓ | **new in M3** Explosions as a toon fireball (white-hot through yellow and orange to smoke, cooling and breaking apart), bright streaks shooting out, dark debris and hot sparks, and a hard flash. A game can colour them (see [[Game Library Extensions]], `Explosion`). `0` keeps Quake's own (the classic look). |
 | `cl_update_check` | `1` | ✓ | **new in M3** A few seconds after start, ask GitHub whether a newer OpenTech2 is out (one request, nothing else sent). When one is, the console says so and the main menu shows **Update available**. The environment variable `OPTECH2_NO_UPDATE_CHECK` turns it off too (the test suite sets it). In Options → game and HUD. |
-| `cl_update_previews` | `1` in previews, `0` in full releases | ✓ | **new in M3** Count preview releases as updates, not only finished milestones. In Options → game and HUD. |
+| `cl_update_previews` | `-1` | ✓ | **new in M3** Count preview releases as updates: `1` yes, `0` only finished milestones, `-1` (the default) as this build: previews for a preview build, not for a full release. In Options → game and HUD ("as this build", yes, no). |
 | `cl_update_found`, `cl_update_version` | `0`, `""` | | **new in M3** Read only: whether the update check found a newer release, and its tag. |
 | `cl_r1q2_lightstyle` | `1` | A | Rocket light colors as in R1Q2. `0` the 1997 colors. |
 | `cl_limitsparksounds` | `0` | A | `1` limits the sounds from shooting power screens and shields to 16, which helps some OpenAL setups that go quiet under too many sounds. |
@@ -350,7 +350,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `r_upscaler` | `1` | A | **new in M3** How a smaller view is scaled up: `1` AMD FidelityFX Super Resolution 1 (clean edges), `0` nearest (big square pixels). FSR on OpenGL 3 needs OpenGL 3.3. |
 | `r_sharpen` | `0` | A | **new in M3** AMD contrast adaptive sharpening (FSR 1's RCAS), `0` off to `1` strongest, at any render scale. |
 | `r_smaa` | `1` | A | **new in M3** SMAA anti-aliasing: smooths jagged edges on the finished image (after the upscale; on Vulkan the cel outlines too), for much less than multisampling. `0` off. `2` and `3` show its edges and blending weights instead, for debugging. |
-| `r_celshading` | `0` | A | **new in M3** `1`: cel shading, a comic book look: dark outlines where the view's depth bends or jumps (models and world edges), models lit in a few flat steps. Vulkan leaves the outlines out while multisampling is on. |
+| `r_celshading` | `0` | A | **new in M3** `1`: cel shading, a comic book look: dark outlines where the view's depth bends or jumps (models and world edges), models lit in a few flat steps. The outlines work with multisampling too. |
 | `r_cel_outline` | `1.5` | A | **new in M3** Cel shading's silhouette (outer edge) width in pixels; `0` none. |
 | `r_cel_creases` | `1` | A | **new in M3** Cel shading's corner lines (where walls and faces meet) width in pixels; `0` none. Thinner than the outline looks inked. |
 | `r_cel_wobble` | `0` | A | **new in M3** Lines waver like a pen stroke by up to this many pixels; `0` straight. The pattern turns with the view. |

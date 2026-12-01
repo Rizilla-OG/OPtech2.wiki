@@ -8,7 +8,7 @@ OpenTech2 gives them a map of where they can walk, a **navigation mesh**, and le
 
 When a map loads, the server builds the mesh from the world's solid brushes (clip brushes count, doors and lifts don't) with [Recast/Detour](https://github.com/recastnavigation/recastnavigation) 1.6.0, bundled unchanged.
 
-- It's cached in `navigation/<map>.otnav` in the game folder, in your user folder. Building takes about 0.2-0.4 s for a stock map, once; after that it loads in about 1 ms.
+- It's cached in `navigation/<map>.otnav` in the game folder, in your user folder. Building takes about 0.1-0.4 s for a stock map, once (on every CPU core: Call of the Machine's big mgu2m1 takes 0.6 s); after that it loads in about 1 ms.
 - The cache is rebuilt by itself when the map, its `.ent` override file or its re-release `.nav` file changes, or when the engine's cache version goes up.
 - Maps are cut into 512-unit tiles.
 
