@@ -335,7 +335,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 
 | Cvar | Default | Flags | What it does |
 |---|---|---|---|
-| `vid_renderer` | `gl3` | A | Which renderer: `gl3` OpenGL 3.2, `vk` Vulkan, `soft` software (from M3 only for tests). The M2 download also has `gl4` OpenGL 4.6, `gles3` OpenGL ES 3 and `gl1` OpenGL 1.4, retired in M3: a setting naming one starts OpenGL 3. Needs `vid_restart`. |
+| `vid_renderer` | `vk` | A | Which renderer: `vk` Vulkan (if it can't start, OpenGL 3, then software), `gl3` OpenGL 3.2, `soft` software (from M3 only for tests). The M2 download also has `gl4` OpenGL 4.6, `gles3` OpenGL ES 3 and `gl1` OpenGL 1.4, retired in M3: a setting naming one starts OpenGL 3. Needs `vid_restart`. |
 | `vid_fullscreen` | `0` | A | `0` window, `1` real fullscreen (changes the display mode), `2` borderless fullscreen window. |
 | `r_mode` | `-2` | A | Resolution. `-1` uses `r_customwidth` and `r_customheight`, `-2` your desktop's size. See the list below. |
 | `r_customwidth`, `r_customheight` | `1024`, `768` | A | The resolution for `r_mode -1`. |
