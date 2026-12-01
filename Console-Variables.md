@@ -345,10 +345,11 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `r_renderscale` | `1` | A | **new in M3** Draws the 3D view at this fraction of its size (0.25 to 1) and scales it up: faster on slower GPUs. The HUD and menus stay sharp. |
 | `r_upscaler` | `1` | A | **new in M3** How a smaller view is scaled up: `1` AMD FidelityFX Super Resolution 1 (clean edges), `0` nearest (big square pixels). FSR on OpenGL 3 needs OpenGL 3.3. |
 | `r_sharpen` | `0` | A | **new in M3** AMD contrast adaptive sharpening (FSR 1's RCAS), `0` off to `1` strongest, at any render scale. |
+| `r_smaa` | `1` | A | **new in M3** SMAA anti-aliasing: smooths jagged edges on the finished image (after the upscale; on Vulkan the cel outlines too), for much less than multisampling. `0` off. `2` and `3` show its edges and blending weights instead, for debugging. |
 | `r_celshading` | `0` | A | **new in M3** `1`: cel shading, a comic book look: dark outlines where the view's depth bends or jumps (models and world edges), models lit in a few flat steps. Vulkan leaves the outlines out while multisampling is on. |
 | `r_cel_outline` | `1.5` | A | **new in M3** Cel shading's line width in pixels. |
 | `r_cel_bands` | `3` | A | **new in M3** How many flat light steps cel shaded models get. |
-| `r_anisotropic` | `0` | A | Anisotropic texture filtering: `2`, `4`, `8`, `16`. Sharper floors at an angle, almost free. |
+| `r_anisotropic` | `4` | A | Anisotropic texture filtering: `2`, `4`, `8`, `16`. Sharper floors at an angle, almost free. `4` by default from M3 (was `0`). |
 | `r_msaa_samples` | `0` | A | Anti-aliasing samples: `2`, `4`, `8`, `16`. Only counts your GPU supports are offered (`vid_msaa_max`). |
 | `vid_msaa_max` | `-1` | | **new** Set by the renderer: the most anti-aliasing samples your GPU gives. |
 

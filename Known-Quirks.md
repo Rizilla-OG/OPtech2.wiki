@@ -12,6 +12,7 @@ Things that don't work yet, work oddly, or have a limit you might run into. The 
 
 **OpenGL 3**
 - AMD FSR 1 needs OpenGL 3.3; on older drivers a reduced render scale is stretched plainly.
+- SMAA doesn't smooth the cel shading outlines (they're drawn after it; Vulkan smooths them).
 - At a reduced render scale, particles keep their full pixel size.
 - Every texture is treated as having alpha, even solid ones. Nothing looks wrong, but it costs a little speed.
 

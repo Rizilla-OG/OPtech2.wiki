@@ -16,7 +16,7 @@ that row, so you can keep flipping.
 | Page | What's on it |
 |---|---|
 | display | renderer, video mode, fullscreen, ui scale, vertical sync, variable refresh, max fps, background fps, brightness, field of view |
-| quality | texture filter, anisotropic filtering, multisampling, the renderer's colour settings, bloom, dynamic light, cel shading (outline width, light steps) |
+| quality | texture filter, anisotropic filtering, multisampling, SMAA, the renderer's colour settings, bloom, dynamic light, cel shading (outline width, light steps) |
 | upscaling | render scale, upscaler (AMD FSR 1 or nearest), sharpening |
 | performance | AMD Anti-Lag 2, fps counter, performance overlay |
 | advanced | Vulkan's pixel size and colour boost |
@@ -25,11 +25,11 @@ The **preset** row at the top of every page sets many options at once:
 
 | Preset | What it does |
 |---|---|
-| low | render scale 0.75 with FSR 1, light sharpening, no anisotropic, no multisampling, no bloom |
-| medium | full scale, 4x anisotropic, no multisampling, no bloom |
-| high | full scale, 8x anisotropic, 4x multisampling, no bloom |
-| ultra | full scale, 16x anisotropic, 8x multisampling (or your GPU's most), light sharpening, bloom |
-| classic | the original look at today's speed: square texture pixels (nearest), no smoothing, no bloom |
+| low | render scale 0.75 with FSR 1, light sharpening, SMAA, no anisotropic, no multisampling, no bloom |
+| medium | full scale, SMAA, 4x anisotropic, no multisampling, no bloom (what a new game starts with) |
+| high | full scale, SMAA, 8x anisotropic, 4x multisampling, no bloom |
+| ultra | full scale, SMAA, 16x anisotropic, 8x multisampling (or your GPU's most), light sharpening, bloom |
+| classic | the original look at today's speed: square texture pixels (nearest), no smoothing, no SMAA, no bloom |
 | custom | shown when your settings match none of the above |
 
 Changes that restart the video (renderer, mode, vertical sync, multisampling) wait across all pages until
@@ -62,6 +62,17 @@ on OpenGL 3 it's dimmed in the menu and does nothing.
 `r_sharpen` (0 to 1) is AMD's contrast adaptive sharpening and works at any scale, full scale too.
 
 ![Native, half with nearest, half with FSR 1, FSR 1 with sharpening](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_fsr1_vulkan_grid.png)
+
+## SMAA
+
+`r_smaa 1` (on by default, Options → video → quality) is SMAA: it finds jagged edges in the finished image and
+blends across them, for much less than multisampling costs. It runs after FSR's upscale, so it works at any render
+scale; on Vulkan it also runs after the cel outlines and smooths them (on OpenGL 3 they're drawn after it). It can
+be used with multisampling too: SMAA also catches edges inside textures and on lines that multisampling misses.
+SMAA leaves low-contrast edges alone on purpose, so dark scenes change less. `r_smaa 2` and `3` show what it found
+(edges, blending weights), for debugging.
+
+![SMAA off and on, over r_showtris lines](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_smaa_vulkan_off_on.png)
 
 ## Cel shading
 
