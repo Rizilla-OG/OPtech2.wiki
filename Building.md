@@ -51,7 +51,7 @@ Release packages carry Jolt's license as `misc/docs/LICENSE-Jolt.txt`.
 
 ## Code style
 
-- C in id's style: tabs, Allman braces, the return type on its own line (`.clang-format`). The pre-commit hook formats only the lines you changed.
+- C in id's style: tabs, Allman braces, the return type on its own line (`.clang-format`). The whole tree went through it once (bundled libraries, the re-release game code and the shader-source files excepted); since then the pre-commit hook formats the lines you change. `git blame` skips the formatting commits when you run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once (GitHub does it by itself).
 - Comments on OpenTech2 changes start with `optech2:`, so they stand out from upstream code.
 - Every change gets a line in `CHANGES.md`. See `CONTRIBUTING.md`.
 

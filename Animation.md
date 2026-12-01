@@ -11,6 +11,9 @@ Quake II models change frame ten times a second, and the client slides between t
 
 IQM models load both ways: they keep their skeleton, and every frame is also baked for `r_skeletalanimation 0`.
 
+Either way the work happens on the graphics card (`r_gpumodels 1`, the default): the model's frames and bone
+weights are uploaded once, and each frame only the bones' positions are sent. `r_gpumodels 0` does it on the CPU.
+
 Plain MD2 models have no bones. Layers do nothing on them; frame events work.
 
 ## Layers

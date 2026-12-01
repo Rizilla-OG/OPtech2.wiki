@@ -392,6 +392,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `r_lockpvs` | `0` | | `1` freezes what counts as visible where you stand, so you can walk around and see what's culled. |
 | `r_cull` | `1` | | Skip drawing what's outside the view. |
 | `r_lerpmodels` | `1` | | Smooth model animation between frames. |
+| `r_gpumodels` | `1` | A | Animate models on the graphics card (frames and skeletons); 0 does it on the CPU, the old way. Same picture either way. |
 | `r_norefresh` | `0` | | `1` stops drawing the 3D view. |
 | `r_speeds` | `0` | | `1` prints drawing stats each frame. |
 | `r_showtris` | `0` | | `1` outlines every triangle drawn. |

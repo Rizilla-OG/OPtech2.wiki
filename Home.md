@@ -74,16 +74,16 @@ It doesn't try to out-feature Unreal or Unity; it stands out where they are weak
 
 ## By the numbers
 
-How much OpenTech2 has added to Yamagi Quake II Remaster since the fork. Counted with `python3 tools/code_stats.py` in the engine repo (lines git sees as added and removed since upstream commit `511b7b0e2`), and brought up to date as features land.
+How much OpenTech2 has added to Yamagi Quake II Remaster since the fork. Counted with `python3 tools/code_stats.py` in the engine repo (lines git sees as added and removed since upstream commit `511b7b0e2`, changes to spacing alone left out), and brought up to date as features land.
 
 | What | Lines added | Lines removed | Files |
 |---|---|---|---|
-| Our C/C++ engine and game code | 85,910 | 36,283 | 306 |
+| Our C/C++ engine and game code | 92,222 | 38,616 | 386 |
 | Re-release client game code, brought in and adapted | 8,005 | 0 | 11 |
-| Tests and tools | 14,168 | 0 | 93 |
-| Docs in the repo (CHANGES, mods/*.md, README) | 4,430 | 382 | 22 |
+| Tests and tools | 14,185 | 0 | 93 |
+| Docs in the repo (CHANGES, mods/*.md, README) | 4,589 | 382 | 22 |
 | Bundled libraries (Jolt, Recast/Detour, Lua, Dear ImGui) | 233,730 | 0 | 662 |
-| Everything | 362,422 | 37,433 | 1,207 |
+| Everything | 369,512 | 39,796 | 1,292 |
 
-The bundled libraries are other people's code, included unchanged (see [[Building]]). Leaving them out, OpenTech2 is about 112,000 lines of new code, tests and docs. This wiki isn't counted.
+The bundled libraries are other people's code, included unchanged (see [[Building]]). Leaving them out, OpenTech2 is about 119,000 lines of new code, tests and docs. This wiki isn't counted.
 

@@ -99,6 +99,17 @@ turns, which a flat surface never does.
 
 Vulkan keeps the whole world on the GPU from M3 and only sends what to draw each frame. Call of the
 Machine's mgu2m1 went from 36 to about 1000 frames a second in `timerefresh`, its worst dips in play from 45 to
-400.
+400. OpenGL 3 does the same (its gain is smaller, as it already batched its drawing well).
+
+A few more things keep the CPU free, on both renderers unless noted:
+
+- **Models animate on the GPU.** Each model's frames, and the skinning weights of MD5 and IQM models, go to the
+  graphics card the first time it's drawn; the card blends the frames or bends the mesh around the bones. In a
+  q2arpg crowd the CPU does about a third less work per frame (a quarter on OpenGL 3). `r_gpumodels 0` goes back
+  to animating on the CPU; on Vulkan, models casting simple shadows (`r_shadows 1`) always use the CPU.
+- **Dynamic lights** (rockets, muzzle flashes, glowing powerups) are worked out per pixel by the shader, which also
+  decides which walls they reach, so a lit wall stays on the GPU.
+- **Flickering and pulsing lights** (Vulkan): a wall's light map is rebuilt only when one of its lights changes
+  (ten times a second at most), not every frame.
 
 Every cvar is in [[Console Variables]] (Video, and the Vulkan section).
