@@ -52,6 +52,11 @@ why. The video menu uses it for options that can't work right now:
 }
 ```
 
+**Tabs (new in M3):** the page keys `tabs` (`label=page;label=page;...`), `tab_cvar` and `tab_lua` put tabs in
+the re-release look's top bar. TAB, the number keys and a click switch them: the tab's page goes into `tab_cvar`
+and the page script's `tab_lua` runs (with no `tab_lua`, the tab's page simply replaces this one). An item with
+`"if" "!styled"` shows only in the classic look, as the video pages' own "page" row does.
+
 `menu_cursor <n>` puts the top page's cursor on its item `n`: the video pages switch tabs with a `page` choice
 whose Lua opens the next page in place of this one and keeps the cursor on that row.
 

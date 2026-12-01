@@ -45,6 +45,7 @@ same height as the letters around it. A font name is looked for as `fonts/<name>
 |---|---|---|
 | `r_ttffont` | `Hack-Regular` | the first font. `""` uses the old 8x8 bitmap font instead (ASCII only). |
 | `r_ttffont_fallback` | `NotoSans-Bold;NotoSansJP-Regular;NotoSansKR-Regular` | fonts that fill in characters the first one lacks, in order |
+| `r_ttffont_menu` | `ShareTechMono-Regular` | **new in M3** the menus' font (the re-release look), in front of the chain above; `""` draws menus in the same fonts as everything else. Share Tech Mono ships in `baseq2/fonts/` under the SIL Open Font License. |
 
 Both are saved in your config and take effect when the renderer starts again (`vid_restart`).
 
