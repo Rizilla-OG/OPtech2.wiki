@@ -76,3 +76,8 @@ Look at `tests/healthbars/healthbars_check.py` for a short one. The usual shape:
 - The pre-commit hook runs cppcheck on the staged files and stops the commit on a finding (`OPTECH2_SKIP_CPPCHECK=1` skips it once). It uses cppcheck's normal level, a few seconds (`tools/ci/run_cppcheck.sh --quick`); CI and a plain `tools/ci/run_cppcheck.sh` use the exhaustive level, which takes minutes. Enable the hooks once per clone: `git config core.hooksPath .githooks`.
 - `tools/nightly_check.sh` builds, runs every check and cppcheck, reads the GitHub CI and alert state, and writes a report to `build/nightly/`.
 - `tests/benchmark/benchmark.py` plays the stock demos and compares frame times with a saved baseline.
+- **Thread sanitizer (M3):** configure a second build with `-fsanitize=thread` in the C, C++ and linker flags
+  (`cmake -S . -B build-tsan -DCMAKE_BUILD_TYPE=RelWithDebInfo -DVK_RENDERER=ON -DCMAKE_C_FLAGS=... `), run it
+  threaded with `TSAN_OPTIONS=log_path=...`, and read the reports. Reports whose memory and frames are all inside
+  libxcb, SDL or the GPU drivers are the libraries' own (they aren't instrumented); the engine had two real races,
+  both fixed.

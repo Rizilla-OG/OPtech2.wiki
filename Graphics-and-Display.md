@@ -15,7 +15,7 @@ that row, so you can keep flipping.
 
 | Page | What's on it |
 |---|---|
-| display | renderer, video mode, fullscreen, ui scale, vertical sync, variable refresh, max fps, background fps, brightness, field of view |
+| display | renderer, video mode (1280x720 and up, auto, custom), fullscreen (windowed, exclusive or borderless), ui scale, vertical sync, variable refresh, max fps, background fps, brightness, field of view |
 | quality | texture filter, anisotropic filtering, multisampling, SMAA, the renderer's colour settings, bloom, dynamic light, cel shading (outline width, light steps) |
 | upscaling | render scale, upscaler (AMD FSR 1 or nearest), sharpening |
 | performance | AMD Anti-Lag 2, fps counter, performance overlay |
@@ -26,11 +26,23 @@ The **preset** row at the top of every page sets many options at once:
 | Preset | What it does |
 |---|---|
 | low | render scale 0.75 with FSR 1, light sharpening, SMAA, no anisotropic, no multisampling, no bloom |
-| medium | full scale, SMAA, 4x anisotropic, no multisampling, no bloom (what a new game starts with) |
-| high | full scale, SMAA, 8x anisotropic, 4x multisampling, no bloom |
+| medium | full scale, SMAA, 4x anisotropic, no multisampling, no bloom |
+| high | full scale, SMAA, 16x anisotropic, 4x multisampling, no bloom (what a new game starts with) |
 | ultra | full scale, SMAA, 16x anisotropic, 8x multisampling (or your GPU's most), light sharpening, bloom |
 | classic | the original look at today's speed: square texture pixels (nearest), no smoothing, no SMAA, no bloom |
 | custom | shown when your settings match none of the above |
+
+A new install starts on **high**: Vulkan, borderless at your desktop's size, 4x multisampling, SMAA, 16x
+anisotropic and trilinear filtering. The menu says "high" for it (it used to say "custom", as the defaults
+matched no preset). An older config keeps its settings; pick a preset once to match one.
+
+**Fullscreen** has three choices: **windowed**, **exclusive** (the display switches to the game's own mode) and
+**borderless** (a window the size of the screen, quick to alt-tab; the default). In a window the menus' pointer
+sits right under your desktop's cursor, and the desktop cursor hides over the game, so only one shows.
+
+**Smallest size:** the resolution list starts at 1280x720, the least the menus are drawn for. A window smaller
+than 720 lines (a custom size, an old config) draws the menus and the console with Quake's bitmap font, which
+stays readable at any size; the TrueType font turns to mush there.
 
 Changes that restart the video (renderer, mode, vertical sync, multisampling) wait across all pages until
 **apply**. Every option has a help line at the bottom. Options that can't work right now are dimmed, and the help
@@ -112,5 +124,35 @@ A few more things keep the CPU free, on both renderers unless noted:
   decides which walls they reach, so a lit wall stays on the GPU.
 - **Flickering and pulsing lights** (Vulkan): a wall's light map is rebuilt only when one of its lights changes
   (ten times a second at most), not every frame.
+
+## The threaded renderer
+
+From M3 the renderer is split the way Doom 3 BFG does it:
+
+- **The main thread** runs the game, the client and the **frontend**: for each view it works out what to draw
+  (the world's visible surfaces, the entities in view), with entity culling spread over every core.
+- **The render thread** draws the frame before with the graphics API (Vulkan or OpenGL 3) and shows it.
+
+So the two overlap: one frame more latency, more frames per second. `r_threaded 0` (or Anti-Lag 2, which paces
+frames itself) draws on the main thread. Pictures are the same either way; the automated checks compare them
+pixel for pixel. A thread sanitizer run (demos, menus, video restarts, threading switched off and on, a live
+fight, both renderers) found two small races, both fixed; nothing else in the engine.
+
+`r_framestats 1` prints, every 2 seconds, where a frame's time goes: the scene copy, the frontend and the drawing
+of each view, how long the render thread plays and presents a frame, and how long the main thread waited for it.
+
+**Frame times against M0** (the timedemos at 1280x720, vertical sync off, average per frame, the same settings
+for every build):
+
+| | M0 | M3 |
+|---|---|---|
+| classic data, OpenGL 3 | 0.30 ms (3300 fps) | 0.19 ms (5200 fps) |
+| classic data, Vulkan | 0.61 ms (1650 fps) | 0.23 ms (4300 fps) |
+| re-release data, OpenGL 3 | 0.73-0.78 ms | 0.46-0.52 ms |
+| re-release data, Vulkan | 1.2-1.4 ms | 0.26 ms |
+
+The slowest frames (p99) fell as much or more. On OpenGL 3 the re-release monsters (MD5 models) used to make
+the driver wait for the GPU once per model; each one now gets a fresh buffer for its bones. The stress map's
+numbers are in [[Maps Models and Limits]].
 
 Every cvar is in [[Console Variables]] (Video, and the Vulkan section).

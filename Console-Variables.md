@@ -336,7 +336,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | Cvar | Default | Flags | What it does |
 |---|---|---|---|
 | `vid_renderer` | `vk` | A | Which renderer: `vk` Vulkan (if it can't start, OpenGL 3, then software), `gl3` OpenGL 3.2, `soft` software (from M3 only for tests). The M2 download also has `gl4` OpenGL 4.6, `gles3` OpenGL ES 3 and `gl1` OpenGL 1.4, retired in M3: a setting naming one starts OpenGL 3. Needs `vid_restart`. |
-| `vid_fullscreen` | `0` | A | `0` window, `1` real fullscreen (changes the display mode), `2` borderless fullscreen window. |
+| `vid_fullscreen` | `2` | A | `0` window, `1` real fullscreen (changes the display mode; "exclusive" in the menu), `2` borderless fullscreen window (the default from M3). |
 | `r_mode` | `-2` | A | Resolution. `-1` uses `r_customwidth` and `r_customheight`, `-2` your desktop's size. See the list below. |
 | `r_customwidth`, `r_customheight` | `1024`, `768` | A | The resolution for `r_mode -1`. |
 | `vid_displayindex` | `0` | A | Which monitor to use. |
@@ -352,6 +352,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `r_smaa` | `1` | A | **new in M3** SMAA anti-aliasing: smooths jagged edges on the finished image (after the upscale; on Vulkan the cel outlines too), for much less than multisampling. `0` off. `2` and `3` show its edges and blending weights instead, for debugging. |
 | `r_threaded` | `1` | A | **new in M3** The renderer draws on its own thread: the game builds the next frame while the one before is drawn and shown (one frame more latency, more frames per second). `0` draws on the main thread, as before. The software renderer, and Vulkan with `vk_antilag 1`, always draw on the main thread. |
 | `r_syncdebug` | `0` | | **new in M3** Shows when the game has to wait for the renderer: `1` prints each frame that did, `2` every wait and what caused it. A frame of play should need none. |
+| `r_framestats` | `0` | | **new in M3** `1`: every 2 seconds, prints where the time goes: per view the scene copy, the frontend and the drawing; per frame the render thread's play and present time and the main thread's wait. |
 | `r_celshading` | `0` | A | **new in M3** `1`: cel shading, a comic book look: dark outlines where the view's depth bends or jumps (models and world edges), models lit in a few flat steps. The outlines work with multisampling too. |
 | `r_cel_outline` | `1.5` | A | **new in M3** Cel shading's silhouette (outer edge) width in pixels; `0` none. |
 | `r_cel_creases` | `1` | A | **new in M3** Cel shading's corner lines (where walls and faces meet) width in pixels; `0` none. Thinner than the outline looks inked. |
@@ -360,7 +361,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `g_fx_test` | `""` | | **new in M3** Our game: an effect shader on every live monster, `<effect>,<amount>` (`1` frozen, `2` burning, `3` shock, `4,0.5` half dissolved, `5` hologram, `6` ghost, `7` glow, `8` shield, `9,0.6` shield breaking, `10` paint; `0` none; a third number `1` also shows them through walls, e.g. `7,1,1`). For trying them. See [[Net Fields]]. |
 | `r_cel_bands` | `3` | A | **new in M3** How many flat light steps cel shaded models get. |
 | `r_anisotropic` | `16` | A | Anisotropic texture filtering: `0` off, `2`, `4`, `8`, `16`. Keeps floors and walls seen at an angle sharp instead of smeared, for almost no cost. `16` by default from M3 (was `0`). |
-| `r_msaa_samples` | `0` | A | Anti-aliasing samples: `2`, `4`, `8`, `16`. Only counts your GPU supports are offered (`vid_msaa_max`). |
+| `r_msaa_samples` | `4` | A | Anti-aliasing samples: `2`, `4`, `8`, `16`. Only counts your GPU supports are offered (`vid_msaa_max`). |
 | `vid_msaa_max` | `-1` | | **new** Set by the renderer: the most anti-aliasing samples your GPU gives. |
 
 `r_mode` values:
@@ -418,7 +419,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 
 | Cvar | Default | Flags | What it does |
 |---|---|---|---|
-| `gl_texturemode` | `GL_LINEAR_MIPMAP_NEAREST` | A | Texture filtering. `GL_NEAREST` pixel-sharp, `GL_LINEAR` smooth, `GL_LINEAR_MIPMAP_LINEAR` smoothest. |
+| `gl_texturemode` | `GL_LINEAR_MIPMAP_LINEAR` | A | Texture filtering. `GL_NEAREST` pixel-sharp, `GL_LINEAR` smooth, `GL_LINEAR_MIPMAP_LINEAR` smoothest. |
 | `gl_version_override` | `0` | A | Debugging: pretend the driver has this OpenGL version (`1` to `4`). |
 | `gl_finish` | `0` | A | `1` waits for the GPU after every frame. Lower latency on some drivers, lower frame rate. |
 | `gl_drawbuffer` | `GL_BACK` | | Which buffer to draw to. |

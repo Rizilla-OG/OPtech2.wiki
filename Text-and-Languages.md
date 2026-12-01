@@ -109,7 +109,8 @@ Typing works as you'd expect in any text field. A few details:
 - **Measuring text:** the re-release client game API's `SCR_MeasureFontString` and the engine's centred
   drawing use the real width of each character now, so centred and right-aligned text lines up with any
   script. Renderers export `DrawStringWidth` (renderer API 14) for that.
-- **The bitmap font** (`r_ttffont ""`) is ASCII and Quake's glyphs only.
+- **The bitmap font** (`r_ttffont ""`) is ASCII and Quake's glyphs only. It's also what a window under 720
+  lines tall draws its menus and console with (new in M3): the TrueType font is unreadable that small.
 
 ## How it works
 

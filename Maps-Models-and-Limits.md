@@ -72,7 +72,24 @@ True-color textures (PNG, TGA, JPG) load at their own size; no `.wal` file neede
 
 - Doors, lifts and other pushers only test entities near their move, not every entity.
 - The server's area tree splits down to 256-unit cells, 8 levels deep (was always 4).
-- On the stress map (3800 entities) a server frame takes 0.85 ms idle and 3 ms in a 300-soldier fight at 60 Hz, at about 550-700 fps.
+- The stress map (3823 entities: 300 soldiers, 500 spinning pillars, about 3000 items) is a check
+  (`tests/maps/stress_check.py`): at least 60 fps, and a 60 Hz server frame inside its 16.7 ms.
+
+**Stress map over the milestones** (1280x720, vertical sync off, frame cap 1000; "frame" is the whole client
+frame, "render" what the main thread spends on drawing, the rest runs on the render thread from M3):
+
+| Build | Idle | Fight (300 soldiers) | Render (idle / fight) | Server frame (idle / fight) |
+|---|---|---|---|---|
+| M0 | can't load the map (too many entities for the old limits) | | | |
+| M1, first run | 14 fps | | | 58-68 ms |
+| M2, OpenGL 3 | 633 fps, 1.58 ms | 435 fps, 2.32 ms | 1.32 / 1.47 ms | 1.36 / 5.28 ms |
+| M2, Vulkan | 442 fps, 2.17 ms | 357 fps, 2.69 ms | 1.87 / 1.97 ms | 1.29 / 3.56 ms |
+| **M3, OpenGL 3** | **908 fps, 0.46 ms** | **764 fps, 0.70 ms** | **0.27 / 0.27 ms** | 1.24 / 3.74 ms |
+| **M3, Vulkan** | **905 fps, 0.50 ms** | **716 fps, 1.10 ms** | **0.31 / 0.66 ms** | 1.24 / 3.75 ms |
+
+Idle, M3 sits near the frame cap. The server frame (the game logic of 300 soldiers) is the same; the drawing got
+three to four times cheaper. M1's fixes that got it from 14 fps: pushers only test entities near their move, a
+deeper area tree, and nearest-first packet entities (see the bullets above).
 
 ## Test maps
 

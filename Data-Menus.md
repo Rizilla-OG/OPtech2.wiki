@@ -57,6 +57,19 @@ the re-release look's top bar. TAB, the number keys and a click switch them: the
 and the page script's `tab_lua` runs (with no `tab_lua`, the tab's page simply replaces this one). An item with
 `"if" "!styled"` shows only in the classic look, as the video pages' own "page" row does.
 
+A tab whose page file isn't there is left out (checked as the page opens), so a page can name a tab that a mod
+may fill in. A `choice` with `"options" "$tabs"` lists the page's tabs as its top bar shows them: the classic
+look's "page" row.
+
+**Key bindings (new in M3):** Options → key bindings has the re-release's binds in four tabs: **player**,
+**weapon** (including the weapon wheel and one key per weapon slot: pressing it again cycles the slot's
+weapons), **inventory** (the inventory wheel) and **multiplayer** (chat, scoreboard, gestures and point/ping).
+TAB or 1-4 switch tabs; while a row waits for its key, TAB and the number keys go to the bind instead. A fifth tab,
+**game**, shows when a mod ships `menus/keys_game.menu` with its own commands (q2arpg does: its loot, skills and
+gun slot keys). How to write one: `mods/MENUS.md` in the engine repo, "Your own key bindings tab".
+
+![Key bindings](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_menu_keys_tabs.png)
+
 `menu_cursor <n>` puts the top page's cursor on its item `n`: the video pages switch tabs with a `page` choice
 whose Lua opens the next page in place of this one and keeps the cursor on that row.
 

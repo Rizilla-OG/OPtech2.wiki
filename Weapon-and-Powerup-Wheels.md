@@ -18,7 +18,8 @@ Like the re-release, OpenTech2 has two radial menus for picking a weapon or a po
 - With a gamepad, the cursor goes where the stick leans and stays on the last item when the stick comes back to the middle.
 - The Power Screen and Power Shield sit on the powerup wheel as on/off items.
 
-To bind them yourself: `bind SHOULDR_RIGHT +wheel`, `bind SHOULDR_LEFT +wheel2`.
+To bind them yourself: `bind SHOULDR_RIGHT +wheel`, `bind SHOULDR_LEFT +wheel2`, or in the menu (new in M3):
+Options → key bindings, **weapon wheel** on the weapon tab and **inventory wheel** on the inventory tab.
 
 ## Slow motion
 
