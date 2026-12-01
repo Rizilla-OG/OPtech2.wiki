@@ -136,3 +136,11 @@ The text code is shared by every renderer (Vulkan, GL3 and software; GL1, GL4 an
   fonts, which cover many but not all of them.
 - The copy of a centerprint printed in the console is cut at 40 characters a line, as in stock Quake II.
 - Colour emoji aren't drawn (stb_truetype reads outlines only).
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M2: Console modern OpenGL 3](images/m2_console_modern_gl3.png)
+
+![M2: Site console at 1440p](images/m2_site_console_1440p.png)

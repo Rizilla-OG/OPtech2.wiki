@@ -70,3 +70,9 @@ The client's default `rate` is 50000 (was 8000), and the server allows up to 100
 ## Demos
 
 Client demos (`record`) on protocol 2027 carry everything, net fields included. Server demos (`serverrecord`) are written, tick rate byte included, but **don't play back in the client**, because their frames carry no player state (same as upstream). See [[Known Quirks]].
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M1: Multiplayer check](images/m1_multiplayer_check.png)

@@ -97,3 +97,33 @@ In the re-release look the mouse works everywhere: hovering selects, clicking pi
 ## For checks
 
 `presskey <key>`, `typetext <text>` and `menu_pointer <x> <y>` (all need `developer 1`) press a key or place the mouse pointer as if you did, so automated checks can drive menus. The check `data-menus` compares each data page with the stock one pixel for pixel and works through saving, binding and the like.
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![Datamenu dmoptions](images/datamenu-dmoptions.png)
+
+![Datamenu options](images/datamenu-options.png)
+
+![Datamenu re-release style](images/datamenu-rr-style.png)
+
+![M2: Menus gameoptions](images/m2_menus_gameoptions.png)
+
+![M2: Menus keys](images/m2_menus_keys.png)
+
+![M2: Menus loadgame](images/m2_menus_loadgame.png)
+
+![M2: Site menus gameoptions](images/m2_site_menus_gameoptions.png)
+
+![M2: Site menus loadgame](images/m2_site_menus_loadgame.png)
+
+![M2: Site menus options](images/m2_site_menus_options.png)
+
+![Menus keys](images/menus-keys.png)
+
+![Menus main](images/menus-main.png)
+
+![Menus options](images/menus-options.png)
+
+![Menus player](images/menus-player.png)

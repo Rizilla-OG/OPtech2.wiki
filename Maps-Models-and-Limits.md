@@ -102,3 +102,59 @@ Scripts in `tests/maps/` write and compile test maps with ericw-tools:
 | `make_nav_map.py`, `make_lift_map.py`, `make_plat_map.py`, `make_ledge_map.py`, `make_jump_map.py`, `make_leap_map.py`, `make_ladder_map.py`, `make_cover_map.py` | navigation and AI tests |
 
 `python3 tools/install_test_content.py` builds them and copies them into your game folder; then `map optech2_limits`, `map optech2_stress` or `map optech2_iqm`.
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M1: BSPX shadow 4units](images/m1_bspx_shadow_4units.png)
+
+![M1: BSPX shadow stock](images/m1_bspx_shadow_stock.png)
+
+![M1: IQM sample mrfixit](images/m1_iqm_sample_mrfixit.png)
+
+![M1: IQM showcase a](images/m1_iqm_showcase_a.png)
+
+![M1: IQM showcase b](images/m1_iqm_showcase_b.png)
+
+![M1: IQM test model software](images/m1_iqm_test_model_software.png)
+
+![M1: Limits map east end](images/m1_limits_map_east_end.png)
+
+![M1: Limits map east end software](images/m1_limits_map_east_end_software.png)
+
+![M1: Limits map middle](images/m1_limits_map_middle.png)
+
+![M1: Limits map middle software](images/m1_limits_map_middle_software.png)
+
+![M1: Limits map shadow room](images/m1_limits_map_shadow_room.png)
+
+![M1: Limits map west end](images/m1_limits_map_west_end.png)
+
+![M1: Limits map west end software](images/m1_limits_map_west_end_software.png)
+
+![M1: Packet entities](images/m1_packet_entities.png)
+
+![M1: Stress map fight](images/m1_stress_map_fight.png)
+
+![M1: Stress map idle](images/m1_stress_map_idle.png)
+
+![M1: Truecolor OpenGL 3 noretex big 4096](images/m1_truecolor_gl3-noretex_big_4096.png)
+
+![M1: Truecolor OpenGL 3 noretex non-power-of-two 300x200](images/m1_truecolor_gl3-noretex_npot_300x200.png)
+
+![M1: Truecolor OpenGL 3 noretex TGA 1024](images/m1_truecolor_gl3-noretex_tga_1024.png)
+
+![M1: Truecolor OpenGL 3 big 4096](images/m1_truecolor_gl3_big_4096.png)
+
+![M1: Truecolor OpenGL 3 non-power-of-two 300x200](images/m1_truecolor_gl3_npot_300x200.png)
+
+![M1: Truecolor OpenGL 3 TGA 1024](images/m1_truecolor_gl3_tga_1024.png)
+
+![M1: Truecolor palette limit OpenGL 3 vs software renderer](images/m1_truecolor_palette_limit_gl3_vs_soft.png)
+
+![M1: Truecolor software renderer big 4096](images/m1_truecolor_soft_big_4096.png)
+
+![M1: Truecolor software renderer non-power-of-two 300x200](images/m1_truecolor_soft_npot_300x200.png)
+
+![M1: Truecolor software renderer TGA 1024](images/m1_truecolor_soft_tga_1024.png)

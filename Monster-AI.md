@@ -76,3 +76,9 @@ Monster definition files can change health, gib health, mass, skin, size, damage
 ## Testing
 
 The checks `clear-shot`, `dodging` and `monster-attacks` cover this (see [[Testing]]). `g_monster_freeze 1` makes monsters stand still while still taking damage.
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M2: Guncmdr closeup](images/m2_guncmdr_closeup.png)

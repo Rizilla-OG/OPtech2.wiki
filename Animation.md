@@ -85,3 +85,9 @@ The same file can play sounds on frames:
 - The server doesn't read `.anim` files, so a layer's joint can't change from the game. One model, one split joint.
 
 Modder reference with the same detail: `mods/ANIMATION.md` in the engine repo.
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M2: Anim layer weights](images/m2_anim_layer_weights.png)

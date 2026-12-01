@@ -74,3 +74,39 @@ game library, so its maps run on our game: all 20 of its single player maps load
 ![A red boss health bar at the top of the screen, about half full, with "Test Tank" over it](images/rr_boss_healthbar.png)
 
 *A boss bar after the tank lost about half its health.*
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M2: Client game centerprint localized](images/m2_cgame_centerprint_localized.png)
+
+![M2: Client game HUD at 1440p fix](images/m2_cgame_hud_1440p_fix.png)
+
+![M2: End of unit](images/m2_end_of_unit.png)
+
+![M2: Episode starts](images/m2_episode_starts.png)
+
+![M2: Fix parasite proboscis](images/m2_fix_parasite_proboscis.png)
+
+![M2: Hit markers](images/m2_hit_markers.png)
+
+![M2: Re-release func eye turns](images/m2_rr_func_eye_turns.png)
+
+![M2: Re-release game after](images/m2_rr_game_after.png)
+
+![M2: Re-release game railgun](images/m2_rr_game_railgun.png)
+
+![M2: Re-release game soldier](images/m2_rr_game_soldier.png)
+
+![M2: Re-release HUD deathmatch](images/m2_rr_hud_deathmatch.png)
+
+![M2: Re-release HUD feed](images/m2_rr_hud_feed.png)
+
+![M2: Re-release HUD hidden](images/m2_rr_hud_hidden.png)
+
+![M2: Site compass at 1440p](images/m2_site_compass_1440p.png)
+
+![M2: Site feed at 1440p](images/m2_site_feed_1440p.png)
+
+![M2: Site re-release func eye](images/m2_site_rr_func_eye.png)

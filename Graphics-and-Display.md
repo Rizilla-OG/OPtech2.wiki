@@ -156,3 +156,59 @@ the driver wait for the GPU once per model; each one now gets a fresh buffer for
 numbers are in [[Maps Models and Limits]].
 
 Every cvar is in [[Console Variables]] (Video, and the Vulkan section).
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M1: Dynamic lights 32 vs 128](images/m1_dlights_32_vs_128.png)
+
+![M1: Dynamic lights renderers](images/m1_dlights_renderers.png)
+
+![M2: Menus OpenGL 3 bloom panel](images/m2_menus_gl3_bloom_panel.png)
+
+![M2: Menus video](images/m2_menus_video.png)
+
+![M2: Perf overlay](images/m2_perf_overlay.png)
+
+![M2: Site menus video](images/m2_site_menus_video.png)
+
+![M3: Anisotropic 0 4 16](images/m3_anisotropic_0_4_16.png)
+
+![M3: Cel OpenGL 3 off on scaled](images/m3_cel_gl3_off_on_scaled.png)
+
+![M3: Cel lines OpenGL 3 outline corners wobble ink](images/m3_cel_lines_gl3_outline_corners_wobble_ink.png)
+
+![M3: Flare blend after](images/m3_flare_blend_after.png)
+
+![M3: Flare blend before](images/m3_flare_blend_before.png)
+
+![M3: Flare outline A/B](images/m3_flare_outline_ab.png)
+
+![M3: FSR 1 OpenGL 3 grid](images/m3_fsr1_gl3_grid.png)
+
+![M3: OpenGL 3 static world main vs branch](images/m3_gl3_static_world_main_vs_branch.png)
+
+![M3: Gpumodels A/B](images/m3_gpumodels_ab.png)
+
+![M3: Menu ops video display](images/m3_menu_ops_video_display.png)
+
+![M3: Menu ops video quality OpenGL 3](images/m3_menu_ops_video_quality_gl3.png)
+
+![M3: Render thread A/B](images/m3_rthread_ab.png)
+
+![M3: SMAA OpenGL 3 off on](images/m3_smaa_gl3_off_on.png)
+
+![M3: Software renderer mgu3m3](images/m3_soft_mgu3m3.png)
+
+![M3: Video menu advanced](images/m3_video_menu_advanced.png)
+
+![M3: Video menu classic look](images/m3_video_menu_classic_look.png)
+
+![M3: Video menu display](images/m3_video_menu_display.png)
+
+![M3: Video menu performance](images/m3_video_menu_performance.png)
+
+![M3: Video menu quality](images/m3_video_menu_quality.png)
+
+![M3: Vulkan static world Vulkan vs OpenGL 3](images/m3_vulkan_static_world_vk_vs_gl3.png)

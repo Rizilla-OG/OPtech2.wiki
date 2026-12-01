@@ -410,3 +410,13 @@ the compilers as separate processes, one after another, so the game never waits 
 - the editor on Vulkan (M3; GL1, GL4 and GLES3 retire in M3, and the software renderer stays only for tests)
 - monsters (not just players) in Lua zones
 - more box volume kinds as the game needs them
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M2: Spawn zone ingame](images/m2_spawn_zone_ingame.png)
+
+![M3: Editor vulkan](images/m3_editor_vulkan.png)
+
+![M3: Editor vulkan box](images/m3_editor_vulkan_box.png)

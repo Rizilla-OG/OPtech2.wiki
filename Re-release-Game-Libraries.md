@@ -79,3 +79,33 @@ editor works in any re-release game. q2arpg also has `misc_spawn_zone` (the same
 
 The [[TrenchBroom Loop]] doesn't care which game library is running: it compiles the map and loads it
 again, and the game library spawns its entities as usual.
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![Bug parasite drain q2arpg](images/bug_parasite_drain_q2arpg.png)
+
+![M2: Q2arpg healthbar](images/m2_q2arpg_healthbar.png)
+
+![M2: Q2arpg kill](images/m2_q2arpg_kill.png)
+
+![M2: Q2arpg loot beams](images/m2_q2arpg_loot_beams.png)
+
+![M2: Q2arpg loot physics top](images/m2_q2arpg_loot_physics_top.png)
+
+![M2: Q2arpg loot pile](images/m2_q2arpg_loot_pile.png)
+
+![M2: Q2arpg minimap](images/m2_q2arpg_minimap.png)
+
+![M2: Q2arpg start](images/m2_q2arpg_start.png)
+
+![M2: Q2arpg tracer](images/m2_q2arpg_tracer.png)
+
+![M2: Q2arpg vendor](images/m2_q2arpg_vendor.png)
+
+![M2: Site minimap at 1440p](images/m2_site_minimap_1440p.png)
+
+![M2: Site vendor at 1440p](images/m2_site_vendor_1440p.png)
+
+![M3: Q2arpg loot glow](images/m3_q2arpg_loot_glow.png)

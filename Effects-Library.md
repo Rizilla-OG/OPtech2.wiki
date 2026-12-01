@@ -65,3 +65,27 @@ can offer the effects extension too: it may hand every effect back to the engine
 net fields with `NetFieldIndex` and `EntityNetField`, and their boxes with `EntityBox`.
 
 ![q2arpg's monster bars on OpenTech2](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_q2arpg_monster_bars.png)
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M2: Flare light](images/m2_flare_light.png)
+
+![M2: Flare light gl](images/m2_flare_light_gl.png)
+
+![M2: Effects extension test effect](images/m2_fx_extension_test_effect.png)
+
+![M2: Effects module vs engine](images/m2_fx_module_vs_engine.png)
+
+![M2: Effects muzzleflash module vs engine](images/m2_fx_muzzleflash_module_vs_engine.png)
+
+![M2: Effects trails module vs engine](images/m2_fx_trails_module_vs_engine.png)
+
+![M3: Explosion effects vulkan OpenGL 3](images/m3_explosion_fx_vulkan_gl3.png)
+
+![Viewweapon quad shell A/B](images/viewweapon-quad-shell-ab.png)
+
+![Viewweapon quad shell final](images/viewweapon-quad-shell-final.png)
+
+![Viewweapon quad shell](images/viewweapon-quad-shell.png)

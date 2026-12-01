@@ -43,3 +43,15 @@ You can't open a wheel during camera scenes or intermissions, the same as the re
 The game tells clients what each wheel holds with configstrings (`CS_WHEEL_WEAPONS`, `CS_WHEEL_AMMO`, `CS_WHEEL_POWERUPS`), set when the map starts. What you're carrying goes in the re-release's stat layout: stats 32-47, ammo counts 9 bits each, powerups 2 bits each. The re-release's 12 ammo types keep their counts first; extra ammo types a mod adds show no count. Letting go sends `use_index_only <item>`.
 
 These configstrings came with protocol 2026 (see [[Networking]]).
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![Bug hyperblaster wheel icon](images/bug_hyperblaster_wheel_icon.png)
+
+![M2: Fix wheel dimmed icons](images/m2_fix_wheel_dimmed_icons.png)
+
+![M2: Re-release HUD wheel](images/m2_rr_hud_wheel.png)
+
+![M2: Site wheel at 1440p](images/m2_site_wheel_1440p.png)

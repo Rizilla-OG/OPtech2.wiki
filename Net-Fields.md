@@ -133,3 +133,9 @@ netfield entity 50 health 0 max_health 0 light 681181055
 (681181055 is 0x2899FF7F: radius 40 × 8 = 320, color 99 FF 7F.)
 
 The check `net-fields` lists the fields, shoots a Supertank and checks its health went down, fires a flare and checks its light, and plays the demo back to see the values again.
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![Netfields console](images/netfields-console.png)

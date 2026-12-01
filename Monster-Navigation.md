@@ -129,3 +129,17 @@ Re-release games ask for paths with `GetPathToGoal`. Their monsters, the compass
 
 - trains and doors as lifts,
 - narrow spots in `.nav` files that the mesh leaves out.
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M2: Navigation base1](images/m2_nav_base1.png)
+
+![M2: Navigation ledge](images/m2_nav_ledge.png)
+
+![M2: Navigation live path](images/m2_nav_live_path.png)
+
+![M2: Navigation path](images/m2_nav_path.png)
+
+![M2: Site navigation drop height](images/m2_site_nav_drop_height.png)

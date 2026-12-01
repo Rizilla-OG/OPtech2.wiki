@@ -64,3 +64,9 @@ Every push to `main` builds Linux (x86_64 and aarch64), Windows (MinGW and MSVC)
 The test maps need ericw-tools 2.x. `python3 tools/get_ericw_tools.py` downloads the tested release (2.0.0-alpha11, sha256 checked) into `build/tools/ericw-tools/`, where the map scripts look by default.
 
 `python3 tools/install_test_content.py` builds the test maps and the IQM test model and copies them into your game folder (only `maps/optech2_*` and `models/optech2/`; your configs and saves aren't touched), then prints the commands to play them.
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M1: Windows build wine OpenGL 3](images/m1_windows_build_wine_gl3.png)

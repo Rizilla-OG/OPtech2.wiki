@@ -30,3 +30,9 @@ The **Hornet** (`monster_boss2` with spawnflag 8) fires its hyperblaster from al
 - **Light styles 12-14**: the re-release's extra light styles. q64/complex used them and crashed on load without them.
 - **`misc_flare`**: glowing map flares, drawn by the game library.
 - **Center messages**: quick ones (the "5... 4... 3..." countdown) replace each other at once instead of queuing behind each other; messages sent together still queue so none is lost.
+
+## More screenshots
+
+Shots from the automated checks and A/B comparisons made while this was built.
+
+![M2: Quake II 64 countdown sync](images/m2_q64_countdown_sync.png)
