@@ -67,8 +67,8 @@ It doesn't try to out-feature Unreal or Unity; it stands out where they are weak
 | M0: fork, rename, build | done |
 | M1: limits, tick rate, networking, saves, IQM | done |
 | M2: game code owns the client (HUD, effects, movement), re-release parity, navigation, data menus, Lua, net fields, materials, behaviour definitions, animation layers, physics, the in-game editor (live editing, modder tools, box volumes), the TrenchBroom loop, scalable Unicode text and languages, achievements | done, released as `m2` (25 of 25 tasks) |
-| M3: multi-threaded renderer and presentation: Vulkan (the flagship) and OpenGL 3 drawn from a threaded frontend, Vulkan's speed on big maps, frame pacing, FreeSync-aware frame caps, FSR 1 upscaling, a new video menu with presets (GL1, GL4 and GLES3 retire) | next |
-| M3.5: temporal image quality: TAA, AMD FSR 2/3 upscaling, FSR 3 frame generation on Vulkan | later |
+| M3: multi-threaded renderer and presentation: Vulkan (the flagship) and OpenGL 3 drawn from a threaded frontend, Vulkan's speed on big maps, frame pacing, FreeSync-aware frame caps, FSR 1 upscaling, a new video menu with presets (GL1, GL4 and GLES3 retire) | done (released as `m3`) |
+| M3.5: temporal image quality: TAA, AMD FSR 2/3 upscaling, FSR 3 frame generation on Vulkan | next |
 | M4: materials, per-pixel lights, shadow maps, global illumination, optional ray tracing, HDR output, a light editor | later |
 | M5: hot reload of everything ("Change anything. Blink. It's there."), Steam Workshop from the editor, replays, test checks for modders, one-click game packaging, sound occlusion and reverb, large outdoor spaces, a Blender pipeline, re-release bots | later |
 
