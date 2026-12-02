@@ -16,7 +16,7 @@ that row, so you can keep flipping.
 | Page | What's on it |
 |---|---|
 | display | renderer, video mode (1280x720 and up, auto, custom), fullscreen (windowed, exclusive or borderless), ui scale, vertical sync, variable refresh, max fps, background fps, brightness, field of view |
-| quality | texture filter, anisotropic filtering, multisampling, SMAA, the renderer's colour settings, bloom, dynamic light, cel shading (outline width, light steps) |
+| quality | texture filter, anisotropic filtering, multisampling, SMAA, TAA (Vulkan), the renderer's colour settings, bloom, dynamic light, cel shading (outline width, light steps) |
 | upscaling | render scale, upscaler (AMD FSR 1 or nearest), sharpening |
 | performance | AMD Anti-Lag 2, fps counter, performance overlay |
 | advanced | Vulkan's pixel size and colour boost |
@@ -99,6 +99,55 @@ SMAA leaves low-contrast edges alone on purpose, so dark scenes change less. `r_
 (edges, blending weights), for debugging.
 
 ![SMAA off and on, over r_showtris lines](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_smaa_vulkan_off_on.png)
+
+## TAA (new in M3.5, Vulkan)
+
+`r_taa 1` (Options → video → quality → TAA) is temporal anti-aliasing. Each frame the camera moves by a different
+fraction of a pixel, and the new frame is blended into the frames before it. Over a few frames every pixel gets
+looked at from several spots inside it, so jagged edges and the shimmer of fine textures (grates, floor lines,
+far-off detail) calm down. The picture gets a little softer; the sharpening slider (`r_sharpen`, upscaling page)
+brings some of it back.
+
+How it keeps moving things clean:
+
+- **Motion vectors** (below) say where every pixel was a frame ago, so the old frames are read from the right
+  place even while you turn, walk or watch a monster run. Around each pixel, the nearest thing's motion is used,
+  so the edges of moving things move with them.
+- **No ghosts:** the old frames are only allowed colours that are around that pixel in the new frame, so
+  something that moved away or was uncovered doesn't leave a trail.
+- **No flicker on bright spots:** brighter pixels count a little less.
+- **Sharp history:** the old frames are read with a sharp filter, so the picture doesn't get blurrier over time.
+
+It's off by default (the default look stays crisp) and needs multisampling off; SMAA rests while it's on (greyed
+in the menu). On the stress map (300 soldiers fighting, 500 rotators) it costs nothing measurable. The HUD and
+menus are drawn after it and stay sharp.
+
+![TAA off (left) and on: the gun's edge and the crate's outline smooth out](images/m35_taa_off_on.png)
+
+![The quality page with TAA on: SMAA greyed while it is](images/m35_taa_menu.png)
+
+### Motion vectors
+
+TAA needs to know, for every pixel, how far the thing drawn there moved on screen since the last frame. A pass
+right after the world works that out:
+
+- **The world and everything still** moves only with the camera: each pixel's depth gives its point in the world,
+  and the camera of the frame before says where that point was on screen.
+- **Models** (monsters, players, items, the gun) are drawn again, placed where they are and where they were a
+  frame ago, with their animation pose then and now. MD2, MD5 and IQM models all work, from the model data
+  already on the GPU.
+- **The gun** moves with the camera, so only its sway shows.
+- **Doors, lifts and rotating brush models** are drawn again when they moved.
+
+`r_motionvectors 2` shows them: grey is still, red and green are motion left/right and up/down. It costs about 1%
+on the stress map. They're made only while something uses them (TAA now, FSR 2 later), and not with
+multisampling.
+
+![r_motionvectors 2: a soldier animating in front of a still view](images/m35_motion_soldier.png)
+
+![Turning: the whole view moves (the colour field), the gun moves with the camera (grey)](images/m35_motion_turning.png)
+
+![The stress map's rotating pillars](images/m35_motion_rotators.png)
 
 ## Cel shading
 
