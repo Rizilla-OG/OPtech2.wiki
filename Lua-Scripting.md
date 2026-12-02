@@ -4,6 +4,8 @@ Mods can change gameplay with small Lua scripts, without touching C or building 
 
 The full reference, with every event and function, is in the repo: [`mods/SCRIPTING.md`](https://github.com/Rizilla-OG/OPtech2/blob/main/mods/SCRIPTING.md).
 
+![The survival example mod on base1: the player spawns with 75 health and a Shotgun holding 10 shells, set by its script](images/lua_survival_spawn.png)
+
 ## Where scripts go
 
 Each folder in the mod stack (see [[Mod Folders and Definitions]]) can have `scripts/<folder>.lua`. They run lowest folder first, so several mods' scripts run side by side.
