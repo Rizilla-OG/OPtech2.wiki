@@ -15,6 +15,8 @@ Saves go in `save/` inside the game folder, in your user folder (see [[Getting S
 - A save whose map is gone (a removed mod, an old test map) is refused with a message before anything changes. It used to end in a fatal error.
 - Re-release game libraries save in their own JSON format, in the same folders. See [[Re-release Game Libraries]].
 
+![The load game page: restart level, the quicksave, a save made on entering Outer Base, and empty slots over four pages](images/menu_loadgame.png)
+
 ## The save format
 
 OpenTech2 saves use a tagged format, version `OPT2-1`. Every saved field (about 517 of them, across entities, clients, the level and the game) is stored with its name, kind and size, and matched by name when loading.

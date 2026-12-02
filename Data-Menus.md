@@ -73,6 +73,16 @@ gun slot keys). How to write one: `mods/MENUS.md` in the engine repo, "Your own 
 `menu_cursor <n>` puts the top page's cursor on its item `n`: the video pages switch tabs with a `page` choice
 whose Lua opens the next page in place of this one and keeps the cursor on that row.
 
+**The shipped pages in the default look (M3):**
+
+![The main menu: single player, multiplayer, options, video, mods, achievements, quit, with the info box](images/menu_main.png)
+
+![Options: sound, mouse, look and crosshair settings, the language choice and the game and HUD page](images/menu_options.png)
+
+![Load game: restart level, the quicksave and the save slots, with pages](images/menu_loadgame.png)
+
+![Player setup: name, model, skin and handedness, with the turning player model beside it](images/menu_playerconfig.png)
+
 ## Lua on a page
 
 A page can come with `menus/<name>.lua`. It runs every time the page opens, in its own environment, inside the same sandbox as gameplay scripts but with tighter limits: 1,000,000 instructions per call and 16 MB.
@@ -107,20 +117,6 @@ Shots from the automated checks and A/B comparisons made while this was built.
 ![Datamenu options](images/datamenu-options.png)
 
 ![Datamenu re-release style](images/datamenu-rr-style.png)
-
-![M2: Menus gameoptions](images/m2_menus_gameoptions.png)
-
-![M2: Menus keys](images/m2_menus_keys.png)
-
-![M2: Menus loadgame](images/m2_menus_loadgame.png)
-
-![M2: Site menus gameoptions](images/m2_site_menus_gameoptions.png)
-
-![M2: Site menus loadgame](images/m2_site_menus_loadgame.png)
-
-![M2: Site menus options](images/m2_site_menus_options.png)
-
-![Menus keys](images/menus-keys.png)
 
 ![Menus main](images/menus-main.png)
 

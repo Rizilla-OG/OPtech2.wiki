@@ -49,7 +49,17 @@ Changes that restart the video (renderer, mode, vertical sync, multisampling) wa
 line says why: the upscaler at render scale 1, the outline settings with cel shading off, Anti-Lag 2 off Vulkan
 or without the driver support, Vulkan's advanced options on OpenGL 3.
 
-![The upscaling page](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_video_menu_upscaling.png)
+![The video menu's display page on a new install: the high preset, Vulkan, Auto resolution, borderless, vertical sync on, and the info box explaining the preset](images/video_display.png)
+
+![The quality page: trilinear filtering, 16x anisotropic, 4x multisampling, SMAA on, the colour settings, and the cel shading options dimmed while cel shading is off](images/video_quality.png)
+
+![The upscaling page: render scale 1, the upscaler dimmed (nothing to upscale at full scale), sharpening](images/video_upscaling.png)
+
+![The performance page: AMD Anti-Lag 2, the fps counter and the performance overlay](images/video_performance.png)
+
+![The advanced page: Vulkan's pixel size and colour boost](images/video_advanced.png)
+
+![The same display page in the classic menu look (ui_menustyle 0)](images/video_classic_look.png)
 
 ## Frame pacing and vertical sync
 
@@ -165,13 +175,7 @@ Shots from the automated checks and A/B comparisons made while this was built.
 
 ![M1: Dynamic lights renderers](images/m1_dlights_renderers.png)
 
-![M2: Menus OpenGL 3 bloom panel](images/m2_menus_gl3_bloom_panel.png)
-
-![M2: Menus video](images/m2_menus_video.png)
-
 ![M2: Perf overlay](images/m2_perf_overlay.png)
-
-![M2: Site menus video](images/m2_site_menus_video.png)
 
 ![M3: Anisotropic 0 4 16](images/m3_anisotropic_0_4_16.png)
 
@@ -191,24 +195,10 @@ Shots from the automated checks and A/B comparisons made while this was built.
 
 ![M3: Gpumodels A/B](images/m3_gpumodels_ab.png)
 
-![M3: Menu ops video display](images/m3_menu_ops_video_display.png)
-
-![M3: Menu ops video quality OpenGL 3](images/m3_menu_ops_video_quality_gl3.png)
-
 ![M3: Render thread A/B](images/m3_rthread_ab.png)
 
 ![M3: SMAA OpenGL 3 off on](images/m3_smaa_gl3_off_on.png)
 
 ![M3: Software renderer mgu3m3](images/m3_soft_mgu3m3.png)
-
-![M3: Video menu advanced](images/m3_video_menu_advanced.png)
-
-![M3: Video menu classic look](images/m3_video_menu_classic_look.png)
-
-![M3: Video menu display](images/m3_video_menu_display.png)
-
-![M3: Video menu performance](images/m3_video_menu_performance.png)
-
-![M3: Video menu quality](images/m3_video_menu_quality.png)
 
 ![M3: Vulkan static world Vulkan vs OpenGL 3](images/m3_vulkan_static_world_vk_vs_gl3.png)

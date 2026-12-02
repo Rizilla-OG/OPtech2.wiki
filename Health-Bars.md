@@ -12,6 +12,8 @@ They're **off by default**. Open the console and type one of these:
 
 The setting is saved in your `config.cfg`, so it sticks between sessions.
 
+![Three monsters on base1 with cl_healthbars 2: a soldier, an infantry and a gunner, each with a green bar over its head](images/healthbars.png)
+
 ## What the bar shows
 
 - **Green** while the monster has more than half its health, **yellow** below half, **red** below a quarter.

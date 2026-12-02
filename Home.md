@@ -6,6 +6,8 @@ This wiki documents the engine's features and its quirks in detail: what each se
 
 Project page: https://rizilla-og.github.io/OPtech2/
 
+![q2arpg on OpenTech2 M3: a soldier with its level plate and health bar under an orange sky, the loot HUD and minimap](images/home_q2arpg_m3.jpg)
+
 ## Why OpenTech2
 
 It doesn't try to out-feature Unreal or Unity; it stands out where they are weak:

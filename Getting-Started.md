@@ -1,5 +1,7 @@
 # Getting started
 
+![OpenTech2's main menu over base1: single player, multiplayer, options, video, mods, achievements and quit](images/menu_main.png)
+
 ## Downloads
 
 Releases are on the [releases page](https://github.com/Rizilla-OG/OPtech2/releases). Every release is a pre-release with its own tag (`m1`, `m2-preview-2` ... `m2-preview-7`, then `m2`, the finished modding milestone). There are Linux and Windows downloads, and q2arpg comes in the Linux and 64-bit Windows ones. Every renderer ships in each download, Vulkan included; from M3 on there are two, Vulkan and OpenGL 3 (see [[Console Variables]]).

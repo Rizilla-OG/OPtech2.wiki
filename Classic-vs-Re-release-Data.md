@@ -7,6 +7,8 @@ OpenTech2 runs on whichever data you point it at with `-datadir` (see [[Getting 
 
 The engine and our game library check which assets are there at runtime and fall back to classic behaviour when a re-release asset is missing. Nothing has to be switched by hand.
 
+![The same spot on base1 with the classic data (left) and the re-release data (right): the re-release has its own lighting, textures and gun model](images/classic_vs_rerelease_base1.png)
+
 ## How the engine tells them apart
 
 - **`Q2Game.kpf` mounted** (`FS_RereleaseData()`): the re-release's localization and UI file. When it's there:
