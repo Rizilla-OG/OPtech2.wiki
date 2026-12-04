@@ -12,6 +12,9 @@ The re-release includes Quake II 64, the Nintendo 64 version's campaign rebuilt 
 
 - A camera with `hackflags` 64 can be skipped with any button after 2 s.
 - `g_skip_cameras 1` makes every camera scene skippable, including the end-of-level flybys (`cargo`, `comm`, `conduits`, `station`, `storage`).
+- In an end scene the camera shows a stand-in of you where you stood, drawn with your own player model.
+
+![The end camera on q64/outpost, with the player's stand-in](images/m3_rr_end_camera_player_copy.png)
 - On a camera path stop, `hackflags` 2 makes the stand-in player teleport out and fade over the stop's wait.
 - A camera with `hackflags` 128 shows the end of unit screen (the ending flybys).
 - During camera scenes and intermissions: no HUD on Quake II 64 levels, no crosshair, no wheels, no help computer. Your buttons still reach the game, so a skippable camera sees them.
