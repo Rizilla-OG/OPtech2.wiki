@@ -268,6 +268,10 @@ turns, which a flat surface never does.
 
 ![Cel shading off and on](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_cel_vulkan_off_on.png)
 
+SMAA smooths the outlines on both renderers: they're drawn into the view before SMAA runs (on OpenGL 3 since 2026-12-04; before that they were drawn on top, jagged).
+
+![OpenGL 3, SMAA on: outlines before the fix (left, jagged), after (middle), and at render scale 2 (right, same width)](images/m35_cel_gl3_smaa.png)
+
 ## Speed on big maps
 
 Vulkan keeps the whole world on the GPU from M3 and only sends what to draw each frame. Call of the
