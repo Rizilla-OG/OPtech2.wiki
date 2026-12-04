@@ -89,6 +89,18 @@ on OpenGL 3 it's dimmed in the menu and does nothing.
 
 ![Native, half with nearest, half with FSR 1, FSR 1 with sharpening](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_fsr1_vulkan_grid.png)
 
+## Frame generation from the driver (Linux, AMD)
+
+OpenTech2's Vulkan renderer works with driver-side frame generation, which adds a made-up frame between each two
+real ones. Checked on Linux with the community layer **afmf-linux** (AMD Fluid Motion Frames style) on a Radeon RX
+6750 XT: start the game with `AFMF_ENABLE=1` set (for example `AFMF_ENABLE=1 ./OpenTech2`). Each real frame gets one
+generated frame, for under 1 ms of GPU time at 1600x900, and the generated frames are clean: the weapon, crosshair
+and HUD stay steady. It helps most when the real frame rate is low (40 real frames show as 80). On Windows, AMD's own
+Fluid Motion Frames (in the Adrenalin driver) does the same. Frame generation built into the engine (FSR 3) is
+planned.
+
+![A generated frame while turning (afmf-linux)](images/m35_afmf_generated_frame.png)
+
 ## FSR 2 (new in M3.5, Vulkan)
 
 `r_upscaler 2` (Options → video → upscaling → upscaler → AMD FSR 2) is AMD FidelityFX Super Resolution 2, a
