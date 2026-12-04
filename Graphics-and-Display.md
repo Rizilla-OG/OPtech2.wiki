@@ -17,7 +17,7 @@ that row, so you can keep flipping.
 |---|---|
 | display | renderer, video mode (1280x720 and up, auto, custom), fullscreen (windowed, exclusive or borderless), ui scale, vertical sync, variable refresh, max fps, background fps, brightness, field of view |
 | quality | texture filter, anisotropic filtering, multisampling, SMAA, TAA (Vulkan), the renderer's colour settings, bloom, dynamic light, cel shading (outline width, light steps) |
-| upscaling | render scale, upscaler (AMD FSR 1 or nearest), sharpening |
+| upscaling | render scale, upscaler (AMD FSR 2, AMD FSR 1 or nearest), sharpening |
 | performance | AMD Anti-Lag 2, fps counter, performance overlay |
 | advanced | Vulkan's pixel size and colour boost |
 
@@ -88,6 +88,29 @@ on OpenGL 3 it's dimmed in the menu and does nothing.
 `r_sharpen` (0 to 1) is AMD's contrast adaptive sharpening and works at any scale, full scale too.
 
 ![Native, half with nearest, half with FSR 1, FSR 1 with sharpening](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_fsr1_vulkan_grid.png)
+
+## FSR 2 (new in M3.5, Vulkan)
+
+`r_upscaler 2` (Options → video → upscaling → upscaler → AMD FSR 2) is AMD FidelityFX Super Resolution 2, a
+temporal upscaler. The world is drawn at the render scale with the camera moved by a tiny, different fraction of a
+pixel every frame, and FSR 2 rebuilds the full size picture from this frame and the frames before (found again
+through the motion vectors). So at half scale it shows far more detail than FSR 1, close to full resolution, and
+edges come out smooth.
+
+- **At render scale 1** nothing is upscaled and FSR 2 works as anti-aliasing only, stronger than TAA.
+- While it's on, TAA and SMAA rest (greyed in the menu). Multisampling still works with it.
+- The sharpening slider (`r_sharpen`) still sharpens its result.
+- Vulkan only. OpenGL 3 uses FSR 1 for `r_upscaler 2`. Not with `vk_pixel_size` (the big-pixel look) or a smaller
+  view size; FSR 1 takes over there.
+- Cel shading outlines are left out while FSR 2 upscales from below full scale (for now; at scale 1 they stay).
+
+![Half scale with FSR 1, half scale with FSR 2, full resolution (2x zoom)](images/m35_fsr2_vs_fsr1_zoom.png)
+
+![FSR 2 at half scale while turning: no trails](images/m35_fsr2_half_turning.png)
+
+For modders and packagers: AMD's FidelityFX FSR 2.2.1 (MIT) is built into the Vulkan renderer. Its shaders are
+made once with AMD's shader tool, run under Wine by `tools/gen_fsr2_shaders.sh`, and the results are part of the
+source, so building the engine needs neither Windows nor Wine.
 
 ## SMAA
 
