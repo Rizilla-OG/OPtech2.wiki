@@ -127,6 +127,20 @@ menus are drawn after it and stay sharp.
 
 ![Motion vectors while turning: with 4x multisampling (left) and without (right), the same](images/m4prep_motion_msaa_vs_off.png)
 
+## Offscreen views (Vulkan, new)
+
+The renderer can draw more than one view a frame: a view can go into an image of its own, at any size, instead of
+the screen, and that image is then a picture named `*view1` to `*view8`. Mirrors, security cameras, planar water
+reflections and the shadow views of M4's lights are built on this. The gun in your hands isn't drawn in these
+views, and the screen's colour flash (damage, underwater) stays on the screen's view.
+
+`r_viewtarget_test 1` shows it working: a second camera behind and above you, in the top right corner.
+
+![r_viewtarget_test 1 on base1: the second view in the top right corner](images/m4prep_viewtarget_test.png)
+
+For now only Vulkan draws them (GL3 and the software renderer skip them), they're shown as 2D pictures only
+(not yet on map surfaces), and they're drawn before the screen's view.
+
 ## HDR world colour (Vulkan)
 
 `r_hdr 1` (the default) draws the world into a 16-bit float image instead of the screen's 8-bit one, so a pixel

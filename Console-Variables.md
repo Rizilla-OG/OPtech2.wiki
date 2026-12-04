@@ -484,6 +484,7 @@ The same settings with `gl4_` instead of `gl3_`: `gl4_intensity` (1.5), `gl4_int
 | `vk_underwater` | `1` | A | The underwater wobble. |
 | `vk_postprocess` | `1` | A | Screen effects after drawing (gamma, underwater). |
 | `vk_directrender` | `1` | A | Draw straight to the screen when no effect needs a separate pass (never with `r_hdr 1`). |
+| `r_viewtarget_test` | `0` |  | **new** Vulkan, a check of offscreen views: `1` draws a second camera (behind and above you) into its own image and shows it in the top right corner. |
 | `r_hdr` | `1` | A | **new** Vulkan: draws the world in 16-bit float colour, so light can go past full white before it reaches the screen. Nothing looks different yet; bloom, tonemapping and the M4 lighting build on it. `0` goes back to 8-bit (a little faster on weak cards). Takes a `vid_restart`. |
 | `vk_pixel_size` | `1` | A | Draw at a lower resolution and scale up: `2` = half, for a chunky look or speed. |
 | `vk_texturemode` | `VK_MIPMAP_LINEAR` | A | Texture filtering. |
