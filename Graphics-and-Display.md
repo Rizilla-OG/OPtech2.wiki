@@ -17,7 +17,7 @@ that row, so you can keep flipping.
 |---|---|
 | display | renderer, video mode (1280x720 and up, auto, custom), fullscreen (windowed, exclusive or borderless), ui scale, vertical sync, variable refresh, max fps, background fps, brightness, field of view |
 | quality | texture filter, anisotropic filtering, multisampling, SMAA, TAA (Vulkan), the renderer's colour settings, bloom, dynamic light, cel shading (outline width, light steps) |
-| upscaling | render scale, upscaler (AMD FSR 2, AMD FSR 1 or nearest), sharpening |
+| upscaling | render scale, upscaler (AMD FSR 3, AMD FSR 1 or nearest), frame generation, sharpening |
 | performance | AMD Anti-Lag 2, fps counter, performance overlay |
 | advanced | Vulkan's pixel size and colour boost |
 
@@ -96,33 +96,53 @@ real ones. Checked on Linux with the community layer **afmf-linux** (AMD Fluid M
 6750 XT: start the game with `AFMF_ENABLE=1` set (for example `AFMF_ENABLE=1 ./OpenTech2`). Each real frame gets one
 generated frame, for under 1 ms of GPU time at 1600x900, and the generated frames are clean: the weapon, crosshair
 and HUD stay steady. It helps most when the real frame rate is low (40 real frames show as 80). On Windows, AMD's own
-Fluid Motion Frames (in the Adrenalin driver) does the same. Frame generation built into the engine (FSR 3) is
-planned.
+Fluid Motion Frames (in the Adrenalin driver) does the same. The engine now has its own too (FSR 3 frame generation,
+below).
 
 ![A generated frame while turning (afmf-linux)](images/m35_afmf_generated_frame.png)
 
-## FSR 2 (new in M3.5, Vulkan)
+## FSR 3 (new in M3.5, Vulkan)
 
-`r_upscaler 2` (Options → video → upscaling → upscaler → AMD FSR 2) is AMD FidelityFX Super Resolution 2, a
+`r_upscaler 2` (Options → video → upscaling → upscaler → AMD FSR 3) is AMD FidelityFX Super Resolution 3.1, a
 temporal upscaler. The world is drawn at the render scale with the camera moved by a tiny, different fraction of a
-pixel every frame, and FSR 2 rebuilds the full size picture from this frame and the frames before (found again
+pixel every frame, and FSR 3 rebuilds the full size picture from this frame and the frames before (found again
 through the motion vectors). So at half scale it shows far more detail than FSR 1, close to full resolution, and
-edges come out smooth.
+edges come out smooth. (Until 2026-12-04 this setting was FSR 2.2; FSR 3.1 replaced it, same setting.)
 
-- **At render scale 1** nothing is upscaled and FSR 2 works as anti-aliasing only, stronger than TAA.
+- **At render scale 1** nothing is upscaled and FSR 3 works as anti-aliasing only, stronger than TAA.
 - While it's on, TAA and SMAA rest (greyed in the menu). Multisampling still works with it.
 - The sharpening slider (`r_sharpen`) still sharpens its result.
 - Vulkan only. OpenGL 3 uses FSR 1 for `r_upscaler 2`. Not with `vk_pixel_size` (the big-pixel look) or a smaller
   view size; FSR 1 takes over there.
-- Cel shading outlines are left out while FSR 2 upscales from below full scale (for now; at scale 1 they stay).
+- Cel shading outlines are left out while FSR 3 upscales from below full scale (for now; at scale 1 they stay).
 
-![Half scale with FSR 1, half scale with FSR 2, full resolution (2x zoom)](images/m35_fsr2_vs_fsr1_zoom.png)
+![FSR 3 at half scale while turning: no trails](images/m35_fsr3_half_turning.png)
 
-![FSR 2 at half scale while turning: no trails](images/m35_fsr2_half_turning.png)
+## FSR 3 frame generation (new in M3.5, Vulkan)
 
-For modders and packagers: AMD's FidelityFX FSR 2.2.1 (MIT) is built into the Vulkan renderer. Its shaders are
-made once with AMD's shader tool, run under Wine by `tools/gen_fsr2_shaders.sh`, and the results are part of the
-source, so building the engine needs neither Windows nor Wine.
+`r_framegen 1` (Options → video → upscaling → frame generation; it restarts the video on apply) puts a frame made
+up by AMD's FSR 3 between each two the game draws: about twice as many images on screen, so motion looks smoother,
+for a little more input lag (the newest frame waits while the made-up one is shown).
+
+- **It needs the FSR 3 upscaler** (`r_upscaler 2`, any render scale): it reuses the upscaler's work. Greyed in the
+  menu otherwise.
+- **It needs Vulkan 1.2 and two spare GPU queues**: AMD's swapchain shows the frames from threads of its own on
+  them. `r_framegen_available` says whether this GPU has them; the console names them at start ("frame generation
+  queues"). If AMD's swapchain can't start, the game falls back to the normal one.
+- **Menus, the console, the loading screen** and anything else without the 3D view get no made-up frame.
+- **Best with the frame rate capped** a bit under half the refresh rate (`vid_maxfps`), so each pair fits the
+  display. Measured on a Radeon RX 6750 XT on the stress map (300 soldiers fighting, view spinning, 1280x720):
+  capped at 60, 60 drawn frames show as 120; uncapped it drew 469 frames a second without it and 278 drawn + 278
+  made-up with it (making frames costs GPU time too, so it pays off most when the drawn rate is low).
+- `r_framegen 2` is a test view: only the made-up frames are shown.
+- Screenshots show the drawn frame, not a made-up one.
+
+![A made-up frame while turning (r_framegen 2): world, gun and HUD intact](images/m35_framegen_generated_frame.png)
+
+For modders and packagers: AMD's FidelityFX SDK 1.1.4 (MIT) is built into the Vulkan renderer: the FSR 3.1
+upscaler, frame interpolation, optical flow and AMD's frame generation swapchain. Its shaders are made once with
+AMD's shader tool, run under Wine by `tools/gen_fsr3_shaders.sh`, and the results are part of the source, so
+building the engine needs neither Windows nor Wine.
 
 ## SMAA
 
@@ -201,7 +221,7 @@ right after the world works that out:
 - **Doors, lifts and rotating brush models** are drawn again when they moved.
 
 `r_motionvectors 2` shows them: grey is still, red and green are motion left/right and up/down. It costs about 1%
-on the stress map. They're made only while something uses them (TAA now, FSR 2 later), and not with
+on the stress map. They're made only while something uses them (TAA and FSR 3), and not with
 multisampling.
 
 ![r_motionvectors 2: a soldier animating in front of a still view](images/m35_motion_soldier.png)
