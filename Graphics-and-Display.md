@@ -130,6 +130,8 @@ for a little more input lag (the newest frame waits while the made-up one is sho
   them. `r_framegen_available` says whether this GPU has them; the console names them at start ("frame generation
   queues"). If AMD's swapchain can't start, the game falls back to the normal one.
 - **Menus, the console, the loading screen** and anything else without the 3D view get no made-up frame.
+- **The HUD stays sharp**: AMD gets each view before the HUD goes on, makes the in-between frame from the world
+  alone and lays the HUD over it as drawn.
 - **Best with the frame rate capped** a bit under half the refresh rate (`vid_maxfps`), so each pair fits the
   display. Measured on a Radeon RX 6750 XT on the stress map (300 soldiers fighting, view spinning, 1280x720):
   capped at 60, 60 drawn frames show as 120; uncapped it drew 469 frames a second without it and 278 drawn + 278
