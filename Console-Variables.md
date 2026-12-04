@@ -349,7 +349,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `r_renderscale` | `1` | A | **new in M3** Draws the 3D view at this fraction of its size (0.25 to 1) and scales it up: faster on slower GPUs. The HUD and menus stay sharp. |
 | `r_upscaler` | `1` | A | **new in M3** How a smaller view is scaled up: `1` AMD FidelityFX Super Resolution 1 (clean edges), `0` nearest (big square pixels). FSR on OpenGL 3 needs OpenGL 3.3. |
 | `r_sharpen` | `0` | A | **new in M3** AMD contrast adaptive sharpening (FSR 1's RCAS), `0` off to `1` strongest, at any render scale. |
-| `r_taa` | `0` | A | **new in M3.5** Vulkan: temporal anti-aliasing. Blends each frame into the ones before (camera shifted by a fraction of a pixel each frame, old frames found again through the motion vectors): smoother edges and less shimmer, a little softer. Needs multisampling off; SMAA rests while it's on. |
+| `r_taa` | `0` | A | **new in M3.5** Vulkan: temporal anti-aliasing. Blends each frame into the ones before (camera shifted by a fraction of a pixel each frame, old frames found again through the motion vectors): smoother edges and less shimmer, a little softer. Works with multisampling on too; SMAA rests while it's on. |
 | `r_motionvectors` | `0` | | **new in M3.5** Vulkan: makes motion vectors (how far each pixel moved since the last frame) even when nothing uses them; TAA turns them on by itself. `2` shows them: grey still, red and green moving. Not with multisampling. |
 | `r_smaa` | `1` | A | **new in M3** SMAA anti-aliasing: smooths jagged edges on the finished image (after the upscale; on Vulkan the cel outlines too), for much less than multisampling. `0` off. `2` and `3` show its edges and blending weights instead, for debugging. |
 | `r_threaded` | `1` | A | **new in M3** The renderer draws on its own thread: the game builds the next frame while the one before is drawn and shown (one frame more latency, more frames per second). `0` draws on the main thread, as before. The software renderer, and Vulkan with `vk_antilag 1`, always draw on the main thread. |
@@ -483,7 +483,8 @@ The same settings with `gl4_` instead of `gl3_`: `gl4_intensity` (1.5), `gl4_int
 | `vk_overbrightbits` | `1.0` | A | Lighting brightness. |
 | `vk_underwater` | `1` | A | The underwater wobble. |
 | `vk_postprocess` | `1` | A | Screen effects after drawing (gamma, underwater). |
-| `vk_directrender` | `1` | A | Draw straight to the screen when no effect needs a separate pass. |
+| `vk_directrender` | `1` | A | Draw straight to the screen when no effect needs a separate pass (never with `r_hdr 1`). |
+| `r_hdr` | `1` | A | **new** Vulkan: draws the world in 16-bit float colour, so light can go past full white before it reaches the screen. Nothing looks different yet; bloom, tonemapping and the M4 lighting build on it. `0` goes back to 8-bit (a little faster on weak cards). Takes a `vid_restart`. |
 | `vk_pixel_size` | `1` | A | Draw at a lower resolution and scale up: `2` = half, for a chunky look or speed. |
 | `vk_texturemode` | `VK_MIPMAP_LINEAR` | A | Texture filtering. |
 | `vk_lmaptexturemode` | `VK_MIPMAP_LINEAR` | A | Lightmap filtering. |

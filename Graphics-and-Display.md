@@ -118,9 +118,21 @@ How it keeps moving things clean:
 - **No flicker on bright spots:** brighter pixels count a little less.
 - **Sharp history:** the old frames are read with a sharp filter, so the picture doesn't get blurrier over time.
 
-It's off by default (the default look stays crisp) and needs multisampling off; SMAA rests while it's on (greyed
-in the menu). On the stress map (300 soldiers fighting, 500 rotators) it costs nothing measurable. The HUD and
+It's off by default (the default look stays crisp). It works with multisampling on too: a quick pass copies each
+pixel's first depth sample into a plain depth image for the motion vectors (new 2026-12-03). SMAA rests while it's
+on (greyed in the menu). On the stress map (300 soldiers fighting, 500 rotators) it costs nothing measurable. The HUD and
 menus are drawn after it and stay sharp.
+
+![TAA with 4x multisampling on base1](images/m4prep_taa_with_msaa.png)
+
+![Motion vectors while turning: with 4x multisampling (left) and without (right), the same](images/m4prep_motion_msaa_vs_off.png)
+
+## HDR world colour (Vulkan)
+
+`r_hdr 1` (the default) draws the world into a 16-bit float image instead of the screen's 8-bit one, so a pixel
+can be brighter than full white until it reaches the screen. The picture looks the same today; bloom, tonemapping
+(AgX or ACES) and the M4 lighting need it. With it on, the world can't be drawn straight into the screen image
+(`vk_directrender`), which costs one full-screen copy. `r_hdr 0` and a `vid_restart` go back to 8-bit.
 
 ![TAA off (left) and on: the gun's edge and the crate's outline smooth out](images/m35_taa_off_on.png)
 
