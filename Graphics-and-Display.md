@@ -244,6 +244,10 @@ multisampling.
 
 ![Turning: the whole view moves (the colour field), the gun moves with the camera (grey)](images/m35_motion_turning.png)
 
+The view works at any `r_renderscale` too (before 2026-12-04 it showed only the top-left part of the image above scale 1).
+
+![r_motionvectors 2 while turning: render scale 1 (left) and 2 (right), both fill the screen](images/m35_motion_renderscale2.png)
+
 ![The stress map's rotating pillars](images/m35_motion_rotators.png)
 
 ## Cel shading
