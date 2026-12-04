@@ -37,7 +37,7 @@ Jolt Physics is the exception: its ~150 source files are found by folder (`file(
 
 ## Bundled libraries
 
-Included unchanged in the source tree, never reformatted, and left out of the code scans:
+Included unchanged (or with small listed patches) in the source tree, never reformatted, and left out of the code scans:
 
 | Library | Where | License | For |
 |---|---|---|---|
@@ -45,9 +45,11 @@ Included unchanged in the source tree, never reformatted, and left out of the co
 | Recast/Detour 1.6.0 | `src/common/nav/recast` | zlib | navigation meshes (see [[Monster Navigation]]) |
 | Lua 5.4 | `src/game/lua` | MIT | scripts (see [[Lua Scripting]]) |
 | Dear ImGui 1.93.1 | `src/client/editor/imgui` | MIT | the editor's windows (see [[In-Game Editor]]) |
+| AMD FidelityFX SDK 1.1.4 (FSR 3) | `src/client/refresh/vk/fsr3` | MIT | FSR 3 upscaling and frame generation on Vulkan; a few small patches, listed in its README (see [[Graphics and Display]]) |
+| AMD FSR 1, SMAA | `stuff/shaders` | MIT | FSR 1 upscaling and sharpening, SMAA |
 | miniz, stb, glad, volk, pl_mpeg, minimp3, HandmadeMath | various | public domain / MIT | files, images, GL/Vulkan loading, video, MP3, math |
 
-Release packages carry Jolt's license as `misc/docs/LICENSE-Jolt.txt`.
+Release packages carry each bundled library's license in `misc/docs/`: `LICENSE-Jolt.txt`, `LICENSE-FidelityFX-SDK.txt`, `LICENSE-FidelityFX-FSR.txt`, `LICENSE-SMAA.txt`, `LICENSE-DearImGui.txt`, `LICENSE-RecastDetour.txt` and `LICENSE-Lua.txt` (from 2026-12-04; before that only Jolt's).
 
 ## Code style
 

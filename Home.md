@@ -70,10 +70,10 @@ It doesn't try to out-feature Unreal or Unity; it stands out where they are weak
 | M1: limits, tick rate, networking, saves, IQM | done |
 | M2: game code owns the client (HUD, effects, movement), re-release parity, navigation, data menus, Lua, net fields, materials, behaviour definitions, animation layers, physics, the in-game editor (live editing, modder tools, box volumes), the TrenchBroom loop, scalable Unicode text and languages, achievements | done, released as `m2` (25 of 25 tasks) |
 | M3: multi-threaded renderer and presentation: Vulkan (the flagship) and OpenGL 3 drawn from a threaded frontend, Vulkan's speed on big maps, frame pacing, FreeSync-aware frame caps, FSR 1 upscaling, a new video menu with presets (GL1, GL4 and GLES3 retire) | done (released as `m3`) |
-| M3.5: temporal image quality: motion vectors, TAA, AMD FSR 3 upscaling, FSR 3 frame generation on Vulkan, render scale up to 2x | all parts done (release next) |
+| M3.5: temporal image quality: motion vectors, TAA, AMD FSR 3 upscaling, FSR 3 frame generation on Vulkan, render scale up to 2x, an FSR 3 video preset | all parts done (release next) |
 | M4: materials (normal, specular, parallax and glow maps), per-pixel lights, soft shadow maps, global illumination, HDR output and post-processing, decals, a light editor; raster only, no ray tracing | later |
 | M4.5: modder visuals: entity highlights, colour grading and fog per area, data-driven particles, decals, mirrors and security cameras, mod post-processing shaders, a PS1 render mode | later |
-| M5: hot reload of everything ("Change anything. Blink. It's there."), Steam Workshop from the editor, replays, test checks for modders, one-click game packaging, sound occlusion and reverb, large outdoor spaces, a Blender pipeline, re-release bots, IQM ragdolls | later |
+| M5: hot reload of everything ("Change anything. Blink. It's there."), replays, test checks for modders, one-click game packaging, sound occlusion and reverb, large outdoor spaces, a Blender pipeline, re-release bots, IQM ragdolls | later |
 
 ## By the numbers
 
@@ -81,12 +81,12 @@ How much OpenTech2 has added to Yamagi Quake II Remaster since the fork. Counted
 
 | What | Lines added | Lines removed | Files |
 |---|---|---|---|
-| Our C/C++ engine and game code | 95,456 | 38,850 | 389 |
+| Our C/C++ engine and game code | 101,507 | 39,087 | 402 |
 | Re-release client game code, brought in and adapted | 8,005 | 0 | 11 |
-| Tests and tools | 14,220 | 0 | 93 |
-| Docs in the repo (CHANGES, mods/*.md, README) | 4,733 | 382 | 22 |
-| Bundled libraries (Jolt, Recast/Detour, Lua, Dear ImGui) | 233,730 | 0 | 662 |
-| Everything | 373,163 | 40,030 | 1,299 |
+| Tests and tools | 14,310 | 0 | 94 |
+| Docs in the repo (CHANGES, mods/*.md, README) | 4,874 | 3,999 | 38 |
+| Bundled libraries (Jolt, Recast/Detour, Lua, Dear ImGui, AMD FidelityFX SDK) | 586,568 | 0 | 1,176 |
+| Everything | 732,950 | 117,026 | 1,871 |
 
-The bundled libraries are other people's code, included unchanged (see [[Building]]). Leaving them out, OpenTech2 is about 122,000 lines of new code, tests and docs. This wiki isn't counted.
+The bundled libraries are other people's code, included unchanged or with small listed patches (see [[Building]]). Leaving them out, OpenTech2 is about 129,000 lines of new code, tests and docs. This wiki isn't counted.
 
