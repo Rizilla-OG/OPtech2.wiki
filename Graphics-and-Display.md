@@ -29,8 +29,11 @@ The **preset** row at the top of every page sets many options at once:
 | medium | full scale, SMAA, 4x anisotropic, no multisampling, no bloom |
 | high | full scale, SMAA, 16x anisotropic, 4x multisampling, no bloom (what a new game starts with) |
 | ultra | full scale, SMAA, 16x anisotropic, 8x multisampling (or your GPU's most), light sharpening, bloom |
+| fsr 3 | render scale 0.67 rebuilt to full by AMD FSR 3 (it smooths edges itself, so SMAA rests), 16x anisotropic, no multisampling, light sharpening, bloom: faster than high with a similar look. Vulkan; on OpenGL 3 it gets FSR 1 with SMAA |
 | classic | the original look at today's speed: square texture pixels (nearest), no smoothing, no SMAA, no bloom |
 | custom | shown when your settings match none of the above |
+
+![The preset row showing fsr 3](images/m35_preset_fsr3.png)
 
 A new install starts on **high**: Vulkan, borderless at your desktop's size, 4x multisampling, SMAA, 16x
 anisotropic and trilinear filtering. The menu says "high" for it (it used to say "custom", as the defaults
