@@ -101,6 +101,20 @@ below).
 
 ![A generated frame while turning (afmf-linux)](images/m35_afmf_generated_frame.png)
 
+## Render scale above 1: supersampling (new in M3.5)
+
+`r_renderscale` goes up to 2 (Options → video → upscaling → render scale). Above 1 the 3D view is drawn bigger
+than the screen and averaged down to it: each screen pixel is the average of the world pixels it covers. Edges
+and shimmer get smoother, much like multisampling but for textures and alpha-tested surfaces too, for GPU time:
+2 draws four times the pixels (on base1 at 1600x900 on a Radeon RX 6750 XT, 514 fps against 995 at 1).
+
+- Vulkan and OpenGL 3. On Vulkan the world's images (colour, depth, multisampling, motion vectors, TAA's history)
+  are made at the bigger size, again whenever the scale changes.
+- It works together with multisampling, SMAA, TAA and cel shading (the outlines keep their width on screen).
+- Not with FSR 3 (it takes no input bigger than its output; it stays at 1 there) or `vk_pixel_size`.
+
+![Native and 2x, zoomed: the beam's edges](images/m35_renderscale_native_vs_2x_zoom.png)
+
 ## FSR 3 (new in M3.5, Vulkan)
 
 `r_upscaler 2` (Options → video → upscaling → upscaler → AMD FSR 3) is AMD FidelityFX Super Resolution 3.1, a
