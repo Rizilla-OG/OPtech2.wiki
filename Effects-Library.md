@@ -4,7 +4,7 @@ In stock Quake II every visual effect lives in the engine: explosions, blood, ro
 
 In OpenTech2 those effects live in the **game library**, in `src/game/cgame_fx/`. The engine passes each effect to the game library first. The game can draw it, change it, or add effects of its own. Anything it doesn't handle falls back to the engine's built-in copy, so old game libraries keep working.
 
-The game finds the engine's side through the `optech2_fx` extension (version 10). See [[Game Library Extensions]] for how extensions work.
+The game and engine connect through the `optech2_fx` extension. It has grown over time; each version added more (see the "Since version" column below). See [[Game Library Extensions]] for how extensions work.
 
 ## What the game library draws
 
@@ -31,7 +31,7 @@ The full list, with comments, is `optech2_fx_import_t` in `src/common/header/opt
 - **The world**: `Trace` (world only, no entities), `GetState` (time, view origin and axes, gun position), `EntityState`, `CvarValue`, `CvarString`, `PaletteColor`.
 - **Random numbers**: `Rand` is the engine's, on purpose. Effects used to draw from the game's random numbers, so every particle on screen in single player changed how the game played (a weapon's idle fidget changed when a laser was in view).
 - **Net fields** (9): `NetFieldIndex`, `EntityNetField`.
-- **HUD helpers** (10): `EntityCount`, `EntityBox` (an entity in the current frame: where it's drawn and its box; false for brush models), `ProjectToScreen` (a world point to screen pixels; false behind you).
+- **HUD helpers** (10): `EntityCount`; `EntityBox` (where an entity in the current frame is drawn, and its box; returns false for brush models); `ProjectToScreen` (turns a world point into screen pixels; returns false if it's behind you).
 
 ## What the game offers (the export table)
 
@@ -52,17 +52,18 @@ A client without the mod's library skips those types instead of disconnecting.
 
 ## Rules worth knowing
 
-- Only read entities the client already has (`EntityState` returns false for others). Asking for unknown ones could move the entity list mid-frame.
-- Register models again in `RegisterMedia` and drop pointers in `ClearModels`. `vid_restart` throws the renderer away, and `snd_restart` throws sounds away.
-- Refresh client state before drawing (`GetState`). The values from last frame, or from the last level, are stale.
+- Only read entities the client already has (`EntityState` returns false for others). Asking for unknown ones could rearrange the entity list mid-frame.
+- Register your models again in `RegisterMedia`, and forget your model pointers in `ClearModels`: `vid_restart` throws away everything the renderer loaded, and `snd_restart` all sounds.
+- Call `GetState` before drawing. Values kept from the last frame, or the last level, are out of date.
 
 
 ## WorldVisible (version 13)
 
 `WorldVisible(from, to)`: true when no map geometry is between the two points. q2arpg uses it so a monster's
-bar shows only when the monster can be seen (unless it's after a player). A re-release game library (like q2arpg)
-can offer the effects extension too: it may hand every effect back to the engine and still read other entities'
-net fields with `NetFieldIndex` and `EntityNetField`, and their boxes with `EntityBox`.
+bar only shows when you can see the monster (unless it's chasing a player).
+
+A re-release game library (like q2arpg) can use the effects extension too. It can hand every effect back to the
+engine and still read other entities' net fields (`NetFieldIndex`, `EntityNetField`) and boxes (`EntityBox`).
 
 ![q2arpg's monster bars on OpenTech2](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_q2arpg_monster_bars.png)
 

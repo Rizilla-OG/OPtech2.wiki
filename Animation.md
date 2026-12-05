@@ -6,8 +6,8 @@ Two things here: **layers** (a second animation mixed into a skeletal model) and
 
 Quake II models change frame ten times a second, and the client slides between the last two frames so the motion looks smooth. Models with a skeleton (IQM, MD5, MDR and a few more) can be drawn two ways:
 
-- `r_skeletalanimation 1` (default): the renderer moves the bones and bends the mesh around them every frame you see. Turns between frames are blended as rotations, so arms swing instead of shrinking through the middle.
-- `r_skeletalanimation 0`: every frame was baked into a plain mesh when the model loaded, and the renderer slides between those like an MD2.
+- `r_skeletalanimation 1` (default): every frame you see, the renderer moves the bones and bends the mesh around them. Between animation frames, bones blend as rotations, so arms swing naturally instead of shrinking through the middle.
+- `r_skeletalanimation 0`: every animation frame was turned into a plain mesh when the model loaded, and the renderer blends between those like an MD2.
 
 IQM models load both ways: they keep their skeleton, and every frame is also baked for `r_skeletalanimation 0`.
 
@@ -47,7 +47,7 @@ Put the joint's name in the model's `.anim` file:
 }
 ```
 
-That joint and every joint hanging off it take the layer; the rest keep the main animation. The top joint stays attached where the main animation puts it and only its turn changes, and the joints below it are blended relative to their parents. So the shooting upper body sits on the running hips instead of floating where the shooting animation's hips were.
+That joint and every joint below it play the layer; the rest keep the main animation. The named joint stays where the main animation puts it and only its rotation changes, and the joints below blend relative to their parents. So a shooting upper body sits on the running hips, instead of floating where the shooting animation had its hips.
 
 Without a `layer_joint` (or without an `.anim` file) the layer blends over the whole body. A name the model doesn't have switches the layer off for that model, so check the joint names your exporter wrote.
 
