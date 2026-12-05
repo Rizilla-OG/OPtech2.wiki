@@ -4,16 +4,16 @@ OpenTech2's own game library brings over much of what the 2023 re-release added 
 
 ## The compass and objectives
 
-- Every player starts with the **compass** outside deathmatch. Using it draws a trail of arrows along the walking path to the current objective, plus a marker on the objective itself.
-- Arrows come every so often along the whole path (not only at corners), are half the re-release's size, last 10 s and fade over the last 5.
+- Outside deathmatch, every player starts with the **compass**. Using it draws a trail of arrows along the walking path to the current objective, plus a marker on the objective itself.
+- Arrows are spaced along the whole path (not only at corners), half the re-release's size. They last 10 s, fading over the last 5.
 - The **objective** comes from `target_poi` entities (stages, teams, NEAREST / DUMMY / DYNAMIC / DISABLED flags, an `image`), and from `target_help` with flag 2. Re-release maps already have them: on base1 the compass leads to the communications link.
-- Markers are drawn where the point is on screen, held at the edge when it's out of view, and hidden near the crosshair when the game asks.
+- Markers are drawn where the point is on screen, kept at the screen edge when it's out of view, and hidden near the crosshair if the game asks.
 - In coop, **pointing** (`wave 4`, D-pad up on a gamepad) pings the spot for everyone for 5 s.
 - The compass beep is a sound only you hear.
 
 ## End of unit screen
 
-When a level change ends a unit, you get the re-release's summary: each level of the unit with its kills, secrets and time, in the order you visited them; maps the unit leads to that you didn't visit show as ???; then the totals. Time only counts while a player is in the level. The list is kept in saves and starts over with the next unit. Quake II 64's ending flybys show it too (a camera with `hackflags` 128).
+When a level change ends a unit, you get the re-release's summary: each level of the unit with its kills, secrets and time, in the order you visited them, then the totals. Levels of the unit you didn't visit show as ???. Time only counts while a player is in the level. The list is kept in saves and starts over with the next unit. Quake II 64's ending flybys show it too (a camera with `hackflags` 128).
 
 ## Hit markers and damage indicators
 
@@ -24,14 +24,14 @@ When a level change ends a unit, you get the re-release's summary: each level of
 
 | | |
 |---|---|
-| Squad respawn (`g_coop_squad_respawn 1`, on) | a dead player comes back 3 s later next to a teammate who isn't fighting and is on solid ground, or waits until one is. The HUD says why you're waiting. |
-| Lives (`g_coop_enable_lives 1`, off) | each death takes one of `g_coop_num_lives` (2). A new level gives one back. Out of lives, you watch until the next level. If everyone's dead, the level restarts after 5 s. |
-| Coming back | a player who rejoins gets the slot with their name, and with it their inventory and place. The host gets slot 1. |
+| Squad respawn (`g_coop_squad_respawn`, on by default) | a dead player comes back 3 s later next to a teammate who isn't fighting and is on solid ground, or waits until there is one. The HUD says why you're waiting. |
+| Lives (`g_coop_enable_lives`, off by default) | each death uses one of `g_coop_num_lives` (2). A new level gives one back. Out of lives, you watch until the next level. If everyone's dead, the level restarts after 5 s. |
+| Coming back | a player who rejoins gets back the slot with their name, and with it their inventory and place. The host always gets slot 1. |
 | Items | in coop, a weapon can be picked up again by players who don't have it yet. |
 
 ## Balance
 
-The re-release's numbers are used where they differ from 1997: railgun 125 damage / 225 kick in single player (was 150 / 250), Disruptor 135 in single player and 45 in deathmatch (was 45 / 30), Jorg 8000 health (was 3000), Ground Zero turret 50 health (was 240), Infantry gib health -65 (was -40). `g_classic_balance 1` goes back to 1997.
+Where the re-release changed weapon or monster numbers from 1997, our game uses the re-release's. `g_classic_balance 1` goes back to 1997. The full list is on [[Classic vs Re-release Data]].
 
 ## Smaller things
 
@@ -41,7 +41,7 @@ The re-release's numbers are used where they differ from 1997: railgun 125 damag
 - **Fade out**: `target_changelevel` flag 32 fades the screen to black over 1.3 s before the level changes.
 - **Level changes**: flag 16 (no end of unit screen) and 64 (leave at once) are followed.
 - **Items bob** with `g_itemsbobeffect 1`.
-- **The HUD hides** in intermissions on Quake II 64 levels and in deathmatch, and there's no crosshair or wheel while you're frozen (camera scenes, intermissions).
+- **The HUD hides** during intermissions on Quake II 64 levels and in deathmatch, and there's no crosshair or wheel while you can't move (camera scenes, intermissions).
 - **Localized text**: with the re-release data, map messages, the HUD and the menus' translated items use its localization files (`Q2Game.kpf`). **Options → language** picks one of its six languages and switches at once; Japanese and Korean text draws with the re-release's own fonts. See [[Text and Languages]].
 - **Episodes**: with the re-release data, the new game menu lists its episodes (Quake II, Call of the Machine, The Reckoning, Ground Zero, Quake II 64) and starts each with its own intro.
 - **Default keys** follow the re-release's own `default.cfg` (see [[Getting Started]]).
@@ -59,7 +59,7 @@ Re-release map entities our game understands, plus one of our own:
 | `misc_flare` | Quake II 64's glowing map flares |
 | `misc_model` spawnflag 1 (OpenTech2) | loops `count` frames from `frame`, `wait` seconds each (0.1 by default) |
 | light styles 12-14 | the re-release's extra light styles (Quake II 64 uses them) |
-| `target_healthbar` | a boss health bar at the top of the screen for the monster it targets, with `message` as its name. Two can show at once; `delay` keeps it up that many seconds after the boss dies; PVS_ONLY shows it only to players who can see the boss's area. When Jorg dies, his bar moves over to the Makron. Call of the Machine uses these on 12 maps |
+| `target_healthbar` | a boss health bar at the top of the screen for the monster it targets, named by `message`. Two can show at once. `delay` keeps it up that many seconds after the boss dies; the PVS_ONLY flag shows it only to players who can see the boss's area. When Jorg dies, his bar moves over to the Makron. Call of the Machine uses these on 12 maps |
 | `trigger_health_relay` | fires once when a monster pointing at it with `healthtarget` is down to `speed` of its health (0.5 = half), then removes itself. Good for "the boss is getting angry" moments |
 | `trigger_coop_relay` | like a `trigger_relay`, but in co-op it only fires when every player is inside its box; the others are told to come (`message`, `message2`). AUTO_FIRE checks every `wait` seconds by itself |
 | `trigger_safe_fall` | a player who touches it while in the air takes no damage on the next landing, and monsters don't hear it (Quake II PSX) |

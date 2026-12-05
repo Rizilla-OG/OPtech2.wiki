@@ -44,20 +44,20 @@ From Lua: `game.spawn("misc_physics_prop", x, y, z, {model = "models/objects/bar
 How they behave:
 
 - **Walking into one** shoves it the way you face, at walking pace (160 units per second) if it's no heavier than you, slower if it is: a barrel goes at half that. Monsters shove at their own speed.
-- **Shots and blasts** move heavy things less than light ones, by the square root of the weight difference, so a 400 barrel still hops when a rocket lands next to it.
-- **Collision**: Quake's movement only knows boxes that don't turn, so you collide with a box that grows to fit the prop as it tips over. A barrel lying on its side is a bit wider to walk around than it looks.
+- **Shots and blasts** move heavy things less than light ones (scaled by the square root of the weight difference), so even a 400 barrel hops when a rocket lands next to it.
+- **Collision**: Quake's movement only knows upright boxes that never turn. So you collide with a box that grows to fit the prop as it tips over, and a barrel lying on its side is a bit wider to walk around than it looks.
 - **Doors and trains** don't get blocked by props any more (they used to crush a barrel in the way): the door's solid in the physics world pushes the prop instead.
 
 ## Turning it off
 
-`g_physics 0` gives the stock gibs back: they fly in a straight arc and stop dead on the first floor they touch. It's checked when a gib is thrown, so changing it in the middle of a fight affects new gibs only. Saved in your config.
+`g_physics 0` gives the stock gibs back: they fly in a simple arc and stop dead on the first floor they touch. The setting is checked when each gib is thrown, so changing it mid-fight only affects new gibs. It's saved in your config.
 
 ## What it does, in detail
 
 - **When a map loads**, the engine turns every solid brush of the world (walls, floors, windows) into one big triangle mesh for Jolt. The console says how many: `Physics: 19807 world triangles` for base1. Each door, lift and train gets its own mesh the first frame it's seen, moved with it every frame after.
 - **Every server frame** (60 a second by default), before the game runs, the engine moves every player's and monster's box to where they are and steps the world one frame. The game then copies each body's place and turn onto its entity.
 - **Gibs** are boxes 6 units wide, the head and gear 12, debris 8. Flesh barely bounces (0.1), metal and debris more (0.4, 0.3). Friction keeps them from sliding forever.
-- **Explosions** push every body in their blast radius outward and a little up, harder near the middle (4 units per second per point of damage, up to 600; a rocket's gibs leave at about 500 units a second), with a tumble. Splash damage doesn't push a second time on top of that. Never down: pushing something into the floor sent it through the map in testing. `g_physics_push` scales every push from shots and blasts (`0.5` calmer, `2` wilder).
+- **Explosions** push every body in their blast radius outward and a little up, with a tumble, harder near the middle (4 units per second per point of damage, up to 600; a rocket's gibs fly off at about 500 units a second). Splash damage doesn't add a second push on top. Pushes never go downward: in testing, pushing things into the floor sent them through the map. `g_physics_push` scales every push from shots and blasts (`0.5` calmer, `2` wilder).
 - **Shots** that hit a gib knock it along the shot, at the spot they hit (20 units per second per point of damage, up to 400). Gibs have 250 health, so you can juggle one for a while.
 - **Landing**: a flesh gib that hits the floor hard makes the stock splat sound and the small meat gib plays its squish, like before.
 - **Sleep**: a body that stops moving goes to sleep and costs nothing until something wakes it (a blast, a shot, someone walking into it).
@@ -67,8 +67,8 @@ How they behave:
 ## Limits
 
 - Up to 4096 bodies at once. More gibs than that keep the stock movement.
-- Bodies don't block players, monsters or shots: a gib on the floor is still something you walk through.
-- Re-release game libraries (id's own and re-release mods) have their own gib code, so they use physics only if they ask for it (see [[Re-release Game Libraries]]). id's game doesn't. q2arpg's next version does: its gibs, debris and all its loot become rigid bodies on OpenTech2, and it plays as before on the Steam engine.
+- Gibs and debris don't block players, monsters or shots: a gib on the floor is still something you walk through. (Props are the exception, see above.)
+- Re-release game libraries (id's own and re-release mods) have their own gib code, so they only use physics if they ask for it (see [[Re-release Game Libraries]]). id's game doesn't. q2arpg does (since 0.9.12): its gibs, debris and all its loot become physics objects on OpenTech2, and it plays as before on the official re-release engine.
 
 ![Three guns from q2arpg lying on their sides on the floor, rarity beams rising from them](images/physics_q2arpg_loot.png)
 
@@ -82,8 +82,8 @@ How they behave:
 
 ## For programmers
 
-The engine side is `src/common/physics/physics.cpp` behind the C functions in `src/common/header/physics.h`. Quake units are divided by 32 going in (Jolt's margins are tuned for metres), so a player is 1.75 m tall; gravity is `sv_gravity` scaled the same way. Three layers: the world (static), loose bodies, and movers (kinematic boxes moved with `MoveKinematic`, or placed when they jumped more than 64 units in a frame, which is a teleport).
+The engine side is `src/common/physics/physics.cpp`, behind the C functions in `src/common/header/physics.h`. Quake units are divided by 32 on the way in (Jolt is tuned for metres), so a player is 1.75 m tall; gravity is `sv_gravity` scaled the same way. There are three layers: the world (static), loose bodies, and movers (kinematic bodies moved with `MoveKinematic`, or placed directly when they jump more than 64 units in one frame, which means a teleport).
 
-Game libraries get it through the server extension, version 4 (see [[Game Library Extensions]]): `PhysAddBox`, `PhysRemove`, `PhysGetState`, `PhysImpulse`, `PhysRadialPush`, `PhysBodyCount`. Our game's side is `MOVETYPE_PHYSICS` and `G_PhysicsBody` in `src/game/g_phys.c`. Body numbers are never reused while the engine runs, so a number from an earlier level or a save just isn't found.
+Game libraries get it through the server extension, from version 4 (see [[Game Library Extensions]]): `PhysAddBox`, `PhysRemove`, `PhysGetState`, `PhysImpulse`, `PhysRadialPush`, `PhysBodyCount`. Our game's side is `MOVETYPE_PHYSICS` and `G_PhysicsBody` in `src/game/g_phys.c`. Body numbers are never reused while the engine runs, so a number from an earlier level or a save just isn't found.
 
 From Lua, `game.entity(n).physics` tells whether an entity is a rigid body, and `.speed` how fast it's going.
