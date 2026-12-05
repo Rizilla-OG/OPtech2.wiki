@@ -33,7 +33,7 @@ One number holds a whole light:
 
 Game code makes one with `NetLight(radius, red, green, blue)` (colors 0 to 1) and puts it in `ent->net.light`. The effects library adds a light there every frame, with a little flicker, as long as the field isn't 0. The flare gun uses `NetLight(320, 0.6, 1.0, 0.5)`.
 
-Net fields aren't kept in save games, so set them where they get set again after a load (a think function, for example). The flare sets its light on every think.
+Net fields aren't kept in save games, so set them somewhere that runs again after a load (a think function, for example). The flare sets its light on every think.
 
 ### The `fx` field (effect shaders)
 
@@ -113,12 +113,12 @@ if (field >= 0 && fxi->EntityNetField(entnum, field, &now, &before))
 	/* now.i is the value in this frame, before.i in the previous one */;
 ```
 
-Look the index up again now and then (our code does it once a second). A new server or map can bring a different list.
+Look the index up again now and then (our code does it once a second), because a new server or map can bring a different list.
 
 ## How they travel
 
 - When a client connects (and at the start of a demo) the server sends the list of names and types once, after the server data (`svc_netfields`).
-- Each frame, as the server builds an entity's state, it copies the field values in. Changed ones go in the entity delta under bit `U_NETFIELDS`, as zigzag varints, so small numbers take a byte or two.
+- Each frame, as the server builds an entity's state, it copies the field values in. Only changed ones are sent, under bit `U_NETFIELDS` of the entity update, packed so small numbers take just a byte or two (zigzag varints).
 - Only on protocol 2027. A stock or re-release client never sees them.
 - They're in client demos and server demos too.
 
