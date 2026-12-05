@@ -21,8 +21,8 @@ The search order, from bottom to top:
 - A higher folder's files win over a lower one's. Put a texture pack low and your gameplay mod above it.
 - The **game library** comes from the highest folder that has one.
 - **Writes** (configs, saves, screenshots) still go to the game folder, or `baseq2` with none.
-- Separate folders with spaces, commas or semicolons, up to 16. Paths, `baseq2`, the game folder itself and repeats are skipped.
-- Changing it in the console rebuilds the search path. While a server is running it's latched, like `game`.
+- Separate folders with spaces, commas or semicolons, up to 16. Paths, `baseq2`, the game folder itself and repeats are ignored.
+- Changing it in the console rebuilds the search path right away, except while a server is running: then it waits until the server restarts, like `game`.
 - Players joining a server get its `fs_mods`.
 
 ## Item definitions
@@ -45,7 +45,7 @@ Each folder in the stack can have `defs/<folder>.items`, written in blocks like 
 ```
 
 - A block for an **existing** classname changes that item's fields: name, sounds, models, icon, amounts, ammo, flags, rotation.
-- A block with a **new** classname and a `"base"` copies the base item, behaviour included, and spawns in maps by its new classname.
+- A block with a **new** classname and a `"base"` copies the base item, behaviour included. Place it in maps by its new classname.
 - `"gives"` makes an ammo pickup add to another item (a bigger box that gives Shells).
 - Mistakes are printed in the console and that block is skipped; the game carries on.
 
@@ -77,7 +77,7 @@ A new monster spawns as its base and keeps its own classname.
 Notes on the behaviour fields:
 
 - `speed_percent` runs the animation faster or slower. The monster still moves the same distance per animation frame, so a faster animation means faster walking too. At `sv_tickrate 10` nothing goes faster than stock, because the animation can't step more than once per server frame.
-- `aggression` changes the dice roll a monster makes every tenth of a second to decide whether to attack now. Up close, stock monsters always attack; with `aggression` under 100 they roll there too, so `0` really means never. The Mutant, Gekk, Arachnid and Cyborg use their own attack code and ignore it. The Medic and Parasite listen except for healing and draining.
+- `aggression` changes the dice roll a monster makes every tenth of a second to decide whether to attack now. Up close, stock monsters always attack; with `aggression` under 100 they roll up close too, so `0` really means never. The Mutant, Gekk, Arachnid and Cyborg use their own attack code and ignore it. The Medic and Parasite follow it, except for healing and draining.
 - `pain_delay` only changes how soon the next flinch can come. Whether a hit causes a flinch at all is still up to the monster (the Tank ignores small hits). On nightmare skill monsters wait 5 seconds unless `pain_delay` says otherwise.
 
 These fields are kept in save games.
@@ -90,7 +90,7 @@ These fields are kept in save games.
 
 Saves don't break when a mod adds or removes items. Game and level saves end with a table of item classnames, and loading maps the saved item numbers to the current ones: inventories, the weapon in hand, items lying in the level. An item the game no longer has is dropped with a message. A weapon in hand that's gone becomes the Blaster.
 
-Saves themselves use a tagged format (version `OPT2-1`): every field (about 517 of them) is stored with its name, kind and size and matched by name on load. New fields get their defaults and removed ones are skipped, so saves keep loading across engine updates. Old Yamagi saves still load if they come from a build with the same game structures; otherwise you get a message saying so.
+Saves themselves store every field (about 517 of them) with its name, type and size, and match them by name when loading (format `OPT2-1`). New fields get their defaults and removed ones are skipped, so saves keep loading across engine updates. Old Yamagi saves still load if they come from a build with the same game structures; otherwise you get a message saying so. See [[Saves]].
 
 ## Examples in the repo
 
