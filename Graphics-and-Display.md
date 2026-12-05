@@ -36,8 +36,8 @@ The **preset** row at the top of every page sets many options at once:
 ![The preset row showing fsr 3](images/m35_preset_fsr3.png)
 
 A new install starts on **high**: Vulkan, borderless at your desktop's size, 4x multisampling, SMAA, 16x
-anisotropic and trilinear filtering. The menu says "high" for it (it used to say "custom", as the defaults
-matched no preset). An older config keeps its settings; pick a preset once to match one.
+anisotropic and trilinear filtering. An older config keeps its own settings; pick a preset once to switch to
+one.
 
 **Fullscreen** has three choices: **windowed**, **exclusive** (the display switches to the game's own mode) and
 **borderless** (a window the size of the screen, quick to alt-tab; the default). In a window the menus' pointer
@@ -71,16 +71,16 @@ or without the driver support, Vulkan's advanced options on OpenGL 3.
 - `vid_maxfps 0` (the default) is automatic: with vertical sync, the display's refresh rate; with
   `vid_vrr 1`, a few frames under it, so every frame stays inside a FreeSync or G-Sync display's range.
 - `vid_maxfps_background` (30) caps the game while its window isn't in front.
-- The frame pacer sleeps until just before the next frame instead of spinning, so a capped game no longer keeps
-  a CPU core at 100%. It learns how much a sleep overshoots on your system and spins only for that last bit (a
-  few hundred microseconds on Linux), so frames land as exactly as before for about half the CPU of the first
-  pacer. On Windows 10 1803 and newer it sleeps on a high-resolution timer.
+- The frame pacer sleeps until just before the next frame instead of busy-waiting, so a capped game doesn't
+  keep a CPU core at 100%. It learns how late a sleep tends to wake on your system and busy-waits only for that
+  last bit (a few hundred microseconds on Linux). Frames are timed just as exactly, for about half the CPU. On
+  Windows 10 1803 and newer it sleeps on a high-resolution timer.
 - `vid_maxfps` between 0 and 1 counts as 1; below 0 means automatic.
 
 ## AMD Anti-Lag 2
 
 On Vulkan with a driver that has `VK_AMD_anti_lag` (RADV and AMD's drivers on RDNA cards), `vk_antilag 1`
-lets the driver time each frame so your input is read as late as possible. It's off by default: with it on, the
+lets the driver time each frame so your input is read as late as possible, which cuts input lag. It's off by default: with it on, the
 renderer draws on the main thread instead of its own, which costs some frame rate. On other drivers and
 on OpenGL 3 it's dimmed in the menu and does nothing.
 
@@ -167,7 +167,7 @@ building the engine needs neither Windows nor Wine.
 
 `r_smaa 1` (on by default, Options → video → quality) is SMAA: it finds jagged edges in the finished image and
 blends across them, for much less than multisampling costs. It runs after FSR's upscale, so it works at any render
-scale; on Vulkan it also runs after the cel outlines and smooths them (on OpenGL 3 they're drawn after it). It can
+scale, and after the cel outlines, so it smooths them too. It can
 be used with multisampling too: SMAA also catches edges inside textures and on lines that multisampling misses.
 SMAA leaves low-contrast edges alone on purpose, so dark scenes change less. `r_smaa 2` and `3` show what it found
 (edges, blending weights), for debugging.
@@ -193,7 +193,7 @@ How it keeps moving things clean:
 - **Sharp history:** the old frames are read with a sharp filter, so the picture doesn't get blurrier over time.
 
 It's off by default (the default look stays crisp). It works with multisampling on too: a quick pass copies each
-pixel's first depth sample into a plain depth image for the motion vectors (new 2026-12-03). SMAA rests while it's
+pixel's first depth sample into a plain depth image for the motion vectors. SMAA rests while it's
 on (greyed in the menu). On the stress map (300 soldiers fighting, 500 rotators) it costs nothing measurable. The HUD and
 menus are drawn after it and stay sharp.
 
@@ -240,14 +240,13 @@ right after the world works that out:
 - **Doors, lifts and rotating brush models** are drawn again when they moved.
 
 `r_motionvectors 2` shows them: grey is still, red and green are motion left/right and up/down. It costs about 1%
-on the stress map. They're made only while something uses them (TAA and FSR 3), and not with
-multisampling.
+on the stress map. They're made only while something uses them (TAA and FSR 3).
 
 ![r_motionvectors 2: a soldier animating in front of a still view](images/m35_motion_soldier.png)
 
 ![Turning: the whole view moves (the colour field), the gun moves with the camera (grey)](images/m35_motion_turning.png)
 
-The view works at any `r_renderscale` too (before 2026-12-04 it showed only the top-left part of the image above scale 1).
+The view works at any `r_renderscale` too.
 
 ![r_motionvectors 2 while turning: render scale 1 (left) and 2 (right), both fill the screen](images/m35_motion_renderscale2.png)
 
@@ -264,14 +263,14 @@ so the High and Ultra presets seemed to turn cel shading off.)
 **Hand-drawn line work:** every part is its own setting, off when 0. `r_cel_outline` (outer edges) and
 `r_cel_creases` (corners where faces meet) set the two line widths; a thick outline with thin corner lines looks
 inked. `r_cel_wobble` makes lines waver like a pen stroke. `r_cel_ink` colours them (black, or a dark brown such as
-`2a1a10` for a softer look). Corners get their lines from any angle: the test is how the slope of the distance
-turns, which a flat surface never does.
+`2a1a10` for a softer look). Corner lines show from any viewing angle: a corner is found where the surface's
+direction changes, which never happens on a flat surface.
 
 ![Outlines; plus corner lines; plus wobble; dark brown ink](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_cel_lines_vulkan_outline_corners_wobble_ink.png)
 
 ![Cel shading off and on](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_cel_vulkan_off_on.png)
 
-SMAA smooths the outlines on both renderers: they're drawn into the view before SMAA runs (on OpenGL 3 since 2026-12-04; before that they were drawn on top, jagged).
+SMAA smooths the outlines on both renderers, because they're drawn into the view before SMAA runs.
 
 ![OpenGL 3, SMAA on: outlines before the fix (left, jagged), after (middle), and at render scale 2 (right, same width)](images/m35_cel_gl3_smaa.png)
 
