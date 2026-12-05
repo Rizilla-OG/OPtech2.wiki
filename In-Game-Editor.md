@@ -226,7 +226,7 @@ For mod makers: the game library answers `OPtech2_GetExtension("optech2_edit")` 
 - spawn or respawn an entity from its keys,
 - remove one.
 
- See `optech2_edit_ext_t` in
+See `optech2_edit_ext_t` in
 `common/header/optech2_ext.h`.
 
 ## Entity definitions (FGD files)
