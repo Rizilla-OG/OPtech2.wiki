@@ -10,16 +10,18 @@ In stock Quake II, the engine had its own copy of the player movement code for p
 
 In OpenTech2 the movement code lives in the game library. The server runs the game's copy, and the client predicts with the very same copy (the `optech2_pmove` extension, see [[Game Library Extensions]]). Change movement in a mod and prediction follows. The test mod doubles the jump height with no misses.
 
-Re-release game libraries bring their own movement code too. The server sends their full movement state (exact position, velocity, all 16 movement flags, timers in milliseconds, view height) in a block of protocol 2027, so client and server agree exactly.
+Re-release game libraries bring their own movement code too. The server sends their full movement state (exact position, velocity, all 16 movement flags, timers in milliseconds, view height) in a protocol 2027 block, so client and server agree exactly.
 
 ## Lifts
 
-Stock Quake II predicted you against a lift one tick behind, so standing on a moving lift gave a correction of about 3 units every frame: the familiar elevator jitter. With `cl_predict_movers 1` (default), replayed commands see moving platforms moved on by their speed, and you're carried with the one under your feet. The error while standing drops from about 3.4 to under 1 unit.
+Stock Quake II predicted your position against where a lift was one tick ago. So standing on a moving lift gave a correction of about 3 units every frame: the familiar elevator jitter.
+
+With `cl_predict_movers 1` (the default), prediction moves lifts and platforms ahead by their speed, and carries you along with the one under your feet. The error while standing drops from about 3.4 units to under 1.
 
 ## Other fixes
 
-- In re-release games, projectiles and dead monsters go to the client as not solid. The server lets you pass through them, but the client's prediction bumped into blaster bolts and pushed you up to 19 units.
-- The miss check stores the exact position, so a server frame acknowledging the same command twice no longer counts as a miss.
+- In re-release games, projectiles and dead monsters are sent to the client as not solid. The server already let you pass through them, but the client's prediction used to bump into blaster bolts and push you up to 19 units.
+- The miss check stores your exact position, so when a server frame confirms the same input twice it no longer counts as a miss.
 - `cl_showmiss` doesn't report misses while single player is paused (no prediction runs then).
 
 ## Seeing it

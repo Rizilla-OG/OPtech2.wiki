@@ -11,7 +11,7 @@ All the sound cvars are on [[Console Variables]].
 
 ## Sound files
 
-WAV files can be 8, 16, 24 or 32 bit, or 32-bit float, at any rate (tested from 11 kHz to 96 kHz), mono or stereo, including the `WAVE_FORMAT_EXTENSIBLE` header most tools write. They're turned into 16 bit when loaded. (24-bit files used to reach OpenAL as 8-bit noise, and float files were refused.)
+WAV files can be 8, 16, 24 or 32 bit, or 32-bit float, at any sample rate (tested from 11 kHz to 96 kHz), mono or stereo. The `WAVE_FORMAT_EXTENSIBLE` header most tools write works too. Sounds are converted to 16 bit when loaded. (Before, 24-bit files played as noise and float files were refused.)
 
 `soundlist` shows each sound's real length.
 
@@ -19,22 +19,22 @@ WAV files can be 8, 16, 24 or 32 bit, or 32-bit float, at any rate (tested from 
 
 ## Looping sounds
 
-Re-release maps' `target_speaker`s carry a volume and a falloff for their loop (`loop_volume`, `loop_attenuation`; `-1` means no falloff). OpenTech2 sends them to the client (protocol 2027) and both backends use them. Before, every loop played at full volume.
+On re-release maps, a `target_speaker` can set the volume and how fast its looping sound fades with distance (`loop_volume`, `loop_attenuation`; `-1` means it doesn't fade). OpenTech2 sends both to the client (protocol 2027) and both sound backends use them. Before, every loop played at full volume.
 
 ## Footsteps
 
-Step sounds depend on the floor's material: each material names its step sounds, and the versions that exist are used (up to 8). With the re-release data every texture already has a material. With the classic data you get the stock footsteps, unless a materials file gives textures a material. See [[Materials]].
+Step sounds depend on what the floor is made of (its material). Each material names its step sounds, up to 8 variations. With the re-release data, every texture already has a material. With the classic data you get the stock footsteps, unless a materials file gives textures a material. See [[Materials]].
 
 ## Music
 
-Ogg music from `music/` (`ogg_enable 1`). `ogg play <track>`, `ogg stop`, `ogg skip`, `ogg toggle`, `ogg mute`, `ogg info`. `ogg_shuffle` picks loop / once / in order / shuffle.
+Music plays from Ogg files in `music/` when `ogg_enable` is 1. Commands: `ogg play <track>`, `ogg stop`, `ogg skip`, `ogg toggle`, `ogg mute`, `ogg info`. `ogg_shuffle` picks how tracks play: loop, once, in order, or shuffled.
 
 ## Videos
 
-FFmpeg plays `.ogv`, `.mpg` and `.avi` videos when it's found at build time (both CMake and the Makefile).
+Videos (`.ogv`, `.mpg`, `.avi`) play through FFmpeg, if FFmpeg was found when the engine was built (CMake and the Makefile both look for it). The prebuilt downloads don't include it.
 
-- The re-release's videos (Theora, 1080p at 60 fps) play fully. Their empty "repeat frame" packets used to end the video after a second.
-- Decoding and scaling use all cores; a video that falls behind skips frames to stay in time with its sound.
-- At the end of a file, the decoders are drained, so the last quarter second isn't lost (Quake II 64's intro shows 396 of 397 frames).
-- When the sound runs out the video gives silence, instead of repeating old sound.
+- The re-release's videos (Theora, 1080p at 60 fps) play to the end. (Their empty "repeat frame" packets used to stop the video after a second.)
+- Decoding and scaling use all CPU cores. A video that falls behind skips frames to stay in sync with its sound.
+- The last quarter second of a video is no longer cut off (Quake II 64's intro shows 396 of its 397 frames).
+- When a video's sound runs out, you hear silence instead of old sound repeating.
 - `cin_force43 1` (default) shows videos at 4:3.

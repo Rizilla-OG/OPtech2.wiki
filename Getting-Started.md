@@ -4,9 +4,14 @@
 
 ## Downloads
 
-Releases are on the [releases page](https://github.com/Rizilla-OG/OPtech2/releases). Every release is a pre-release with its own tag (`m1`, `m2-preview-2` ... `m2-preview-7`, then `m2`, the finished modding milestone). There are Linux and Windows downloads, and q2arpg comes in the Linux and 64-bit Windows ones. Every renderer ships in each download, Vulkan included; from M3 on there are two, Vulkan and OpenGL 3 (see [[Console Variables]]).
+Releases are on the [releases page](https://github.com/Rizilla-OG/OPtech2/releases). Each has its own tag:
 
-The engine ships no game data. You need a copy of Quake II: the 1997 game, the 2023 re-release, or both.
+- Finished milestones (`m2`, `m3`, `m3.5`, and fixes like `m3.5.1`) are full releases.
+- Previews between milestones (`m2-preview-7` and earlier) are pre-releases.
+
+Downloads are for Linux and Windows (64 and 32 bit). q2arpg is included in the Linux and 64-bit Windows downloads. Both renderers, Vulkan and OpenGL 3, are in every download (see [[Graphics and Display]]).
+
+The engine comes with no game data. You need your own copy of Quake II: the 1997 game, the 2023 re-release, or both.
 
 ## Executables
 
@@ -29,13 +34,13 @@ Use `-datadir` with the folder that **contains** `baseq2/`:
 ./OpenTech2 -datadir "$HOME/.local/share/Steam/steamapps/common/Quake 2/rerelease"
 ```
 
-Without game data the engine stops at startup with `R_LoadConsoleChars: Couldn't load pics/conchars`, because it can't find the classic palette and font. If you see that, `-datadir` is wrong.
+If the engine stops at startup with `R_LoadConsoleChars: Couldn't load pics/conchars`, it couldn't find the game data (it needs the classic palette and font). Check your `-datadir` path.
 
 See [[Classic vs Re-release Data]] for what changes between the two.
 
 ## The user folder
 
-Configs, saves, screenshots, logs, crash reports and navigation caches go to the user folder, never to the data folder:
+Everything the engine writes (configs, saves, screenshots, logs, crash reports, navigation caches) goes to the user folder, never to the data folder:
 
 | System | Folder |
 |---|---|
@@ -43,13 +48,13 @@ Configs, saves, screenshots, logs, crash reports and navigation caches go to the
 | Windows | `Documents\OpenTech2\` |
 | fallback | `~/.opentech2/` |
 
-Inside it, each game folder (`baseq2/`, a mod's folder) holds `config.cfg`, `save/`, `scrnshot/`, `navigation/` and `qconsole.log` (with `logfile 1` or higher). Crash reports go to `crashes/` at the top (see [[Known Quirks]]).
+Inside it, each game folder (`baseq2/`, or a mod's folder) has its own `config.cfg`, `save/`, `scrnshot/`, `navigation/` and `qconsole.log` (written when `logfile` is 1 or higher). Crash reports go to `crashes/` at the top level (see [[Known Quirks]]).
 
-Going back to `baseq2` from a mod keeps writing to the user folder (an old upstream bug wrote to the data folder).
+Switching from a mod back to `baseq2` keeps writing to the user folder. (An old upstream bug used to write to the data folder.)
 
 ## Default keys
 
-The builds ship `baseq2/op2.cfg`, which runs after `default.cfg`. It matches the re-release's own keys:
+The builds include `baseq2/op2.cfg`, which runs after `default.cfg` and sets the re-release's keys:
 
 | Key | Action |
 |---|---|
@@ -58,13 +63,24 @@ The builds ship `baseq2/op2.cfg`, which runs after `default.cfg`. It matches the
 | Q (hold) | powerup wheel |
 | Mouse 1 | fire |
 
-Gamepad: right trigger fires, left trigger or A jumps, B or the left stick crouches, X opens help, the right stick centers the view, RB / LB open the weapon / powerup wheels, D-pad left / right picks the previous / next weapon, D-pad up waves. While a wheel is open the right stick points at its items.
+Gamepad:
 
-A config you already have overrides these defaults; delete `config.cfg` to get them.
+| Button | Action |
+|---|---|
+| right trigger | fire |
+| left trigger or A | jump |
+| B or left stick click | crouch |
+| X | help |
+| right stick click | center the view |
+| RB / LB | weapon / powerup wheel (point with the right stick) |
+| D-pad left / right | previous / next weapon |
+| D-pad up | wave |
+
+If you already have a `config.cfg`, it overrides these defaults. Delete it to get them.
 
 ## Mods
 
-A mod folder next to `baseq2/` (in the data folder or the user folder) shows up in the mods menu if it has a pak or a game library this build can load (`game.so` / `game_x64.so`, `.dll` on Windows). Several folders can be stacked; see [[Mod Folders and Definitions]].
+A mod is a folder next to `baseq2/`, in the data folder or the user folder. It shows up in the Mods menu if it has a pak file or a game library this build can load (`game.so` / `game_x64.so`, or `.dll` on Windows). Several mod folders can be stacked; see [[Mod Folders and Definitions]].
 
 Re-release mods (a folder with `game_x64.so` / `game_x64.dll`) run too: see [[Re-release Game Libraries]].
 

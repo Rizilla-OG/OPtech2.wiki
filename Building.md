@@ -25,7 +25,7 @@ The Vulkan renderer is built by default (`VK_RENDERER` in the preset). FFmpeg vi
 
 CI builds Windows with both MinGW and MSVC, and the release zips come from those CI builds.
 
-To build locally on Linux, cross-compile with MinGW using the Makefile on a clean export of the tree (`git archive`). `game.dll` is linked fully static, so its C++ runtime and winpthread are inside it. To test under Wine, copy `libwinpthread`, `libgcc` and `libstdc++` DLLs from `/usr/x86_64-w64-mingw32` next to the executable.
+To build for Windows on Linux, cross-compile with MinGW: export a clean copy of the tree (`git archive`) and use the Makefile. `game.dll` is linked fully static, so its C++ runtime and winpthread are built in. To test under Wine, copy the `libwinpthread`, `libgcc` and `libstdc++` DLLs from `/usr/x86_64-w64-mingw32` next to the executable.
 
 On Windows the user folder is `Documents\OpenTech2`.
 
@@ -33,7 +33,7 @@ On Windows the user folder is `Documents\OpenTech2`.
 
 Both CMake and the Makefile are kept working. A new source file goes in **both**: the file lists in `CMakeLists.txt` and the object lists in `Makefile`.
 
-Jolt Physics is the exception: its ~150 source files are found by folder (`file(GLOB_RECURSE ...)` into a static library `optech2_jolt` in CMake, `find` into `JOLT_OBJS_` in the Makefile), so a Jolt update is a matter of replacing the folder.
+Jolt Physics is the exception. Its ~150 source files are picked up by folder, not listed one by one (in CMake, `file(GLOB_RECURSE ...)` builds the static library `optech2_jolt`; in the Makefile, `find` fills `JOLT_OBJS_`). So updating Jolt just means replacing its folder.
 
 ## Bundled libraries
 
@@ -53,13 +53,13 @@ Release packages carry each bundled library's license in `misc/docs/`: `LICENSE-
 
 ## Code style
 
-- C in id's style: tabs, Allman braces, the return type on its own line (`.clang-format`). The whole tree went through it once (bundled libraries, the re-release game code and the shader-source files excepted); since then the pre-commit hook formats the lines you change. `git blame` skips the formatting commits when you run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once (GitHub does it by itself).
+- C in id's style: tabs, Allman braces, the return type on its own line (`.clang-format`). The whole tree was formatted once (except bundled libraries, the re-release game code and shader sources); since then the pre-commit hook formats only the lines you change. To make `git blame` skip the formatting commits, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once (GitHub does this by itself).
 - Comments on OpenTech2 changes start with `optech2:`, so they stand out from upstream code.
 - Every change gets a line in `CHANGES.md`. See `CONTRIBUTING.md`.
 
 ## CI
 
-Every push to `main` builds Linux (x86_64 and aarch64), Windows (MinGW and MSVC) and macOS, and runs CodeQL and cppcheck. Results in bundled libraries (Jolt, Recast/Detour, Lua, Dear ImGui, stb and others) are filtered out, so the alerts are about our own code. Coverity only runs when started by hand.
+Every push to `main` builds Linux (x86_64 and aarch64), Windows (MinGW and MSVC) and macOS, and runs the CodeQL and cppcheck code scanners. Findings in bundled libraries (Jolt, Recast/Detour, Lua, Dear ImGui, stb and others) are filtered out, so every alert is about our own code. Coverity only runs when started by hand.
 
 ## Map tools
 

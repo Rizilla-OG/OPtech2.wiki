@@ -19,17 +19,17 @@ Saves go in `save/` inside the game folder, in your user folder (see [[Getting S
 
 ## The save format
 
-OpenTech2 saves use a tagged format, version `OPT2-1`. Every saved field (about 517 of them, across entities, clients, the level and the game) is stored with its name, kind and size, and matched by name when loading.
+OpenTech2 saves use a tagged format, version `OPT2-1`. Every saved field (about 517 of them, across entities, clients, the level and the game) is stored with its name, type and size. When loading, fields are matched by name.
 
-What that means for you: **saves keep loading after engine updates.** A field added later gets its default; a field removed or resized is skipped. Level saves are also about 12% smaller.
+What that means for you: **saves keep loading after engine updates.** A field added later gets its default value; a field that was removed or changed size is skipped. Level saves are also about 12% smaller.
 
 Old Yamagi saves (`YQ2-x`) still load if they come from a build with the same game structures. If not, you get a message saying so (it used to be a confusing "bad string length" error).
 
-For developers: `tools/gen_save_fields.py` generates the field table (`src/game/savegame/tables/savefields.h`) from the game headers. Run it after changing a saved struct; the pre-commit hook refuses a stale table. A pointer it doesn't know stops it, so nothing is dropped silently.
+For developers: `tools/gen_save_fields.py` generates the field table (`src/game/savegame/tables/savefields.h`) from the game headers. Run it after changing a saved struct; the pre-commit hook refuses a commit with an out-of-date table. If it meets a pointer it doesn't know how to save, it stops with an error, so nothing is ever left out silently.
 
 ## Saves and mods
 
-Game and level saves end with a table of item classnames. Loading maps the saved item numbers onto the current ones: inventories, the weapon in hand, items lying in the level. So a save keeps loading when a mod adds or removes items.
+Game and level saves end with a table of item classnames. When loading, the saved item numbers are matched to the current ones by classname: inventories, the weapon in hand, items lying in the level. So a save keeps loading when a mod adds or removes items.
 - An item the game no longer has is dropped, with a message.
 - If the weapon in your hand is gone, you get the Blaster.
 
@@ -38,8 +38,8 @@ Lua scripts' `game.state` tables are saved too, as plain data, up to 1 MB. See [
 ## What isn't saved
 
 - [[Net Fields]]. Game code sets them again (the flare sets its light every think).
-- Level files from before the configstring table grew still load; they're told apart by their length.
+- Nothing is lost from older level files: ones made before the configstring table grew still load (the engine tells them apart by their length).
 
 ## Testing
 
-The check `savegame` saves on base1 (health, weapons, spawned soldiers), loads in the same session and in a fresh game, and compares the player and every entity exactly. `--save-to DIR` and `--load-from DIR` test saves across builds.
+The `savegame` check saves on base1 (with changed health, weapons and spawned soldiers), loads it in the same session and in a fresh game, and checks that the player and every entity match exactly. `--save-to DIR` and `--load-from DIR` test saves made by one build and loaded by another.
