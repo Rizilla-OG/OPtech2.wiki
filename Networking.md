@@ -1,6 +1,6 @@
 # Networking
 
-OpenTech2 speaks every stock Quake II protocol and the re-release's, plus its own: **protocol 2027**. Two OpenTech2 builds talk 2027 to each other. Older clients and demos use whatever they know.
+A protocol is the language the client and server use over the network. OpenTech2 understands every stock Quake II protocol and the re-release's, plus its own, **protocol 2027**. Two OpenTech2 builds talk 2027 to each other; old demos play in whatever protocol they were recorded in.
 
 | Protocol | Who uses it |
 |---|---|
@@ -36,7 +36,7 @@ Saves written with an older protocol's configstring layout still load; the engin
 | client entity buffer | 1024 | 16384 (16 full frames) |
 | entities in a map | 1024 / 2048 | 8192 |
 
-When more than the frame limit is in view, the server sends the **nearest** ones (it used to send the lowest numbers, so monsters spawned after many items went invisible). Doors and lifts count by the middle of their box. Big servers use a smaller cap so the buffers stay sane: 1024 for up to 16 players, 512 up to 64, 256 above.
+When more entities are in view than one frame can hold, the server sends the **nearest** ones. (It used to send the lowest-numbered ones, so monsters spawned after lots of items could go invisible.) Distance to doors and lifts is measured from the middle of their box. Servers with many players use a smaller cap to keep memory in check: 1024 for up to 16 players, 512 up to 64, 256 above that.
 
 ## Packet splitting
 
@@ -48,7 +48,7 @@ A network message bigger than 1200 bytes, like the gamestate when you connect or
 
 ## Rate limiting
 
-Stock Quake II's bandwidth limiter assumed 10 Hz: it added up the last 10 messages and called that one second. At 60 Hz clients got six times their `rate`. It now adds up a real second of messages at any tick rate.
+Stock Quake II's bandwidth limit assumed 10 Hz: it added up the last 10 messages and treated that as one second. At 60 Hz that let clients use six times their `rate`. It now measures a real second of messages at any tick rate.
 
 The client's default `rate` is 50000 (was 8000), and the server allows up to 100000 (was 15000). A 60 Hz fight uses about 11-26 KB/s per player.
 
@@ -63,7 +63,7 @@ The client's default `rate` is 50000 (was 8000), and the server allows up to 100
 
 ## Other fixes worth knowing
 
-- Two clients started in the same second on one machine got the same `qport`, so the server thought they were one player. The qport now mixes in the process id.
+- Two clients started in the same second on one machine used to get the same `qport` (a connection id), so the server thought they were one player. The qport now includes the process id.
 - A client never downloads from a server running in the same process (it reads the same files anyway). It also doesn't ask for pictures and sky sides it already has as png, tga or jpg. Before, the re-release data printed "Server does not have this file" for `pics/friend.pcx` on every level.
 - Players joining get the server's `fs_mods` (see [[Mod Folders and Definitions]]).
 

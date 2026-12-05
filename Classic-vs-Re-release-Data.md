@@ -5,22 +5,24 @@ OpenTech2 runs on whichever data you point it at with `-datadir` (see [[Getting 
 - **classic**: the 1997 Quake II `baseq2/` (pak0-pak2), optionally with the mission packs.
 - **re-release**: the 2023 re-release's `rerelease/` folder (`baseq2/pak0.pak`, `Q2Game.kpf`, and the add-on episodes inside the same pak).
 
-The engine and our game library check which assets are there at runtime and fall back to classic behaviour when a re-release asset is missing. Nothing has to be switched by hand.
+The engine and our game library check which files are there while running, and fall back to the classic behaviour when a re-release file is missing. You don't have to switch anything by hand.
 
 ![The same spot on base1 with the classic data (left) and the re-release data (right): the re-release has its own lighting, textures and gun model](images/classic_vs_rerelease_base1.png)
 
 ## How the engine tells them apart
 
+For coders, the three checks it uses:
+
 - **`Q2Game.kpf` mounted** (`FS_RereleaseData()`): the re-release's localization and UI file. When it's there:
   - menus default to the re-release look (`ui_menustyle -1` resolves to 1),
   - `$key` texts in prints and center messages are localized,
   - the crosshair list in options names the re-release's 29 crosshairs by shape (menu condition `"if" "rerelease"`).
-- **A model's frame count** (`gi.GetModelInfo`, `M_ModelNumFrames` in the game): for monster moves that only the re-release's models have frames for.
-- **A file existing** (`gi.LoadFile(name, NULL)`): for gibs and models only the re-release has.
+- **A model's frame count** (`gi.GetModelInfo`, `M_ModelNumFrames` in the game): for monster moves whose animation frames only the re-release's models have.
+- **Whether a file exists** (`gi.LoadFile(name, NULL)`): for gibs and models only the re-release has.
 
 ## Model replacements
 
-The model loader swaps in a classic model when a re-release one isn't in the data (`src/common/models/loadfile.c`, from upstream Yamagi). The swap happens inside the model loader only: `gi.LoadFile` on the re-release name still reports the file missing.
+When a re-release model isn't in the data, the model loader loads a classic one instead (`src/common/models/loadfile.c`, from upstream Yamagi). This swap only happens inside the model loader: asking `gi.LoadFile` for the re-release name still says the file is missing.
 
 | Asked for (re-release) | Loaded on classic data |
 |---|---|
@@ -41,21 +43,21 @@ The model loader swaps in a classic model when a re-release one isn't in the dat
 
 ## The flare gun
 
-The flare gun is not a re-release weapon. The re-release game code has no flare gun (it has `misc_flare`, Quake II 64's map flares, which is something else). Ours is Yamagi's version of a flare gun id made in 1997 and never used.
+The flare gun is not a re-release weapon. The re-release game code has no flare gun (its `misc_flare` is Quake II 64's map flares, something else). Ours is Yamagi's version of a flare gun id Software made in 1997 and never used.
 
-Its models, `models/weapons/v_flareg` and `g_flareg`, are in **both** data sets, byte for byte the same; the re-release only touched up the skin. So the gun looks the same on classic and re-release data: a big tube held low on the right. Its frames match the weapon code exactly: raise 0-8, fire 9-13, idle 14-49, put away 50-53.
+Its models, `models/weapons/v_flareg` and `g_flareg`, are byte for byte the same in **both** data sets (the re-release only touched up the skin). So it looks the same on either: a big tube held low on the right. Its animation frames match the weapon code: raise 0-8, fire 9-13, idle 14-49, put away 50-53.
 
-A flare lives 15 seconds, sparks green, and lights the room around it (a green-white light of radius 320 that flickers a little). The light is sent with the game's `light` net field (see [[Net Fields]]), so it needs our protocol.
+A flare lasts 15 seconds, sparks green, and lights up the room (a slightly flickering green-white light, radius 320). The light is sent with the game's `light` net field (see [[Net Fields]]), so it only works with OpenTech2's protocol.
 
 ## Mission pack items on classic data
 
-`give all`, `give weapons` and `give ammo` skip items whose world model doesn't load. On the classic paks without the mission packs that's 15 items (Ground Zero's and The Reckoning's weapons and ammo: ETF rifle, prox launcher, plasma beam, chainfist, disintegrator, ionripper (`weapon_boomer`), phalanx, tesla, trap, and their ammo). `give` prints one line: `15 weapons and ammo left out: the data in use has no models for them`.
+`give all`, `give weapons` and `give ammo` skip items whose model isn't in the data. On the classic paks without the mission packs, that's 15 items: Ground Zero's and The Reckoning's weapons and ammo (ETF rifle, prox launcher, plasma beam, chainfist, disintegrator, ionripper (`weapon_boomer`), phalanx, tesla, trap, and their ammo). `give` then prints one line: `15 weapons and ammo left out: the data in use has no models for them`.
 
 On the re-release data they're all there (the add-on episodes are in its pak).
 
 ## Gameplay differences by data
 
-These follow the data, not a setting:
+These depend on which data you use, not on a setting:
 
 | Feature | Classic data | Re-release data |
 |---|---|---|
@@ -71,4 +73,14 @@ These follow the data, not a setting:
 
 ## Balance numbers
 
-Our game uses the re-release's balance numbers on both data sets: railgun 125 damage / 225 kick in single player (was 150 / 250), Disruptor 135 in single player and 45 in deathmatch (was 45 / 30), Jorg 8000 health (was 3000), Ground Zero turret 50 health (was 240), Infantry gib health -65 (was -40). `g_classic_balance 1` brings back the 1997 numbers (health changes take effect on the next map). The chainfist keeps its 1997 numbers (the re-release halved them because it fires faster).
+Our game uses the re-release's balance numbers on both data sets:
+
+| | Re-release (default) | 1997 |
+|---|---|---|
+| Railgun, single player | 125 damage, 225 kick | 150, 250 |
+| Disruptor | 135 single player, 45 deathmatch | 45, 30 |
+| Jorg | 8000 health | 3000 |
+| Ground Zero turret | 50 health | 240 |
+| Infantry gib health | -65 | -40 |
+
+`g_classic_balance 1` brings back the 1997 numbers (health changes take effect on the next map). The chainfist keeps its 1997 numbers either way (the re-release halved them because it fires faster there).

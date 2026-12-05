@@ -5,14 +5,13 @@ Things that don't work yet, work oddly, or have a limit you might run into. The 
 ## Renderers
 
 **Vulkan**
-- Slow on big maps in the M2 download (Call of the Machine's mgu2m1 at about 16 to 40 fps). Fixed on `main` for the next preview: the world stays on the GPU, about 1000 fps on the same view.
 - A flat brown rectangle sometimes flickers in the lower right of the screen.
 - Only the first 32 dynamic lights are used (the GL and software renderers use 128).
 
 **OpenGL 3**
-- AMD FSR 1 needs OpenGL 3.3; on older drivers a reduced render scale is stretched plainly.
-- SMAA doesn't smooth the cel shading outlines (they're drawn after it; Vulkan smooths them).
-- At a reduced render scale, particles keep their full pixel size.
+- AMD FSR 1 needs OpenGL 3.3. On older drivers, a lowered render scale is just stretched, without FSR.
+- SMAA doesn't smooth the cel shading outlines, because they're drawn after it (Vulkan does smooth them).
+- At a lowered render scale, particles keep their full pixel size.
 - Every texture is treated as having alpha, even solid ones. Nothing looks wrong, but it costs a little speed.
 
 **Software renderer**
@@ -32,8 +31,8 @@ Things that don't work yet, work oddly, or have a limit you might run into. The 
 ## Game
 
 - **Health bars sit a little high** over big monsters. The engine only knows a monster's size in 8-unit steps, rounded up. At HUD scale 1 they're 2 pixels tall.
-- **Monster hearing** stays at a 0.6 s window for now. A narrower one breaks hearing at 60 Hz.
-- **Monster navigation** doesn't use trains or doors as lifts yet, and leaves out some narrow spots from re-release `.nav` files.
+- **Monster hearing** uses a 0.6 s window for now: a sound is noticed for that long. A shorter window breaks hearing at 60 Hz.
+- **Monster navigation** doesn't use trains or doors as lifts yet, and skips some narrow spots in the re-release's `.nav` files.
 - **Monsters often get stuck on corners**: they turn too tight around a corner and scrape along the wall. Being looked into.
 - **Exploding barrels sometimes have no explosion**: the pieces go flying, but the blast effect doesn't show. Being looked into.
 - **The mission pack weapons** aren't on the classic paks unless you have the mission packs; `give all` skips them (see [[Classic vs Re-release Data]]).
@@ -41,12 +40,12 @@ Things that don't work yet, work oddly, or have a limit you might run into. The 
 - A platform crash once seen on mgu2m1 has never come back. If it does, the crash report will catch it (see below).
 - **Physics props collide with a box that doesn't turn.** Quake's movement only knows upright boxes, so a barrel lying on its side blocks a bit more than it looks: its box grows to fit it as it tips. See [[Physics]].
 - **Gibs and loose debris don't block anything.** You walk and shoot through them like before; they get shoved instead.
-- **Rigid bodies aren't in save games.** The entities are; loading gives each one a fresh body where it lies, at rest.
-- **Gibs fall to the floor below a door or lift that's removed** (a `func_explosive` wall). Doors, lifts and trains themselves are solid in the physics world.
+- **Physics state isn't in save games.** The objects themselves are saved; after loading, each one starts at rest where it lay.
+- **Gibs resting on a wall that gets removed** (a `func_explosive`) fall to the floor below. Doors, lifts and trains are solid to physics objects.
 
 ## Network and demos
 
-- **Server demos** (`serverrecord`) don't play back in the client: their frames carry no player state. This is the same upstream. Client demos (`record`) work.
+- **Server demos** (`serverrecord`) don't play back in the client, because their frames have no player state. Upstream is the same. Client demos (`record`) work.
 - Downloading from a remote server has no automated check yet.
 - The `light` and `health` [[Net Fields]] only reach OpenTech2 clients on protocol 2027.
 
@@ -72,7 +71,7 @@ Things that don't work yet, work oddly, or have a limit you might run into. The 
 A fatal error or a crash writes a report to `crashes/crash-<date>-<time>.txt` in your user folder (`~/.local/share/OpenTech2/`, or `Documents\OpenTech2\` on Windows). It holds:
 
 - the reason and message,
-- a backtrace as module + offset (`addr2line -f -C -e <module> <offset>` turns one into a function and line),
+- a backtrace as module + offset (for coders: `addr2line -f -C -e <module> <offset>` turns one into a function name and line),
 - the map, game, renderer and tick rate,
 - the command line,
 - the last 16 KB of console output, kept in memory, so it's there even with the log file off.
