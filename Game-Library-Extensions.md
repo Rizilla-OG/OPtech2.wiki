@@ -2,28 +2,29 @@
 
 A Quake II game library (`game.so` / `game.dll`) talks to the engine through two fixed tables: `game_import_t` (what the engine offers) and `game_export_t` (what the game offers). Changing those tables breaks every mod ever built. So OpenTech2 keeps them as they are and adds everything new through **extensions** instead.
 
-The idea is simple. A game library that wants OpenTech2's extras exports one more function:
+How it works: a game library that wants OpenTech2's extras exports one more function:
 
 ```c
 void *OPtech2_GetExtension(const char *name);
 ```
 
-The engine calls it with a name. The game returns a pointer to a table for that name, or `NULL` if it doesn't know it. A game library without the function, like a mission pack or a stock mod, runs exactly as before and just doesn't get the extras.
+The engine calls it with an extension's name. The game returns a pointer to its table for that extension, or `NULL` if it doesn't support it. A game library without the function, like a mission pack or a stock mod, runs exactly as before; it just doesn't get the extras.
 
 Our game's side lives in `src/game/g_extension.c`. All the tables are in `src/common/header/optech2_ext.h`, with a comment on every field.
 
 ## Versions
 
-Each table starts with a `version` number. When the engine and the game disagree on the version, the engine prints why and falls back to its own code for that part. When we add something to a table we bump its version, so an old game library never gets handed a field it doesn't know.
+Each table starts with a `version` number. If the engine and the game disagree on it, the engine prints why and uses its own code for that part instead. Whenever something is added to a table, its version goes up, so an old game library is never handed a field it doesn't know about.
 
 ## The extensions
 
 | Name | Version | Who calls it | What it's for |
 |---|---|---|---|
 | `optech2_pmove` | 1 | client | the game's own player movement, so prediction stays right when a mod changes movement |
-| `optech2_fx` | 11 | client | client effects drawn by the game library: temp entities, muzzle flashes, trails, events, entity models, the view weapon, lights, health bars, animation layers and frame events. See [[Effects Library]] and [[Animation]]. |
-| `optech2_server` | 4 | server | engine services for the game: pathfinding (`GetPathToGoal`, `GetPathToGoalSized`), `LocalSound` (a sound only one player hears) and rigid body physics (see [[Physics]]) |
+| `optech2_fx` | 13 | client | client effects drawn by the game library: temp entities, muzzle flashes, trails, events, entity models, the view weapon, lights, health bars, animation layers, effect shaders, line of sight. See [[Effects Library]] and [[Animation]]. |
+| `optech2_server` | 7 | server | engine services for the game: pathfinding, `LocalSound` (a sound only one player hears), physics (see [[Physics]]), model bounds, world text and coloured explosions (below) |
 | `optech2_netfields` | 1 | server | the game's own entity fields sent to clients. See [[Net Fields]]. |
+| `optech2_edit` | 1 | server | live editing from the [[In-Game Editor]]: find, spawn, respawn and remove the entity a map entity became |
 
 ### `optech2_pmove`
 
@@ -35,7 +36,7 @@ typedef struct {
 } optech2_pmove_ext_t;
 ```
 
-Player movement is game code in OpenTech2. The shared movement code (`src/common/shared/pmove.c`) is compiled into the game library, the server runs the game's copy, and the client predicts with the game's copy too. If a mod makes jumping twice as high, prediction follows it, with no jitter. If the version or the struct size doesn't match, the client uses the engine's own copy and says so.
+Player movement is game code in OpenTech2. The shared movement code (`src/common/shared/pmove.c`) is built into the game library; the server runs the game's copy, and the client predicts with that same copy. So if a mod makes jumping twice as high, prediction follows, with no jitter. If the version or struct size doesn't match, the client uses the engine's own copy and says so in the console.
 
 `pmove_t` carries `airaccelerate` itself (it used to be an engine global).
 
@@ -54,10 +55,13 @@ The engine hands the game an import table through `SetImport` when the game load
 | `PhysImpulse` | 4 | a push (mass times speed) at a point, or its middle |
 | `PhysRadialPush` | 4 | pushes every body near a point outwards (an explosion) |
 | `PhysBodyCount` | 4 | how many bodies there are |
+| `ModelBounds` | 5 | a model's bounding box |
+| `WorldText` | 6 | text floating in the world (below) |
+| `Explosion` | 7 | a coloured explosion (below) |
 
-The engine steps the physics world each server frame before calling the game, with every player and monster pushing bodies. Details on [[Physics]].
+Each server frame, the engine steps the physics world (with every player and monster pushing bodies) before calling the game. Details on [[Physics]].
 
-If the server extension doesn't connect, our game falls back to 10 Hz with the server (it used to run six times slow).
+If the server extension doesn't connect, our game runs at 10 Hz along with the server (before, it ran six times too slow).
 
 ### `optech2_netfields`
 
@@ -84,10 +88,10 @@ Start from `src/game/`. It already exports `GetGameAPI`, `GetCGameAPI` and `OPte
 
 ## World text (server extension version 6)
 
-`WorldText(player, origin, text, style)` puts text floating at a point in the world: damage numbers, pickups,
-names, status. `player` is a client number (from 0) for one player only, `-1` for everyone who can see the spot.
-Clients on our protocol draw it outlined over the view, under the HUD; it pops in, rises and shrinks away, and
-hides behind walls if its style says so.
+`WorldText(player, origin, text, style)` puts floating text at a point in the world: damage numbers, pickups,
+names, status. `player` is a client number (from 0) to show it to one player, or `-1` for everyone who can see
+the spot. Clients on our protocol draw it outlined over the view, under the HUD. It pops in, rises and shrinks
+away, and hides behind walls if its style says so.
 
 | Style | Look |
 |---|---|
@@ -106,9 +110,17 @@ A game or mod changes them or adds its own in `worldtext.txt` (in its folder), a
 damage_crit  1 0.85 0.2  1.4  36  1.0  0.8  1  12
 ```
 
-Colours 0 to 1; size the text's scale; rise how far it floats up, in units; life in seconds; pop how much
-bigger it starts; walls 1 hidden behind walls, 0 seen through; spread how far apart numbers at the same spot
-land. q2arpg sends its damage numbers this way on OpenTech2 (exact values, one per monster hit).
+| Column | Meaning |
+|---|---|
+| red green blue | colour, 0 to 1 |
+| size | text scale |
+| rise | how far it floats up, in units |
+| life | how long it shows, in seconds |
+| pop | how much bigger it starts |
+| walls | 1: hidden behind walls; 0: seen through them |
+| spread | how far apart numbers at the same spot land |
+
+ q2arpg sends its damage numbers this way on OpenTech2 (exact values, one per monster hit).
 
 The server extension also takes games built for an older version: they get the table with their own version
 number, so nothing they know moves.
@@ -117,11 +129,15 @@ number, so nothing they know moves.
 
 ## Coloured explosions (server extension version 7)
 
-`Explosion(origin, type, color, scale)` sets off an explosion in a colour: `type` is the temp entity it would be
-(`TE_ROCKET_EXPLOSION`, `TE_GRENADE_EXPLOSION`, `TE_EXPLOSION1_NP`...), which picks its sound and model; `color` is
-`0xRRGGBB` (0 keeps the fire's own orange); `scale` its size (1 normal). With `cl_explosion_fx` on, the fireball's
-bands, the streaks and the light all follow the colour. Players on our protocol get it as a coloured explosion,
-everyone else gets the plain temp entity, so a game calls it in place of writing the temp entity. q2arpg uses it
+`Explosion(origin, type, color, scale)` sets off an explosion in a colour:
+
+- `type`: the temp entity it would be (`TE_ROCKET_EXPLOSION`, `TE_GRENADE_EXPLOSION`, `TE_EXPLOSION1_NP`...), which picks its sound and model;
+- `color`: `0xRRGGBB` (0 keeps the normal orange fire);
+- `scale`: its size (1 is normal).
+
+With `cl_explosion_fx` on, the fireball's bands, streaks and light all take the colour. Players on our protocol
+see a coloured explosion; everyone else gets the plain temp entity. So a game can always call this instead of
+writing the temp entity itself. q2arpg uses it
 for its element blasts:
 
 ![q2arpg's fire, shock, corrosive and cryo blasts](https://raw.githubusercontent.com/Rizilla-OG/OPtech2/main/docs/screenshots/m3_explosion_elements_q2arpg.png)

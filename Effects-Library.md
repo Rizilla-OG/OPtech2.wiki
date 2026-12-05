@@ -18,6 +18,7 @@ The game and engine connect through the `optech2_fx` extension. It has grown ove
 | the view weapon and its powerup shell, shadow lights | `fx_entities.c` | 8 |
 | reading [[Net Fields]] | | 9 |
 | [[Health Bars]] (screen positions of entities) | `fx_healthbars.c` | 10 |
+| animation layers, effect shaders, line of sight (`WorldVisible`) | | 11-13 |
 
 `cl_cgame_entities 0` hands entity drawing and the view weapon back to the engine. The check `cgame-entities` draws the same scenes both ways and expects them to match pixel for pixel.
 
