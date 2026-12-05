@@ -6,9 +6,9 @@ OpenTech2 gives them a map of where they can walk, a **navigation mesh**, and le
 
 ## The mesh
 
-When a map loads, the server builds the mesh from the world's solid brushes (clip brushes count, doors and lifts don't) with [Recast/Detour](https://github.com/recastnavigation/recastnavigation) 1.6.0, bundled unchanged.
+When a map loads, the server builds the mesh from the world's solid brushes (clip brushes count, doors and lifts don't), using [Recast/Detour](https://github.com/recastnavigation/recastnavigation) 1.6.0, bundled unchanged.
 
-- It's cached in `navigation/<map>.otnav` in the game folder, in your user folder. Building takes about 0.1-0.4 s for a stock map, once (on every CPU core: Call of the Machine's big mgu2m1 takes 0.6 s); after that it loads in about 1 ms.
+- It's saved to `navigation/<map>.otnav` in the game folder in your user folder. Building it takes about 0.1-0.4 s for a stock map, only once, using every CPU core (Call of the Machine's big mgu2m1 takes 0.6 s). After that it loads in about 1 ms.
 - The cache is rebuilt by itself when the map, its `.ent` override file or its re-release `.nav` file changes, or when the engine's cache version goes up.
 - Maps are cut into 512-unit tiles.
 
@@ -22,7 +22,7 @@ A Tank doesn't fit everywhere a soldier does, so there are three meshes:
 | medium | Tank, Gladiator |
 | large | Supertank |
 
-Each one keeps 8 units further from walls than the size needs, so monsters don't scrape corners. A monster uses the smallest mesh it fits in. On the test map, a wall has a narrow slot and a wide gap: soldiers take the slot, Tanks go round to the gap.
+Each mesh keeps 8 units more distance from walls than the size needs, so monsters don't scrape corners. A monster uses the smallest mesh it fits. On the test map, a wall has a narrow slot and a wide gap: soldiers take the slot, while Tanks go around to the gap.
 
 ## How monsters use it
 
@@ -34,7 +34,7 @@ On the test map, a Berserker reaches the player around a wall in about 8 s. The 
 
 ## Lifts
 
-`func_plat` lifts (not targeted ones) go into the mesh where they rest, at the bottom, with a two-way link from on top of the lift to the nearest floor at its top. Monsters:
+`func_plat` lifts (except ones that something else triggers) go into the mesh where they rest, at the bottom, with a two-way link from the lift to the nearest floor at its top. Monsters:
 
 1. walk onto the lift when it's at their end, or wait for it, or call it from the top,
 2. get all the way on before starting it (a Tank half off the edge used to hit the shaft),
@@ -43,7 +43,7 @@ On the test map, a Berserker reaches the player around a wall in about 8 s. The 
 Details:
 - A lift at the top waits while a live monster is on it, like it does for a player, but at most 10 s more, so an idle monster can't hold it forever.
 - A monster waiting at a lift gives up after 8 s and asks for another way.
-- The floor on top of a lift is its own mesh area. Only requests that ride lifts use it, and it costs more, so paths don't cut across lifts for no reason.
+- The floor of a lift is its own mesh area. Only paths that ride the lift use it, and it counts as more costly, so paths don't cut across lifts for no reason.
 - Lifts placed with an `origin` key go in the right place; lifts left out on some skill levels aren't in the mesh.
 - The load line in the console says how many lifts were linked and names the ones it couldn't link (about 7 of 50 in the stock maps).
 
@@ -51,7 +51,7 @@ Trains and doors used as lifts aren't handled yet.
 
 ## Ledge drops
 
-When the mesh is built, every ledge is checked for floor up to 256 units below (not into water, lava or slime, nothing in the way), and a one-way "drop" link is added. A monster at a drop just walks off the edge, which stock movement never allows.
+When the mesh is built, every ledge is checked for floor up to 256 units below (not water, lava or slime, with nothing in the way). If there is, a one-way "drop" link is added. A monster at a drop simply walks off the edge, which stock movement never allows.
 
 How far a monster is willing to drop depends on the monster:
 
@@ -76,7 +76,7 @@ These come from the re-release's bot navigation files (`bots/navigation/<map>.na
 | Berserker, Gunner, Infantry | 40 |
 | Mutant, Parasite | 68 |
 
-They face across at the takeoff and jump with their own animation. Jumps onto spots too small for the monster (crates, narrow ledges), or through gaps narrower than it, are left out. A monster that ends up back at the same takeoff 1-4 s after jumping gives up and chases the stock way for 5 s.
+At the takeoff they turn to face across and jump with their own animation. Jumps onto spots too small for the monster (crates, narrow ledges), or through gaps narrower than it, are left out. If a monster ends up back at the same takeoff 1-4 s after jumping, it gives up and chases the stock way for 5 s.
 
 **Long jumps** (leaps across gaps). The re-release keeps these for flying monsters; here the jumpers take them, up to how far each can leap:
 
@@ -111,7 +111,7 @@ another way instead of running into a door that won't open for them.
 
 ## Re-release game libraries
 
-Re-release games ask for paths with `GetPathToGoal`. Their monsters, the compass and `g_debug_monster_kills` all use it. The engine answers from this same mesh, picking the mesh for the monster's size from where the request starts. In stock re-release terms our ladder and teleporter links read as walking, and a long jump may go up to 320 units. `sv_rr_pathlog 1` logs each request and answer.
+Re-release games ask for paths with `GetPathToGoal`; their monsters, the compass and `g_debug_monster_kills` all use it. The engine answers from this same mesh, picking the right size for the monster that's asking. To the re-release game, our ladder and teleporter links look like walking, and a long jump can be up to 320 units. `sv_rr_pathlog 1` logs each request and answer.
 
 ## Seeing it
 

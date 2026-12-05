@@ -47,7 +47,7 @@ same height as the letters around it. A font name is looked for as `fonts/<name>
 | `r_ttffont_fallback` | `NotoSans-Bold;NotoSansJP-Regular;NotoSansKR-Regular` | fonts that fill in characters the first one lacks, in order |
 | `r_ttffont_menu` | `ShareTechMono-Regular` | **new in M3** the menus' font (the re-release look), in front of the chain above; `""` draws menus in the same fonts as everything else. Share Tech Mono ships in `baseq2/fonts/` under the SIL Open Font License. |
 
-Both are saved in your config and take effect when the renderer starts again (`vid_restart`).
+All three are saved in your config and take effect when the renderer restarts (`vid_restart`).
 
 **Adding a font in a mod:** put `fonts/MyFont.ttf` in the mod folder and set `r_ttffont MyFont` (or add it
 to `r_ttffont_fallback` to fill in one script). TrueType (`.ttf`) and OpenType with CFF outlines (`.otf`)
@@ -114,17 +114,17 @@ Typing works as you'd expect in any text field. A few details:
 
 ## How it works
 
-The text code is shared by every renderer (Vulkan, GL3 and software; GL1, GL4 and GLES3 in the M2 download) in
-`client/refresh/files/font.c`, using stb_truetype:
+The text code is shared by every renderer (Vulkan, OpenGL 3 and software) in `client/refresh/files/font.c`, using
+stb_truetype:
 
-- Characters are made on demand in **pages** of 64 neighbouring characters at one pixel size (and one for
-  green text). A page is an ordinary picture made with the renderer's own image loader, so no renderer needs
-  special texture updates; it's made the first time one of its characters is drawn at that size and kept
-  until the renderer restarts. Up to 256 pages exist at once.
-- The size is the text's em on screen: 12 units at scale 1, times the scale. The layout units haven't
-  changed (a line is 8 units high, the baseline 8 down), so nothing on screen moved.
-- Strings are read with a strict UTF-8 decoder: a byte that doesn't start a valid, shortest-form sequence
-  is a Quake glyph.
+- Characters are drawn into **pages** of 64 neighbouring characters at one pixel size (plus one page for
+  green text), made the first time one of their characters is needed at that size. A page is an ordinary
+  picture made with the renderer's own image loader, so no renderer needs special texture code. Pages are kept
+  until the renderer restarts; up to 256 exist at once.
+- The font size on screen is 12 units at scale 1, times the scale. The layout units haven't changed (a line
+  is 8 units high, with the baseline 8 down), so nothing on screen moved.
+- Strings are read with a strict UTF-8 decoder: any byte that doesn't start a valid UTF-8 character is drawn
+  as a Quake glyph.
 - The command parser and the terminal output used to treat bytes 128 and up as spaces or blank them; both
   keep UTF-8 now.
 
