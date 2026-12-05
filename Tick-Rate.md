@@ -4,7 +4,7 @@ Stock Quake II runs its server 10 times a second. Everything in the game happens
 
 ## Setting it
 
-`sv_tickrate` sets how many server frames run each second. It's latched: set it before you start a map, and it applies from the next map on.
+`sv_tickrate` sets how many server frames run each second. A change only takes effect when the next map starts, so set it before loading a map.
 
 ```
 sv_tickrate 10      // stock Quake II timing
@@ -40,15 +40,15 @@ The check `damage` fires every weapon at a Supertank for 3 seconds at 10 and 60 
 
 ## Smoothing on the client
 
-Things that still change in 0.1 s steps (a monster's animation frame, for example) would jump every 6th frame at 60 Hz. With `cl_smoothmovers 1` (the default) the client spreads each change over the time since the previous one, at most 100 ms, so they move every frame. Movement and animation are timed separately. At 10 Hz it looks the same as stock.
+Some things still change in 0.1 s steps (a monster's animation frame, for example). At 60 Hz they would visibly jump every 6th frame. With `cl_smoothmovers 1` (the default), the client spreads each change over the time since the previous one (up to 100 ms), so they move smoothly every frame. Movement and animation are timed separately. At 10 Hz it looks the same as stock.
 
 ## Hearing and sight at 60 Hz
 
-Monsters used to notice a sound or a sighting only if it landed in the same server frame as their think, and they think every 6th frame at 60 Hz. So they missed most of them. A sound now counts for one monster think (0.1 s). In testing, a Berserker that couldn't see the player heard a shot 6 times out of 6, where it used to be 0 out of 6.
+Monsters only "think" every 6th frame at 60 Hz. They used to notice a sound or a sighting only if it happened in the exact frame they thought, so they missed most of them. Now a sound stays noticeable for one whole think (0.1 s). In testing, a Berserker that couldn't see the player heard a shot 6 times out of 6, where it used to be 0 out of 6.
 
 ## The single player clock
 
-In single player the local server steps on its own clock, not on network frames. With vsync on a 144 Hz monitor the old way gave about 48 server frames a second, so game time ran about 6% slow and monsters stuttered.
+In single player, the local server now runs on its own clock instead of being driven by network frames. The old way, with V-Sync on a 144 Hz monitor, gave only about 48 server frames a second, so game time ran about 6% slow and monsters stuttered.
 
 ## Slow motion
 

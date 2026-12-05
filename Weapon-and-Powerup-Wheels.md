@@ -14,7 +14,7 @@ Like the re-release, OpenTech2 has two radial menus for picking a weapon or a po
 2. Move the mouse, or the right stick, toward one. Its name and ammo show in the middle.
 3. Let go to switch to it.
 
-- Items without enough ammo are dimmed (to 55%, the one you point at to 80%), still readable, so you can see what they are.
+- Items without enough ammo are dimmed (to 55% brightness, or 80% for the one you point at), but stay readable.
 - With a gamepad, the cursor goes where the stick leans and stays on the last item when the stick comes back to the middle.
 - The Power Screen and Power Shield sit on the powerup wheel as on/off items.
 
@@ -40,7 +40,7 @@ You can't open a wheel during camera scenes or intermissions, the same as the re
 
 ## How it works
 
-The game tells clients what each wheel holds with configstrings (`CS_WHEEL_WEAPONS`, `CS_WHEEL_AMMO`, `CS_WHEEL_POWERUPS`), set when the map starts. What you're carrying goes in the re-release's stat layout: stats 32-47, ammo counts 9 bits each, powerups 2 bits each. The re-release's 12 ammo types keep their counts first; extra ammo types a mod adds show no count. Letting go sends `use_index_only <item>`.
+For coders: when the map starts, the game tells clients what each wheel holds with configstrings (`CS_WHEEL_WEAPONS`, `CS_WHEEL_AMMO`, `CS_WHEEL_POWERUPS`). What you're carrying is sent in the re-release's stat layout: stats 32-47, with ammo counts in 9 bits each and powerups in 2 bits each. The re-release's 12 ammo types come first; extra ammo types a mod adds show no count on the wheel. Letting go of the key sends `use_index_only <item>`.
 
 These configstrings came with protocol 2026 (see [[Networking]]).
 
