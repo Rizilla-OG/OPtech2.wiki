@@ -4,11 +4,11 @@ OpenTech2 has about 50 automated checks. Each one starts the real game (usually 
 
 ## Hidden windows (new in M3)
 
-A few checks need a real OpenGL or Vulkan window: the screenshot regression, the stress and texture maps, the
-test mod. With [gamescope](https://github.com/ValveSoftware/gamescope) installed they run inside a headless
-gamescope session (`tests/hidden_display.py`): the same GPU rendering, nothing on your desktop and nothing that
-steals your focus. `OPTECH2_SHOW_WINDOWS=1` shows them again; without gamescope they open as before. The
-screenshot references are taken this way (800x600, whatever your desktop's scaling).
+A few checks need a real OpenGL or Vulkan window: the screenshot comparison, the stress and texture maps, and
+the test mod. If [gamescope](https://github.com/ValveSoftware/gamescope) is installed, they run inside a hidden
+gamescope session (`tests/hidden_display.py`): the same GPU rendering, but nothing appears on your desktop or
+steals your focus. `OPTECH2_SHOW_WINDOWS=1` shows them again; without gamescope they open normal windows. The
+reference screenshots are taken this way too (800x600, regardless of your desktop's scaling).
 
 ## Running them
 
@@ -34,7 +34,7 @@ Checks keep their logs and screenshots in `build/<check>-check/`. They never tou
 
 ## The fixed clock
 
-Most checks run with `fixedtime 16667`: every frame moves the engine's clock on by exactly one 60 Hz tick, however long the frame really took. Scripted `delay` commands then land on the same game tick every run, and the game runs as fast as the machine can. Key presses follow the same clock. Checks that time real speed, or run a separate server next to the client, use the real clock.
+Most checks run with `fixedtime 16667`: every frame advances the engine's clock by exactly one 60 Hz tick (16667 microseconds), however long the frame really took. So scripted `delay` commands and key presses land on the same game tick every run, and the game runs as fast as the machine allows. Checks that measure real speed, or run a separate server next to the client, use the real clock instead.
 
 ## What's covered
 
@@ -73,11 +73,11 @@ Look at `tests/healthbars/healthbars_check.py` for a short one. The usual shape:
 ## Other tools
 
 - `tools/ci/run_cppcheck.sh` and `tools/ci/run_codeql.sh` run the CI's code scans locally.
-- The pre-commit hook runs cppcheck on the staged files and stops the commit on a finding (`OPTECH2_SKIP_CPPCHECK=1` skips it once). It uses cppcheck's normal level, a few seconds (`tools/ci/run_cppcheck.sh --quick`); CI and a plain `tools/ci/run_cppcheck.sh` use the exhaustive level, which takes minutes. Enable the hooks once per clone: `git config core.hooksPath .githooks`.
+- The pre-commit hook runs cppcheck on the files you're committing and stops the commit if it finds anything (`OPTECH2_SKIP_CPPCHECK=1` skips it once). It uses cppcheck's normal level, which takes a few seconds (`tools/ci/run_cppcheck.sh --quick`). CI and a plain `tools/ci/run_cppcheck.sh` use the exhaustive level, which takes minutes. Turn the hooks on once per clone: `git config core.hooksPath .githooks`.
 - `tools/nightly_check.sh` builds, runs every check and cppcheck, reads the GitHub CI and alert state, and writes a report to `build/nightly/`.
 - `tests/benchmark/benchmark.py` plays the stock demos and compares frame times with a saved baseline.
 - **Thread sanitizer (M3):** configure a second build with `-fsanitize=thread` in the C, C++ and linker flags
   (`cmake -S . -B build-tsan -DCMAKE_BUILD_TYPE=RelWithDebInfo -DVK_RENDERER=ON -DCMAKE_C_FLAGS=... `), run it
-  threaded with `TSAN_OPTIONS=log_path=...`, and read the reports. Reports whose memory and frames are all inside
-  libxcb, SDL or the GPU drivers are the libraries' own (they aren't instrumented); the engine had two real races,
-  both fixed.
+  threaded with `TSAN_OPTIONS=log_path=...`, and read the reports. Reports that happen entirely inside libxcb, SDL
+  or the GPU drivers come from those libraries (they aren't instrumented) and can be ignored. The engine itself had
+  two real race bugs, both fixed.

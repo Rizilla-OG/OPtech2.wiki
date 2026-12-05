@@ -98,9 +98,13 @@ happening: watching which file, compiling (and which tool), done in how long, or
 ## How it works
 
 The loop lives in the client (`client/editor/map_loop.cpp`) and runs every frame, with the editor open or
-closed. Twice a second it reads the `.map` file's modification time. When that changes, it starts the
-compilers one after another as separate processes (SDL's process functions), their output going to the
-log file, and checks each frame whether the current one has finished, so the game never waits. When light
-finishes, the new `.bsp` is copied to your user folder's `maps/`, the level is loaded again with
-`flushmap 1` (so the engine reads the new file instead of the copy it holds), and a second after the new
-level is up the game teleports you back to the spot it noted before the reload.
+closed:
+
+1. Twice a second it checks the `.map` file's modification time.
+2. When that changes, it runs the compilers one after another as separate processes (using SDL's process
+   functions), with their output going to the log file. Each frame it checks whether the current one has
+   finished, so the game never waits.
+3. When `light` finishes, the new `.bsp` is copied to your user folder's `maps/`.
+4. The level is loaded again with `flushmap 1`, so the engine reads the new file instead of the copy it
+   already holds.
+5. A second after the new level is up, the game teleports you back to the spot it noted before the reload.
