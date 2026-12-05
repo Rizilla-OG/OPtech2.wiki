@@ -8,16 +8,16 @@ OpenTech2 loads Quake II maps and Quake III maps:
 |---|---|
 | IBSP 38 | the stock Quake II format |
 | QBSP / XBSP | extended Quake II maps (bigger limits), as ericw-tools writes with `-qbism` |
-| BSPX | extra lumps, like decoupled lightmaps (a lightmap scale separate from the texture scale; GL3 draws them) |
+| BSPX | extra data in a map, like decoupled lightmaps (lightmap detail set per map instead of tied to the texture scale; OpenGL 3 draws them) |
 | IBSP 46 | Quake III maps |
 
 Quake 1, Hexen 2, Half-Life, Daikatana, SiN, Heretic II, Kingpin and Doom maps were removed.
 
-A `maps/<map>.ent` file replaces a map's entities (`sv_entfile 1`, the default). It can be any size.
+A `maps/<map>.ent` file replaces all of a map's entities (when `sv_entfile` is 1, the default). It can be any size.
 
 A `maps/<map>.edits` file changes a map's entities instead of replacing them: moves, deletes, adds and key changes, applied when the map loads (after any `.ent` file). The [[In-Game Editor]] writes it; that page describes the format.
 
-Maps with more than 256 areas fail with a clear message (more would overflow the network's area bits).
+Maps with more than 256 areas are refused with a clear message (the network can't describe more).
 
 ## Pack files
 
@@ -28,7 +28,7 @@ Quake II `.pak` and zip files (`.pk3`, `.pk2`, `.pkz`, and the re-release's `.kp
 | Format | Notes |
 |---|---|
 | MD2 | stock Quake II |
-| IQM (v2) | **the project's standard animated format.** Keeps its skeleton and blend weights, so it's skinned from its bones while drawing (`r_skeletalanimation 1`) and can take animation layers; every frame is also baked, for `r_skeletalanimation 0`. Each IQM animation becomes a frame group named after it. See [[Animation]]. An `.iqm` next to a stock model of the same name replaces it. Little-endian systems only. |
+| IQM (v2) | **The project's standard animated format.** It keeps its skeleton, so it's animated from its bones while drawing (`r_skeletalanimation 1`) and can use animation layers. Every frame is also pre-built as a plain mesh, for `r_skeletalanimation 0`. Each IQM animation becomes a frame group named after it. See [[Animation]]. An `.iqm` next to a stock model of the same name replaces it. Little-endian systems only (every PC and Mac today). |
 | MD5, MDR and others | from upstream |
 
 Every format shares one limit: **2048 vertices and 4096 triangles per model**.
@@ -39,7 +39,7 @@ Every format shares one limit: **2048 vertices and 4096 triangles per model**.
 
 A model can have a `.anim` file next to it (`models/foo/tris.anim` for `models/foo/tris.iqm`) with frame events (sounds and footsteps on frames, any model) and, for skeletal models, the joint where a second animation layer starts. See [[Animation]].
 
-`misc_physics_prop` places a loose object with any model, a `size`, `mass` and optional `health`, which tumbles, gets pushed, shot and blown around; exploding barrels (`misc_explobox`) behave the same way. See [[Physics]].
+`misc_physics_prop` places a loose object with any model, a `size`, `mass` and optional `health`. It tumbles, and can be pushed, shot and blown around; exploding barrels (`misc_explobox`) behave the same way. See [[Physics]].
 
 `python3 tools/install_test_content.py` installs an IQM showcase map, `optech2_iqm`, with still and looping models. `--extra model.iqm` adds your own.
 
@@ -70,13 +70,13 @@ True-color textures (PNG, TGA, JPG) load at their own size; no `.wal` file neede
 
 ## Speed with many entities
 
-- Doors, lifts and other pushers only test entities near their move, not every entity.
-- The server's area tree splits down to 256-unit cells, 8 levels deep (was always 4).
+- Doors, lifts and other moving brushes only check entities near their path, not every entity in the level.
+- The server's area tree (how it finds what's near what) splits down to 256-unit cells, up to 8 levels deep (was always 4).
 - The stress map (3823 entities: 300 soldiers, 500 spinning pillars, about 3000 items) is a check
   (`tests/maps/stress_check.py`): at least 60 fps, and a 60 Hz server frame inside its 16.7 ms.
 
-**Stress map over the milestones** (1280x720, vertical sync off, frame cap 1000; "frame" is the whole client
-frame, "render" what the main thread spends on drawing, the rest runs on the render thread from M3):
+**Stress map over the milestones** (1280x720, V-Sync off, frame cap 1000). The ms after the fps is the whole client
+frame; "Render" is the main thread's share of drawing (from M3 the rest runs on the render thread):
 
 | Build | Idle | Fight (300 soldiers) | Render (idle / fight) | Server frame (idle / fight) |
 |---|---|---|---|---|
@@ -87,9 +87,9 @@ frame, "render" what the main thread spends on drawing, the rest runs on the ren
 | **M3, OpenGL 3** | **908 fps, 0.46 ms** | **764 fps, 0.70 ms** | **0.27 / 0.27 ms** | 1.24 / 3.74 ms |
 | **M3, Vulkan** | **905 fps, 0.50 ms** | **716 fps, 1.10 ms** | **0.31 / 0.66 ms** | 1.24 / 3.75 ms |
 
-Idle, M3 sits near the frame cap. The server frame (the game logic of 300 soldiers) is the same; the drawing got
-three to four times cheaper. M1's fixes that got it from 14 fps: pushers only test entities near their move, a
-deeper area tree, and nearest-first packet entities (see the bullets above).
+Idle, M3 sits near the frame cap. The server frame (the game logic of 300 soldiers) stays the same; drawing got
+three to four times cheaper. What took M1 beyond 14 fps: moving brushes only checking nearby entities, a deeper
+area tree, and sending the nearest entities first (see the bullets above).
 
 ## Test maps
 

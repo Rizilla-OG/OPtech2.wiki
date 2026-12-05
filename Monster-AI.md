@@ -6,18 +6,18 @@ OpenTech2's monsters fight more like the re-release's than the 1997 game's. Most
 
 **Seeing and turning**
 - Monsters see in a wider cone: about 107° to each side (was 73°). Ambush monsters that haven't seen anyone yet keep a narrower one.
-- After first spotting you they wait 0.6 s before firing, plus 0.4 s on easy and 0.2 s on medium.
+- After first spotting you they wait 0.6 s before firing (1 s on easy, 0.8 s on medium).
 - They turn twice as fast when you're right next to them, so circle-strafing them forever doesn't work.
 - When they lose sight of you they turn toward where they're going instead of snapping round in one frame.
 - With a clear line to their goal they walk straight at it instead of zig-zagging along 8 fixed directions.
 
 **Hearing**
-- A monster checks for a player in plain sight before following noises, and keeps chasing a noise it can see. (In stock Quake II, firing every frame made monsters stand, hear the next shot and run, every other frame: the "dance in place" bug.)
+- A monster checks for a player in plain sight before following noises. (In stock Quake II, if you fired every frame, monsters kept switching between standing still and running toward the sound: the "dance in place" bug.)
 - At 60 Hz, a sound or sighting counts for a whole monster think (0.1 s), so they don't miss them. See [[Tick Rate]].
 
 **Clear shots** (`M_CheckClearShot`)
 
-Soldiers, gunners, infantry, gladiators, iron maidens, parasites, tanks and supertanks trace from each weapon's muzzle to your eyes or body before attacking, and only pick attacks that would reach you. With none, they keep moving. A soldier behind waist-high cover no longer fires into it. Ours also checks the line from the monster's middle to its muzzle, since the shot traces that too. `g_damagelog 1` logs every monster shot.
+Before attacking, soldiers, gunners, infantry, gladiators, iron maidens, parasites, tanks and supertanks check the line from each weapon's muzzle to your eyes or body, and only pick an attack that would reach you. If none would, they keep moving. So a soldier behind waist-high cover no longer fires into it. Ours also checks the line from the monster's middle to its muzzle, since the shot travels that way too. `g_damagelog 1` logs every monster shot.
 
 **Dodging** (`M_CheckDodge`)
 
@@ -25,7 +25,7 @@ Monsters that can dodge watch projectiles in flight within 512 units in front of
 - Soldier, gunner, infantry, medic, iron maiden and brain use a shared dodge with their duck and sidestep.
 - Lobbed grenades are only stepped away from, never ducked.
 - Ducks only for what hits within half a second; sidesteps less often on easy and normal.
-- A short rest after each dodge, and one skill roll per projectile (the re-release rolled again every think, so monsters dodged almost every shot).
+- A short rest after each dodge, and one skill-based roll per projectile (the re-release rolled again every think, so monsters dodged almost every shot).
 - A stray shot from another monster no longer makes it the dodger's enemy (that started infighting).
 
 `g_damagelog 1` logs every dodge.
@@ -71,7 +71,7 @@ See [[Quake II 64]] for the camera flags.
 
 ## Changing monsters without code
 
-Monster definition files can change health, gib health, mass, skin, size, damage and drop height, or make new monsters based on old ones. See [[Mod Folders and Definitions]].
+Monster definition files can change health, gib health, mass, skin, size, damage, speed, aggression, flinch delay and drop height, or make new monsters based on old ones. See [[Mod Folders and Definitions]].
 
 ## Testing
 
