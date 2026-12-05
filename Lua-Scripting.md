@@ -57,7 +57,7 @@ Newer functions, for working with monsters and time:
 |---|---|
 | `game.after(seconds, fn)` | runs `fn` once, later. `0` means the next server frame (1/60 s by default). Forgotten on a level change, not saved. Up to 1024 waiting. |
 | `game.monsters()` | entity numbers of every living monster |
-| `game.entity(n)` | a table: `classname`, `health`, `max_health`, `x`, `y`, `z`, `yaw`, `frame`, `player`, `monster`, `alive`, `enemy`. `nil` if the number isn't in use. |
+| `game.entity(n)` | a table: `classname`, `health`, `max_health`, `x`, `y`, `z`, `yaw`, `frame`, `player`, `monster`, `alive`, `enemy`, `physics`, `speed`. `nil` if the number isn't in use. |
 | `game.damage(n, amount)` | hurts a player or monster like lava does (armor, god mode and the damage events still count) |
 | `game.remove(n)` | removes a monster or item, no death |
 | `game.find(classname)` | entity numbers of every entity of that class |
@@ -83,7 +83,7 @@ end
 game.on("level_start", function() game.after(10, buff) end)
 ```
 
-`game.state(name)` gives you a table that lasts across level changes and is kept in save games. It holds numbers, strings, booleans and tables, up to 1 MB, and is read back as plain data (no code runs when it loads).
+`game.state(name)` gives you a table that survives level changes and is kept in save games. It holds numbers, strings, booleans and tables, up to 1 MB. It's loaded back as plain data, so no code runs when a save loads.
 
 ## The sandbox
 
@@ -91,7 +91,7 @@ Players install mods from strangers, so scripts can't touch files or the system:
 
 - no `io`, `os`, `package` or `debug`, no `require`, `dofile` or `loadfile`,
 - `load` takes Lua source only, never compiled bytecode,
-- one call is stopped after about 10 million instructions, so an endless loop can't freeze the game,
+- a single call is stopped after about 10 million instructions, so an endless loop can't freeze the game,
 - all scripts together get up to 64 MB of memory.
 
 An error prints `script error in ...` in the console and the game carries on.
@@ -127,5 +127,5 @@ game.on("zone_leave", function(zone, player)
 end)
 ```
 
-Give the trigger a `zone` key (`secret_lab`) or just a `targetname`. Using the trigger turns it on and
-off, and spawnflag 1 (Start off) keeps it off until something uses it.
+Give the trigger a `zone` key (`secret_lab`), or just a `targetname`. Triggering it turns it on and
+off; spawnflag 1 (Start off) keeps it off until something triggers it.

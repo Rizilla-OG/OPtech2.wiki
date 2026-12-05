@@ -37,9 +37,9 @@ Pages use the same `"key" "value"` blocks as map entities and the definition fil
 
 Item types: `slider`, `choice`, `toggle`, `action`, `field`, `bind`, `label`, `space`, and `list` (filled by a Lua function).
 
-**Disabled items (new in M3):** any item takes `disabled`, a condition written like `if`. While it holds, the
-item is shown dimmed and still selectable, but does nothing, and `disabled_status` replaces its help line to say
-why. The video menu uses it for options that can't work right now:
+**Disabled items (new in M3):** any item can take `disabled`, a condition written like `if`. While it's true,
+the item is dimmed: you can still select it, but it does nothing, and `disabled_status` replaces its help line to
+say why. The video menu uses this for options that can't work on your setup:
 
 ```
 {
@@ -52,14 +52,16 @@ why. The video menu uses it for options that can't work right now:
 }
 ```
 
-**Tabs (new in M3):** the page keys `tabs` (`label=page;label=page;...`), `tab_cvar` and `tab_lua` put tabs in
-the re-release look's top bar. TAB, the number keys and a click switch them: the tab's page goes into `tab_cvar`
-and the page script's `tab_lua` runs (with no `tab_lua`, the tab's page simply replaces this one). An item with
-`"if" "!styled"` shows only in the classic look, as the video pages' own "page" row does.
+**Tabs (new in M3):** three page keys put tabs in the re-release look's top bar:
 
-A tab whose page file isn't there is left out (checked as the page opens), so a page can name a tab that a mod
-may fill in. A `choice` with `"options" "$tabs"` lists the page's tabs as its top bar shows them: the classic
-look's "page" row.
+- `tabs`: the list, written `label=page;label=page;...`;
+- `tab_cvar`: when a tab is picked (TAB, a number key or a click), its page name goes into this cvar;
+- `tab_lua`: then this page script function runs. Without it, the tab's page simply replaces this one.
+
+A tab whose page file doesn't exist is hidden, so a page can list a tab that a mod may add later.
+
+The classic look has no top bar, so pages there use a "page" row instead: a `choice` with `"options" "$tabs"`
+(which lists the page's tabs) and `"if" "!styled"` (so it only shows in the classic look).
 
 **Key bindings (new in M3):** Options → key bindings has the re-release's binds in four tabs: **player**,
 **weapon** (including the weapon wheel and one key per weapon slot: pressing it again cycles the slot's
@@ -85,7 +87,7 @@ whose Lua opens the next page in place of this one and keeps the cursor on that 
 
 ## Lua on a page
 
-A page can come with `menus/<name>.lua`. It runs every time the page opens, in its own environment, inside the same sandbox as gameplay scripts but with tighter limits: 1,000,000 instructions per call and 16 MB.
+A page can come with `menus/<name>.lua`. It runs every time the page opens, with its own globals, in the same sandbox as gameplay scripts but with tighter limits: 1,000,000 instructions per call and 16 MB of memory.
 
 - `"type" "list" "source" "fn"`: `fn()` returns the entries (`label`, `command`, `status`, `action = function`, or a `type` to make a real slider, choice and so on).
 - `"lua" "fn"` on an action runs `fn()` when it's picked.

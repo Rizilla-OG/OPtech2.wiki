@@ -39,10 +39,10 @@ Hidden achievements show as **???** until you earn them.
 | `ACH_n64` | Sixty-Four | finish Quake II 64 |
 | `OT2_RAGDOLL_PHYSICS` | Ragdoll Physics | knock a physics prop or barrel 256 units with one explosion (OpenTech2 only) |
 
-The first thirteen come from the re-release's maps: the map that ends a unit or a campaign names one in its
-worldspawn `"achievement"` key (base2 for unit 1, ware2, security, mine3, fact1, power2, biggun, strike, boss2 for
-the ending, and the expansions' finales), and you earn it on the end-of-unit screen. So they need the re-release
-data; the names and descriptions are OpenTech2's. **Ragdoll Physics**
+The first thirteen come from the re-release's maps. The map that ends each unit or campaign names its
+achievement in the worldspawn `"achievement"` key (base2 for unit 1, then ware2, security, mine3, fact1, power2,
+biggun, strike, boss2 for the ending, and the expansions' finales). You earn it on the end-of-unit screen. So
+these need the re-release data. Their names and descriptions are OpenTech2's own. **Ragdoll Physics**
 uses OpenTech2's physics: throw a grenade or fire a rocket next to a loose prop (`misc_physics_prop`) or a
 barrel, and if it travels 256 units (bounces included, within five seconds) the player whose explosion did it
 earns it. Light props fly furthest.
@@ -96,9 +96,9 @@ An id no file defines is still earned and shown by its id, so a typo shows up in
 
 ## How it works
 
-The client keeps the list (`client/cl_achievements.c`): it reads each folder's definitions when the game folder
-changes, and when the server sends `svc_achievement` it marks the achievement earned, writes `achievements.txt`
-at once, plays `misc/secret.wav` and queues the popup. In multiplayer each player keeps their own: a
+The client keeps the list (`client/cl_achievements.c`). It reads each folder's definitions when the game folder
+changes. When the server sends `svc_achievement`, the client marks the achievement earned, saves
+`achievements.txt` right away, plays `misc/secret.wav` and queues the popup. In multiplayer each player keeps their own: a
 `target_achievement` or a unit's worldspawn achievement reaches everyone, `game.achievement` only that player. The page is a data menu page
 (`menus/achievements.menu` with `achievements.lua`, using `menu.achievements()`), so a mod can restyle it like
 any other page (see [[Data Menus]]).
