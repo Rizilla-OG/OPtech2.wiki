@@ -7,8 +7,7 @@ changes. Brushes (walls, floors, doors' shapes) aren't edited here: that stays
 in your map editor (TrenchBroom, J.A.C.K., NetRadiant).
 
 The editor works with every game: the stock game, mods, and re-release game
-libraries such as q2arpg. In the M2 download it needs the GL3 or GL4 renderer
-(`vid_renderer gl3`); M3 brings it to Vulkan.
+libraries such as q2arpg, on both the Vulkan and OpenGL 3 renderers.
 
 ![The editor open on base1: the main window and the Entities list on the left, the Entity window with a dead soldier's keys on the right, coloured boxes around the map's entities, and the move and turn gizmo on the picked soldier](images/editor_gizmo_inspector.png)
 
@@ -222,8 +221,12 @@ A few things to know:
   (from 0.9.12). Mods that don't still get the boxes, and Save and reload.
 
 For mod makers: the game library answers `OPtech2_GetExtension("optech2_edit")` with three functions:
-find the entity a map entity spawned as (map entities are numbered by their place in the level's
-entity text), spawn or respawn an entity from its keys, and remove one. See `optech2_edit_ext_t` in
+- find the entity that a map entity became (map entities are numbered by their place in the level's
+  entity text),
+- spawn or respawn an entity from its keys,
+- remove one.
+
+ See `optech2_edit_ext_t` in
 `common/header/optech2_ext.h`.
 
 ## Entity definitions (FGD files)
@@ -308,12 +311,14 @@ It looks like the entities in a map file. Each block is one edit:
 ```
 
 - `"edit"`: `change`, `delete` or `add`.
-- `change` and `delete` name the entity: `"entity"` is its number in the
-  map (the first entity, the world, is 0), `"was_classname"` and
-  `"was_origin"` its class and origin in the map. An edit is applied to that
-  number if the class (and origin) still match there; if the map was rebuilt
-  and the numbers moved, to the entity of that class at that origin. One that
-  matches nothing is skipped, with a message in the console.
+- `change` and `delete` say which entity they're for:
+  - `"entity"` is its number in the map (the first entity, the world, is 0);
+  - `"was_classname"` and `"was_origin"` are its class and origin in the map.
+
+  The edit goes to that number if the class (and origin) still match there. If
+  the map was rebuilt and the numbers moved, it goes to the entity of that class
+  at that origin instead. An edit that matches nothing is skipped, with a
+  message in the console.
 - `change` sets every other key it has; a key written `"-name" ""` removes
   that key.
 - `add` makes a new entity with its keys.
@@ -338,12 +343,12 @@ edits file is renamed `<map>.edits.baked` too.
 
 **Export into the map's source** (`editor_export <path to the .map file>`)
 puts the changes into your map's source file, for your map editor and
-compiler. It writes `<name>_edited.map` next to the source and doesn't change
-the source itself. Each compiled entity is found in the source by its class,
-in order (compilers keep the order; func_group and the like are left out),
-and checked by its origin. Only the keys that changed are written in, so the
-source keeps its brushes and any keys of its own. Added entities go at the
-end. The console says if a changed entity couldn't be found in the source.
+compiler. It writes `<name>_edited.map` next to the source and leaves the
+source itself alone. Each entity is matched to the source by its class, in
+order (compilers keep the order; func_group and the like are skipped), and
+checked by its origin. Only the keys that changed are written, so the source
+keeps its brushes and any keys of its own. Added entities go at the end. The
+console says if a changed entity couldn't be found in the source.
 
 ## Console commands
 
@@ -388,8 +393,7 @@ editor_reload
 
 The editor's windows are [Dear ImGui](https://github.com/ocornut/imgui) (v1.93.1, MIT license), bundled
 with the engine. The renderer draws them through two calls added to the renderer interface
-(`UITexture` and `DrawUITriangles`, renderer API 13), which GL3 and GL4 have in the M2 download;
-Vulkan gets them in M3.
+(`UITexture` and `DrawUITriangles`, renderer API 13), which Vulkan and OpenGL 3 both have.
 
 The boxes and the gizmo are drawn over the view in screen space. Picking casts a ray from the
 mouse through the view and takes the nearest box it hits (a point entity inside a brush entity
@@ -407,7 +411,6 @@ the compilers as separate processes, one after another, so the game never waits 
 
 ## Still to come
 
-- the editor on Vulkan (M3; GL1, GL4 and GLES3 retire in M3, and the software renderer stays only for tests)
 - monsters (not just players) in Lua zones
 - more box volume kinds as the game needs them
 
