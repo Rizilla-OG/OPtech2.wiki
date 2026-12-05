@@ -335,7 +335,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 
 | Cvar | Default | Flags | What it does |
 |---|---|---|---|
-| `vid_renderer` | `vk` | A | Which renderer: `vk` Vulkan (if it can't start, OpenGL 3, then software), `gl3` OpenGL 3.2, `soft` software (from M3 only for tests). The M2 download also has `gl4` OpenGL 4.6, `gles3` OpenGL ES 3 and `gl1` OpenGL 1.4, retired in M3: a setting naming one starts OpenGL 3. Needs `vid_restart`. |
+| `vid_renderer` | `vk` | A | Which renderer: `vk` Vulkan (if it can't start, OpenGL 3, then software), `gl3` OpenGL 3.2, `soft` software (only for tests since M3). The old `gl4`, `gles3` and `gl1` renderers were removed in M3: a setting naming one starts OpenGL 3. Needs `vid_restart`. |
 | `vid_fullscreen` | `2` | A | `0` window, `1` real fullscreen (changes the display mode; "exclusive" in the menu), `2` borderless fullscreen window (the default from M3). |
 | `r_mode` | `-2` | A | Resolution. `-1` uses `r_customwidth` and `r_customheight`, `-2` your desktop's size. See the list below. |
 | `r_customwidth`, `r_customheight` | `1024`, `768` | A | The resolution for `r_mode -1`. |
@@ -386,7 +386,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 |---|---|---|---|
 | `r_dynamic` | `1` | A | Dynamic lights light the world. |
 | `r_flashblend` | `0` | | Draw dynamic lights as glowing balls instead of lighting the world. |
-| `r_bloom` | `0` | A | Bloom glow on bright things (GL3, GL4). |
+| `r_bloom` | `0` | A | Bloom glow on bright things (OpenGL 3 only). |
 | `r_shadows` | `0` | A | Simple shadows under models. |
 | `r_fullbright` | `0` | | `1` draws everything fully lit. Needs `cheats`. |
 | `r_lightmap` | `0` | | `1` draws only the lighting, no textures. |
@@ -416,7 +416,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `r_videos_unfiltered` | `0` | A | `1` keeps videos pixel-sharp. |
 | `r_lerp_list` | `""` | A | Pictures to smooth even with `r_2D_unfiltered 1`. |
 | `r_nolerp_list` | (fonts, crosshairs) | A | Pictures never smoothed. Keep the defaults when adding to it. |
-| `r_palettedtextures` | `0` | A | GL1: use paletted textures if the driver has them. |
+| `r_palettedtextures` | `0` | A | Only the retired GL1 renderer used it (paletted textures, if the driver had them). |
 | `r_validation` | `0` | A | `1` checks loaded textures and models more strictly and reports problems. |
 
 ## OpenGL (all GL renderers)
@@ -457,7 +457,7 @@ OpenTech2 never downloads from a server running in the same game (it has the sam
 | `gl1_stereo_convergence` | `1` | A | Where the eyes meet. |
 | `gl1_stereo_anaglyph_colors` | `rc` | A | Glasses colors: `rc` red/cyan and others. |
 
-### OpenGL 3.2 / ES 3 (`gl3`, `gles3`)
+### OpenGL 3.2 (`gl3`)
 
 | Cvar | Default | Flags | What it does |
 |---|---|---|---|
@@ -698,4 +698,4 @@ Add up the numbers you want: `dmflags 1040` = 1024 + 16 (force respawn, instant 
 
 ## Internal
 
-These exist but aren't meant to be changed: `flushmap` (GL1: free the map's memory on every load), `vid_renderer` while the renderer starts, `version`, `dedicated`, `basedir`, `cddir`.
+These exist but aren't meant to be changed: `flushmap` (`1` reads the map file again on every load, even if a copy is held; the editor's bake and the TrenchBroom loop use it), `vid_renderer` while the renderer starts, `version`, `dedicated`, `basedir`, `cddir`.

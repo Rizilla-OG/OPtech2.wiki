@@ -258,8 +258,8 @@ The view works at any `r_renderscale` too (before 2026-12-04 it showed only the 
 `r_celshading 1` gives a comic book look on both renderers: dark outlines where the view's depth bends or
 jumps (models and world edges) and models lit in a few flat steps. `r_cel_outline` sets the line width
 (1.5 pixels), `r_cel_bands` the number of light steps (3). A game can turn it on by default in its own config.
-The outlines work with multisampling on too (on Vulkan since M3 preview 2; before that they were left out
-while multisampling was on, so the High and Ultra presets seemed to turn cel shading off).
+The outlines work with multisampling on too. (Before M3, Vulkan left them out while multisampling was on,
+so the High and Ultra presets seemed to turn cel shading off.)
 
 **Hand-drawn line work:** every part is its own setting, off when 0. `r_cel_outline` (outer edges) and
 `r_cel_creases` (corners where faces meet) set the two line widths; a thick outline with thin corner lines looks
