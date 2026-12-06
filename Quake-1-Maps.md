@@ -44,6 +44,29 @@ Quake 1's items are mapped to Quake II's with [[Mod Folders and Definitions|item
 | `weapon_lightning` | HyperBlaster |
 | `item_key1`, `item_key2` | Blue Key, Red Key |
 
+To show Quake 1's own models and play its pickup sounds, add `world_model`, `pickup_sound` and `rotate` to each block. The re-release has its items as `progs/<name>.md5mesh` (no `.mdl` for the ammo boxes), and naming `progs/<name>.mdl` finds them:
+
+```
+{
+"classname" "item_shells"
+"base" "ammo_shells"
+"world_model" "progs/shellssmall.mdl"
+"pickup_sound" "weapons/lock4.wav"
+"rotate" "0"
+}
+```
+
+| Item | Model | Sound |
+|---|---|---|
+| shells, spikes, rockets, cells | `shellssmall`, `nailssmall`, `rocketssmall`, `cellssmall` | `weapons/lock4.wav` |
+| the three armors | `armor` (one skin, so all three are green) | `items/armor1.wav` |
+| Quad, Pentagram, Ring, Biosuit | `quaddama`, `invulner`, `invisibl`, `suit` | `items/damage.wav`, `items/protect.wav`, `items/inv1.wav`, `items/suit.wav` |
+| Super Nailgun, Thunderbolt | `g_nail2`, `g_light` | `weapons/pkup.wav` |
+
+`rotate` is 1 where Quake 1 spun the item (its `.mdl` has the rotate flag), else 0. Big ammo boxes (spawnflag 1) still use the small model.
+
+![Quake 1 item models on e1m1](images/q1_item_models.png)
+
 The Nailgun (`weapon_nailgun`) becomes the ETF Rifle on its own, and `weapon_supershotgun`, `weapon_grenadelauncher`, `weapon_rocketlauncher` and `item_health` already have the same names in Quake II. For example:
 
 ```
