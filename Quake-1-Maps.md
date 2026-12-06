@@ -162,6 +162,7 @@ Items and monsters come from the definitions above. These have their own code in
 | `light_globe` | a glowing sprite |
 | `misc_explobox2` | an exploding barrel |
 | `func_door` | Quake II's door, with Quake 1's flags: 16 needs the silver key (`item_key1`), 8 the gold key (`item_key2`). Without it you're told "You need the silver key"; with it the key is used up and the door, with the halves touching it, opens and stays open. Flag 4 (Quake 1's "don't link") is dropped rather than read as Quake II's crusher. |
+| `trigger_teleport` | Rogue's teleporter. On Quake 1 maps monsters use it too (unless flag 1, players only), and firing a teleporter with a targetname sends the monsters already standing in it: Quake 1's teleport-in closets. They arrive facing the destination's angle. |
 | `func_door_secret` | Quake II's secret door, with Quake 1's flags: 1 open once (stays open), 2 first move left, 4 first move down, 16 shootable even with a targetname. `t_width` and `t_length` are not read (one door in e2m3 uses `t_length`). |
 | `item_sigil` | an episode's rune (spawnflags 1, 2, 4 or 8): kept from map to map, then fires its targets |
 | `func_episodegate` | a wall across a finished episode's way in, so it can't be played again |
