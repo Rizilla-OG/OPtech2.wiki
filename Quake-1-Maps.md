@@ -128,10 +128,17 @@ Items and monsters come from the definitions above. These have their own code in
 | `light_fluoro`, `light_fluorospark` | their hum and buzz (the light itself is in the lightmap) |
 | `light_globe` | a glowing sprite |
 | `misc_explobox2` | an exploding barrel |
-| `func_bossgate` | stays shut (runes aren't collected across maps yet) |
-| `func_episodegate` | removed (no episode is ever done) |
+| `item_sigil` | an episode's rune (spawnflags 1, 2, 4 or 8): kept from map to map, then fires its targets |
+| `func_episodegate` | a wall across a finished episode's way in, so it can't be played again |
+| `func_bossgate` | the gate to the end: a wall until you hold all four runes |
+| `info_player_start2` | where you start on the start map once you hold a rune |
+| `monster_boss` | a stand-in for Chthon: when the rune wakes him, the way out of e1m7 opens 3 seconds later |
 
-Removed quietly, as nothing here uses them: `air_bubbles`, `item_sigil`, `info_player_start2`, `event_lightning`, `misc_fireball`, `monster_boss` (Chthon) and `monster_oldone` (Shub-Niggurath). The two boss maps can't be finished yet.
+Removed quietly, as nothing here uses them: `air_bubbles`, `event_lightning`, `misc_fireball` and `monster_oldone` (Shub-Niggurath, so the last map can't be finished yet).
+
+### Runes
+
+As in Quake 1, the four runes are kept in four bits that last from map to map: the game's `serverflags`, the same bits Quake II uses for cross-level triggers. They're kept in saves and cleared when a new game starts (`map`, or New Game in the menu). Going to another map with `gamemap` keeps them.
 
 Quake 1 monsters with health missing from the map get Quake 1's: dog 25, knight 75, death knight 250, zombie 60.
 
@@ -139,7 +146,6 @@ Quake 1's worldspawn keys `wad`, `worldtype` and `mdl` are ignored without a war
 
 ## Not done yet
 
-- Runes, the start map's end gate and the episode doors.
 - The two bosses, Chthon (e1m7) and Shub-Niggurath (end).
 - Lava fireballs, bubbles, and the per-area water and sky sounds.
 - Quake 1 drew its lighting brighter than Quake II does, so maps can look a little darker than in Quake 1.
