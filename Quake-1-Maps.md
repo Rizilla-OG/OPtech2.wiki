@@ -132,9 +132,11 @@ Items and monsters come from the definitions above. These have their own code in
 | `func_episodegate` | a wall across a finished episode's way in, so it can't be played again |
 | `func_bossgate` | the gate to the end: a wall until you hold all four runes |
 | `info_player_start2` | where you start on the start map once you hold a rune |
-| `monster_boss` | a stand-in for Chthon: when the rune wakes him, the way out of e1m7 opens 3 seconds later |
+| `monster_boss` | Chthon: the rune wakes him; he rises and throws lava balls, and only the map's lightning hurts him (three hits, one on easy). He fires his targets as he sinks. |
+| `event_lightning` | with both electrodes (the doors that target `lightning`) in the same place, a bolt runs between them for a second; up, it hits Chthon |
+| `monster_oldone` | Shub-Niggurath: only a telefrag kills her. Then Quake 1's end message, and 10 seconds later a new game on the start map (runes cleared). |
 
-Removed quietly, as nothing here uses them: `air_bubbles`, `event_lightning`, `misc_fireball` and `monster_oldone` (Shub-Niggurath, so the last map can't be finished yet).
+Removed quietly, as nothing here uses them: `air_bubbles` and `misc_fireball`.
 
 ### Runes
 
@@ -146,6 +148,5 @@ Quake 1's worldspawn keys `wad`, `worldtype` and `mdl` are ignored without a war
 
 ## Not done yet
 
-- The two bosses, Chthon (e1m7) and Shub-Niggurath (end).
 - Lava fireballs, bubbles, and the per-area water and sky sounds.
 - Quake 1 drew its lighting brighter than Quake II does, so maps can look a little darker than in Quake 1.
