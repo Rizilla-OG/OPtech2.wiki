@@ -109,6 +109,7 @@ When the map loads, the engine turns it into a Quake II map in memory:
 - **Lighting.** Quake 1's grey lightmaps become colour ones, and faces keep their own light styles, so flickering and switchable lights work.
 - **Textures.** The textures inside the map are used. Faces with the `trigger` texture are hidden (Quake 1's game hid trigger brushes itself).
 - **Area sounds.** Quake 1 kept a water and a sky sound level for each leaf, and played them by where the player stood. They become looping `target_speaker`s added to the map's entities (after the map's own, so [[In-Game Editor|edits]] still find theirs): the loud leafs are grouped on a 384-unit grid, one speaker per cell at Quake 1's volume, at most 128 of each sound.
+- **Re-release models.** Where the re-release has a model as `progs/<name>.md5mesh` (the bosses, runes and others loaded from `progs/`), that one is used, with its skin `progs/<name>_00_00.lmp` and Quake 1's palette.
 - **Fog.** Worldspawn's `fog` key (`"density r g b"`, as the re-release's maps have) is used at Quake 1's scale.
 
 ## Quake 1 entities
@@ -143,6 +144,8 @@ Items and monsters come from the definitions above. These have their own code in
 ![Chthon rises, throws a lava ball, then sinks after the lightning](images/q1_chthon_fight.png)
 
 ![Shub-Niggurath's end message after the telefrag](images/q1_shub_end.png)
+
+![Shub-Niggurath and Chthon with the re-release's skins](images/q1_bosses_skins.png)
 
 ### Runes
 
