@@ -15,7 +15,7 @@ Make a mod folder for it, for example `quake1` in your OpenTech2 user folder (`~
 | Monster definitions | `quake1/defs/quake1.monsters` | the three monsters with other names (below) |
 | Monster models | `quake1/models/monsters/<name>/tris.mdl` | the Quake 1 monsters look for models at Quake II style paths: copy `progs/<model>.mdl` there (below) |
 | Projectile models | `quake1/models/proj/<name>/tris.mdl` | the same for their shots |
-| `models/entity.dat` | `quake1/models/entity.dat` | models for the zombie and the flames (below) |
+| `models/entity.dat` | `quake1/models/entity.dat` | models for the torches and flames (below) |
 
 Then start the game with:
 
