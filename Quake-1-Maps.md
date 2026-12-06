@@ -140,6 +140,10 @@ Items and monsters come from the definitions above. These have their own code in
 | `monster_oldone` | Shub-Niggurath: only a telefrag kills her. Then Quake 1's end message, and 10 seconds later a new game on the start map (runes cleared). |
 
 
+![Chthon rises, throws a lava ball, then sinks after the lightning](images/q1_chthon_fight.png)
+
+![Shub-Niggurath's end message after the telefrag](images/q1_shub_end.png)
+
 ### Runes
 
 As in Quake 1, the four runes are kept in four bits that last from map to map: the game's `serverflags`, the same bits Quake II uses for cross-level triggers. They're kept in saves and cleared when a new game starts (`map`, or New Game in the menu). Going to another map with `gamemap` keeps them.
