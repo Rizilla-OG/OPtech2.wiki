@@ -137,6 +137,9 @@ When the map loads, the engine turns it into a Quake II map in memory:
 - **Textures.** The textures inside the map are used. Faces with the `trigger` texture are hidden (Quake 1's game hid trigger brushes itself).
 - **Area sounds.** Quake 1 kept a water and a sky sound level for each leaf, and played them by where the player stood. They become looping `target_speaker`s added to the map's entities (after the map's own, so [[In-Game Editor|edits]] still find theirs): the loud leafs are grouped on a 384-unit grid, one speaker per cell at Quake 1's volume, at most 128 of each sound.
 - **Re-release models.** Where the re-release has a model as `progs/<name>.md5mesh` (the bosses, runes and others loaded from `progs/`), that one is used, with its skin `progs/<name>_00_00.lmp` and Quake 1's palette.
+- **Player speed.** The converter adds `"optech2_maptype" "quake1"` to the worldspawn. The game then moves players at Quake 1's speeds: running at 320 units a second (Quake II: 300) with friction 4 (Quake II: 6). The flag rides in the player state, so online clients predict the same movement. Everything else (jumping, crouching, swimming) stays Quake II's.
+
+  ![Speedometer (cl_showspeed 1): 320 on e1m1, 300 on base1](images/q1_run_speed.png)
 - **Fog.** Worldspawn's `fog` key (`"density r g b"`, as the re-release's maps have) is used at Quake 1's scale.
 
 ## Quake 1 entities
