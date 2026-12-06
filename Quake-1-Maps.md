@@ -117,15 +117,16 @@ For the re-release's smoother models, also copy `progs/<model>.md5mesh`, `progs/
 
 ![A re-release soldier and dog on e1m1](images/q1_hd_soldier.png)
 
-The zombie and the wall flames take their model from `models/entity.dat`, one line per classname: the classname, the model, then sizes and speeds, separated by commas (no comments or headings allowed):
+The wall torches and flames take their model from `models/entity.dat`, one line per classname, every value separated by `|` (lines starting `//` are comments). The columns are: classname, model, scale (x, y, z), entity type, mins (x, y, z), maxs (x, y, z), no shadow, solid, walk speed, run speed, speed, lighting, blending, target sequence, misc value, no mip, spawn sequence, description, colour (r, g, b), health, mass, damage, damage range, aim (x, y, z), gib type and gib health. For a flame only the first few matter:
 
 ```
-monster_zombie,models/monsters/zombie/tris.mdl,,0,0,0,0,0,-16,-16,-24,16,16,40,1 1 1,0,0,0,0,0,0,0,0,0,0,0,0,0
-light_torch_small_walltorch,progs/flame.mdl,,0,0,0,0,0,-10,-10,-20,10,10,20,1 1 1,0,0,0,0,0,0,0,0,0,0,0,0,0
-light_flame_large_yellow,progs/flame2.mdl,,0,0,0,0,0,-10,-10,-40,10,10,40,1 1 1,0,0,0,0,0,0,0,0,0,0,0,0,0
-light_flame_small_yellow,progs/flame2.mdl,,0,0,0,0,0,-10,-10,-12,12,12,18,1 1 1,0,0,0,0,0,0,0,0,0,0,0,0,0
-light_flame_small_white,progs/flame2.mdl,,0,0,0,0,0,-10,-10,-12,12,12,18,1 1 1,0,0,0,0,0,0,0,0,0,0,0,0,0
+light_torch_small_walltorch|progs/flame.mdl|1|1|1||-10|-10|-20|10|10|20||0|0|0|0|0|0||0|0||Quake 1 wall torch|0|0|0|0|0|0|0|0|0|0||0
+light_flame_large_yellow|progs/flame2.mdl|1|1|1||-10|-10|-40|10|10|40||0|0|0|0|0|0||0|0||Quake 1 large flame|0|0|0|0|0|0|0|0|0|0||0
+light_flame_small_yellow|progs/flame2.mdl|1|1|1||-10|-10|-12|12|12|18||0|0|0|0|0|0||0|0||Quake 1 small flame|0|0|0|0|0|0|0|0|0|0||0
+light_flame_small_white|progs/flame2.mdl|1|1|1||-10|-10|-12|12|12|18||0|0|0|0|0|0||0|0||Quake 1 small white flame|0|0|0|0|0|0|0|0|0|0||0
 ```
+
+The flames animate: `flame.mdl` has one animation, `flame2.mdl` two (the small flame, then the large one, which `light_flame_large_yellow` plays). The zombie needs no line; the game has it built in.
 
 ## How a Quake 1 map is converted
 
