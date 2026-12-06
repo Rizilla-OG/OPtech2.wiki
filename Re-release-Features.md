@@ -65,6 +65,11 @@ Re-release map entities our game understands, plus one of our own:
 | `trigger_safe_fall` | a player who touches it while in the air takes no damage on the next landing, and monsters don't hear it (Quake II PSX) |
 | `info_nav_lock` | when fired, locks or unlocks the doors it targets for navigation: monster paths avoid a locked door (see [[Monster Navigation]]) |
 | monster keys | `healthtarget` (see above) and `itemtarget` (fired when the item the monster drops is picked up) |
+| power armor keys | any monster: `power_armor_type` (0 none, 1 power screen, 2 power shield) and `power_armor_power` (its cells) replace what it normally has. Call of the Machine uses them on 17 maps: tank commanders with a screen, Gladiators with none, and so on |
+| `reinforcements`, `monster_slots` | medic commander and carrier: what they summon, as `classname strength;classname strength` (`monster_soldier_ss 2`, `monster_stalker 1`), and how much strength they may summon in all (more on hard: up to twice). Each summon picks a few that fit the slots left, mostly one. Without the key they summon the classic way |
+| `item_legacy_head` | a secret item: +5 maximum health (Call of the Machine's secret level) |
+| `trigger_relay` key `crosslevel_flags` | it only fires once every one of those unit flags is set (`target_crosslevel_trigger`) |
+| worldspawn keys | `instantitems 1` (powerups are used the moment you pick them up; always on Quake II 64 maps), `loop_count` (music loop count, passed to the client), `hub_map`, `no_grapple` (CTF players don't get the grapple), `mapversion` (a compiler stamp, ignored) |
 | mover keys | `noise_start`, `noise_middle`, `noise_end` replace a door's, lift's or train's sounds; "" or "0" silences one |
 | any entity | `alpha` (0 to 1, see-through) |
 
@@ -74,6 +79,14 @@ game library, so its maps run on our game: all 20 of its single player maps load
 ![A red boss health bar at the top of the screen, about half full, with "Test Tank" over it](images/rr_boss_healthbar.png)
 
 *A boss bar after the tank lost about half its health.*
+
+![The carrier flying over Call of the Machine's arena, two stalkers it summoned scuttling on the ground below](images/m4_cotm_carrier_stalkers.png)
+
+*mgu4m3's carrier with its map's `reinforcements` key: it summons stalkers instead of flyers.*
+
+![Shadow guards and a hyperblaster soldier a medic commander summoned, standing in base1](images/m4_cotm_commander_reinforcements.png)
+
+*A medic commander given `monster_soldier_ss 2;monster_soldier_hypergun 1` summons only those (the haze is god mode being shot at).*
 
 ## More screenshots
 

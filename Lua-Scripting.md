@@ -57,7 +57,7 @@ Newer functions, for working with monsters and time:
 |---|---|
 | `game.after(seconds, fn)` | runs `fn` once, later. `0` means the next server frame (1/60 s by default). Forgotten on a level change, not saved. Up to 1024 waiting. |
 | `game.monsters()` | entity numbers of every living monster |
-| `game.entity(n)` | a table: `classname`, `health`, `max_health`, `x`, `y`, `z`, `yaw`, `frame`, `player`, `monster`, `alive`, `enemy`, `physics`, `speed`. `nil` if the number isn't in use. |
+| `game.entity(n)` | a table: `classname`, `health`, `max_health`, `x`, `y`, `z`, `yaw`, `frame`, `player`, `monster`, `alive`, `enemy`, `physics`, `speed`, and for monsters `power_armor` (`"none"`, `"screen"`, `"shield"`) and `power_armor_power`. `nil` if the number isn't in use. |
 | `game.damage(n, amount)` | hurts a player or monster like lava does (armor, god mode and the damage events still count) |
 | `game.remove(n)` | removes a monster or item, no death |
 | `game.find(classname)` | entity numbers of every entity of that class |

@@ -32,6 +32,7 @@ The **Hornet** (`monster_boss2` with spawnflag 8) fires its hyperblaster from al
 
 ## Everything else
 
+- **Instant items**: powerups are used the moment you pick them up, as on the N64.
 - **Light styles 12-14**: the re-release's extra light styles. q64/complex uses them and used to crash on load without them.
 - **`misc_flare`**: glowing flares in the map, drawn by the game library.
 - **Center messages**: quick ones (the "5... 4... 3..." countdown) now replace each other right away instead of waiting in line. Messages sent at the same moment still queue, so none is lost.
