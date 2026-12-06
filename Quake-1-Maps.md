@@ -161,6 +161,7 @@ Items and monsters come from the definitions above. These have their own code in
 | `light_fluoro`, `light_fluorospark` | their hum and buzz (the light itself is in the lightmap) |
 | `light_globe` | a glowing sprite |
 | `misc_explobox2` | an exploding barrel |
+| `func_door_secret` | Quake II's secret door, with Quake 1's flags: 1 open once (stays open), 2 first move left, 4 first move down, 16 shootable even with a targetname. `t_width` and `t_length` are not read (one door in e2m3 uses `t_length`). |
 | `item_sigil` | an episode's rune (spawnflags 1, 2, 4 or 8): kept from map to map, then fires its targets |
 | `func_episodegate` | a wall across a finished episode's way in, so it can't be played again |
 | `func_bossgate` | the gate to the end: a wall until you hold all four runes |
