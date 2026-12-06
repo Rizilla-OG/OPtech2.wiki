@@ -76,6 +76,8 @@ The Nailgun (`weapon_nailgun`) becomes the ETF Rifle on its own, and `weapon_sup
 }
 ```
 
+Quake 1 measured an item's box from its origin up (health and ammo from a corner of a 32 unit box), Quake II centres it. On Quake 1 maps items are moved so Quake II's box covers the same space, then dropped to the floor. An item that still starts inside a wall tries the map's own spot, and if that fails too it stays where the map put it, so no item is lost.
+
 ### Monsters
 
 OpenTech2's game has Quake 1's monsters built in. Most already have their Quake 1 names; three need a monster definition:
