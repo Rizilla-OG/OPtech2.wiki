@@ -90,6 +90,10 @@ The built-in Quake 1 monsters load `models/monsters/<name>/tris.md2`. The game a
 
 A monster whose model is missing shows as a white diamond.
 
+For the re-release's smoother models, also copy `progs/<model>.md5mesh`, `progs/<model>.md5anim` and the skin `progs/<model>_00_00.lmp` into the same folder as `tris.md5mesh`, `tris.md5anim` and `tris_00_00.lmp`. The game prefers them to the `.mdl`. Their frames are the same, so the monsters animate the same way.
+
+![A re-release soldier and dog on e1m1](images/q1_hd_soldier.png)
+
 The zombie and the wall flames take their model from `models/entity.dat`, one line per classname: the classname, the model, then sizes and speeds, separated by commas (no comments or headings allowed):
 
 ```
