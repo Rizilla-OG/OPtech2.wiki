@@ -9,6 +9,7 @@
 - [[Health Bars]]
 - [[Re-release Features]]
 - [[Quake II 64]]
+- [[Quake 1 Maps]]
 - [[Saves]]
 - [[Achievements]]
 

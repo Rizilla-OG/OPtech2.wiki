@@ -569,6 +569,7 @@ Vulkan only uses the first 32 dynamic lights; see [[Known Quirks]].
 | `sv_maplist` | `""` | | Maps to cycle through in deathmatch: `"q2dm1 q2dm2 q2dm3"`. |
 | `sv_noreload` | `0` | | `1` doesn't reload the level when going back to it in single player. |
 | `sv_entfile` | `1` | A | Read `maps/<map>.ent` files, which replace a map's entities. |
+| `cm_quake1maps` | `0` | A | `1` loads Quake 1 maps (BSP 29), played with Quake II's gameplay. Off, they're refused with a message. See [[Quake 1 Maps]]. |
 | `sv_airaccelerate` | `0` | | Air control. `0` is stock Quake II; higher lets you steer in the air. |
 | `sv_gravity` | `800` | | Gravity. |
 | `sv_maxvelocity` | `2000` | | Top speed of anything. |

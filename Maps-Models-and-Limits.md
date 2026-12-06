@@ -11,7 +11,7 @@ OpenTech2 loads Quake II maps and Quake III maps:
 | BSPX | extra data in a map, like decoupled lightmaps (lightmap detail set per map instead of tied to the texture scale; OpenGL 3 draws them) |
 | IBSP 46 | Quake III maps |
 
-Quake 1, Hexen 2, Half-Life, Daikatana, SiN, Heretic II, Kingpin and Doom maps were removed.
+Quake 1 maps (BSP 29) load when `cm_quake1maps` is 1, converted to Quake II maps as they load: see [[Quake 1 Maps]]. Hexen 2, Half-Life, Daikatana, SiN, Heretic II, Kingpin and Doom maps were removed.
 
 A `maps/<map>.ent` file replaces all of a map's entities (when `sv_entfile` is 1, the default). It can be any size.
 

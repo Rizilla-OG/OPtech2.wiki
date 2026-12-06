@@ -1,0 +1,145 @@
+# Quake 1 maps
+
+OpenTech2 can load Quake 1 maps (the BSP 29 format) and play them with Quake II's gameplay: Quake II's player, weapons and physics, with Quake 1's monsters, items and level layout. It's off by default and meant for tinkering; nothing ships with it. You need your own copy of Quake (the re-release from Steam or GOG works).
+
+Turn it on with `cm_quake1maps 1`. With it off, a Quake 1 map is refused with the message "Quake 1 map: set cm_quake1maps 1 to load it", and every other map is untouched.
+
+## Setting up a Quake 1 folder
+
+Make a mod folder for it, for example `quake1` in your OpenTech2 user folder (`~/.local/share/OpenTech2/quake1` on Linux), and put these in it:
+
+| What | Where | Why |
+|---|---|---|
+| Quake's `pak0.pak` | `quake1/pak0.pak` (a copy or a link to the re-release's `id1/pak0.pak`) | the maps, textures, sounds and models |
+| Item definitions | `quake1/defs/quake1.items` | Quake 1 item names as Quake II items (below) |
+| Monster definitions | `quake1/defs/quake1.monsters` | the three monsters with other names (below) |
+| Monster models | `quake1/models/monsters/<name>/tris.mdl` | the Quake 1 monsters look for models at Quake II style paths: copy `progs/<model>.mdl` there (below) |
+| Projectile models | `quake1/models/proj/<name>/tris.mdl` | the same for their shots |
+| `models/entity.dat` | `quake1/models/entity.dat` | models for the zombie and the flames (below) |
+
+Then start the game with:
+
+```
+OpenTech2 +set game quake1 +set cm_quake1maps 1 +map start
+```
+
+`start` is Quake 1's start map with its skill halls and episode doors; `e1m1` is the first map of the first episode.
+
+### Items
+
+Quake 1's items are mapped to Quake II's with [[Mod Folders and Definitions|item definitions]], each a block with a new classname and a `"base"`:
+
+| Quake 1 | Quake II |
+|---|---|
+| `item_shells` | Shells |
+| `item_spikes` | Bullets |
+| `item_rockets` | Rockets |
+| `item_cells` | Cells |
+| `item_armor1`, `item_armor2`, `item_armorInv` | Jacket, Combat and Body Armor |
+| `item_artifact_super_damage` | Quad Damage |
+| `item_artifact_invulnerability` | Invulnerability |
+| `item_artifact_envirosuit` | Environment Suit |
+| `item_artifact_invisibility` | Invisibility |
+| `weapon_supernailgun` | Chaingun |
+| `weapon_lightning` | HyperBlaster |
+| `item_key1`, `item_key2` | Blue Key, Red Key |
+
+The Nailgun (`weapon_nailgun`) becomes the ETF Rifle on its own, and `weapon_supershotgun`, `weapon_grenadelauncher`, `weapon_rocketlauncher` and `item_health` already have the same names in Quake II. For example:
+
+```
+{
+"classname" "item_spikes"
+"base" "ammo_bullets"
+}
+```
+
+### Monsters
+
+OpenTech2's game has Quake 1's monsters built in. Most already have their Quake 1 names; three need a monster definition:
+
+| Quake 1 | Built-in monster |
+|---|---|
+| `monster_demon1` (Fiend) | `monster_demon` |
+| `monster_hell_knight` (Death Knight) | `monster_hknight` |
+| `monster_fish` (Rotfish) | `monster_flipper` |
+
+### Models
+
+The built-in Quake 1 monsters load `models/monsters/<name>/tris.md2`. The game also takes a `.mdl` at the same path, so Quake 1's own models work when copied there:
+
+| Path in the folder | Quake 1 model |
+|---|---|
+| `models/monsters/army/tris.mdl` | `progs/soldier.mdl` |
+| `models/monsters/dog/tris.mdl` | `progs/dog.mdl` |
+| `models/monsters/demon/tris.mdl` | `progs/demon.mdl` |
+| `models/monsters/enforcer/tris.mdl` | `progs/enforcer.mdl` |
+| `models/monsters/hknight/tris.mdl` | `progs/hknight.mdl` |
+| `models/monsters/knight/tris.mdl` | `progs/knight.mdl` |
+| `models/monsters/ogre/tris.mdl` | `progs/ogre.mdl` |
+| `models/monsters/rotfish/tris.mdl` | `progs/fish.mdl` |
+| `models/monsters/shalrath/tris.mdl` | `progs/shalrath.mdl` |
+| `models/monsters/shambler/tris.mdl` | `progs/shambler.mdl` |
+| `models/monsters/tarbaby/tris.mdl` | `progs/tarbaby.mdl` |
+| `models/monsters/wizard/tris.mdl` | `progs/wizard.mdl` |
+| `models/monsters/zombie/tris.mdl` | `progs/zombie.mdl` |
+| `models/monsters/objects/laser/tris.mdl` | `progs/laser.mdl` |
+| `models/proj/fireball/tris.mdl` | `progs/lavaball.mdl` |
+| `models/proj/lightning/tris.mdl` | `progs/bolt.mdl` |
+| `models/proj/pod/tris.mdl` | `progs/v_spike.mdl` |
+| `models/proj/spit/tris.mdl` | `progs/w_spike.mdl` |
+
+A monster whose model is missing shows as a white diamond.
+
+The zombie and the wall flames take their model from `models/entity.dat`, one line per classname: the classname, the model, then sizes and speeds, separated by commas (no comments or headings allowed):
+
+```
+monster_zombie,models/monsters/zombie/tris.mdl,,0,0,0,0,0,-16,-16,-24,16,16,40,1 1 1,0,0,0,0,0,0,0,0,0,0,0,0,0
+light_torch_small_walltorch,progs/flame.mdl,,0,0,0,0,0,-10,-10,-20,10,10,20,1 1 1,0,0,0,0,0,0,0,0,0,0,0,0,0
+light_flame_large_yellow,progs/flame2.mdl,,0,0,0,0,0,-10,-10,-40,10,10,40,1 1 1,0,0,0,0,0,0,0,0,0,0,0,0,0
+light_flame_small_yellow,progs/flame2.mdl,,0,0,0,0,0,-10,-10,-12,12,12,18,1 1 1,0,0,0,0,0,0,0,0,0,0,0,0,0
+light_flame_small_white,progs/flame2.mdl,,0,0,0,0,0,-10,-10,-12,12,12,18,1 1 1,0,0,0,0,0,0,0,0,0,0,0,0,0
+```
+
+## How a Quake 1 map is converted
+
+When the map loads, the engine turns it into a Quake II map in memory:
+
+- **Collision.** Quake 1 maps have no brushes (Quake II's solid shapes); they only have the BSP tree. Each solid or liquid leaf of the tree becomes a brush (the space the tree's planes cut out for it, boxed to the map's bounds), so players, monsters, physics and the [[Monster Navigation|navigation mesh]] collide with the world. Sky counts as solid, as in Quake 1.
+- **Visibility.** Quake 1's visibility becomes Quake II's: each leaf is a cluster, with what it sees (its PVS) and what it hears (its PHS, everything the places it sees can see). Monsters only see and hear what's near them, and the renderer skips what can't be seen. A map compiled without visibility sees and hears everything.
+- **Lighting.** Quake 1's grey lightmaps become colour ones, and faces keep their own light styles, so flickering and switchable lights work.
+- **Textures.** The textures inside the map are used. Faces with the `trigger` texture are hidden (Quake 1's game hid trigger brushes itself).
+- **Fog.** Worldspawn's `fog` key (`"density r g b"`, as the re-release's maps have) is used at Quake 1's scale.
+
+## Quake 1 entities
+
+Items and monsters come from the definitions above. These have their own code in the game (`g_quake1.c`):
+
+| Entity | What it does here |
+|---|---|
+| `trigger_changelevel` | goes to the map in its `map` key, with the end-of-level screen |
+| `info_intermission` | the camera spot for that screen |
+| `trigger_secret` | counts as a found secret, with Quake 1's message and sound |
+| `trigger_setskill` | sets `skill` (the start map's skill halls) |
+| `trigger_onlyregistered` | a plain trigger (the whole game is there) |
+| `func_illusionary` | a wall you can walk through |
+| `trap_spikeshooter` | fires a blaster bolt when triggered (spawnflag 2 a laser) |
+| `item_weapon` | an old ammo box: rockets, bullets or shells by spawnflags |
+| `ambient_drip`, `ambient_drone`, `ambient_comp_hum`, `ambient_swamp1`, `ambient_swamp2`, `ambient_suck_wind` | looping sounds |
+| `light_fluoro`, `light_fluorospark` | their hum and buzz (the light itself is in the lightmap) |
+| `light_globe` | a glowing sprite |
+| `misc_explobox2` | an exploding barrel |
+| `func_bossgate` | stays shut (runes aren't collected across maps yet) |
+| `func_episodegate` | removed (no episode is ever done) |
+
+Removed quietly, as nothing here uses them: `air_bubbles`, `item_sigil`, `info_player_start2`, `event_lightning`, `misc_fireball`, `monster_boss` (Chthon) and `monster_oldone` (Shub-Niggurath). The two boss maps can't be finished yet.
+
+Quake 1 monsters with health missing from the map get Quake 1's: dog 25, knight 75, death knight 250, zombie 60.
+
+Quake 1's worldspawn keys `wad`, `worldtype` and `mdl` are ignored without a warning.
+
+## Not done yet
+
+- Runes, the start map's end gate and the episode doors.
+- The two bosses, Chthon (e1m7) and Shub-Niggurath (end).
+- Lava fireballs, bubbles, and the per-area water and sky sounds.
+- Quake 1 drew its lighting brighter than Quake II does, so maps can look a little darker than in Quake 1.
