@@ -108,6 +108,7 @@ When the map loads, the engine turns it into a Quake II map in memory:
 - **Visibility.** Quake 1's visibility becomes Quake II's: each leaf is a cluster, with what it sees (its PVS) and what it hears (its PHS, everything the places it sees can see). Monsters only see and hear what's near them, and the renderer skips what can't be seen. A map compiled without visibility sees and hears everything.
 - **Lighting.** Quake 1's grey lightmaps become colour ones, and faces keep their own light styles, so flickering and switchable lights work.
 - **Textures.** The textures inside the map are used. Faces with the `trigger` texture are hidden (Quake 1's game hid trigger brushes itself).
+- **Area sounds.** Quake 1 kept a water and a sky sound level for each leaf, and played them by where the player stood. They become looping `target_speaker`s added to the map's entities (after the map's own, so [[In-Game Editor|edits]] still find theirs): the loud leafs are grouped on a 384-unit grid, one speaker per cell at Quake 1's volume, at most 128 of each sound.
 - **Fog.** Worldspawn's `fog` key (`"density r g b"`, as the re-release's maps have) is used at Quake 1's scale.
 
 ## Quake 1 entities
@@ -149,5 +150,4 @@ Quake 1's worldspawn keys `wad`, `worldtype` and `mdl` are ignored without a war
 
 ## Not done yet
 
-- The per-area water and sky sounds (Quake 1 played them by leaf).
 - Quake 1 drew its lighting brighter than Quake II does, so maps can look a little darker than in Quake 1.
