@@ -51,6 +51,7 @@ Most checks run with `fixedtime 16667`: every frame advances the engine's clock 
 | Animation | `anim-layers` (a skeletal model's second animation, whole body and from a joint; frame events) |
 | Physics | `physics` (gibs land and settle, get shoved and blown around, survive a save; props and barrels; a crate riding a moving train; `g_physics 0`) |
 | Editor | `map-edits` (an edits file moves, deletes and adds entities; the same after `editor_bake`, in a fresh run from the baked map, and from `editor_export`'s `.ent`), `live-edit` (changes reach the running level), `editor-tools` (picking several, nudge, drop, copy, link, grid, undo), `box-volumes` (a `trigger_hurt` box hurts at once and after a reload), `spawn-zone` (zones keep their count alive and stop at their total), `lua-zone` (`zone_enter` and `zone_leave` reach a script), `map-loop` (saving a `.map` compiles and reloads it, fast and full, with the player put back; real clock) |
+| Stock maps | `spawns` (every map of the classic data, The Reckoning and Ground Zero, and the re-release data loads on the dedicated server and spawns; its "no spawn function" and "is not a field" warnings must match the saved list in `tests/maps/spawn_baseline.json`, about 15 seconds) |
 | Re-release entities | `rr-entities` (a boss health bar shows, shrinks after a hit and goes away after its delay; a health relay waits for half health, then fires) |
 | Monsters | `clear-shot`, `dodging`, `monster-attacks` |
 | Navigation | `navigation`, `monster-nav`, `ledge-drops`, `jumps`, `leaps`, `ladders`, `lifts`, `door-locks` (a locked door's doorway is left out of paths until info_nav_lock unlocks it) |
@@ -69,6 +70,14 @@ Look at `tests/healthbars/healthbars_check.py` for a short one. The usual shape:
 4. add it to the list in `tests/run_all.py`.
 
 `g_monster_freeze 1` keeps monsters still, `god` and `notarget` keep the player safe, and `teleport` puts the player somewhere exact.
+
+## The spawn baseline
+
+`tests/maps/spawn_check.py` loads every stock map (about 330) and collects the entity warnings each one prints. Some are the maps' own (light `mangle` keys, dev maps in `old/` and `test/`), some are things our game doesn't do yet (Call of the Machine's monster power armor, `loop_count`, reinforcements). They're saved in `tests/maps/spawn_baseline.json`.
+
+- A warning that isn't in the list fails the check: something that used to spawn doesn't any more.
+- A listed warning that's gone is printed as a note: something got fixed. Run `python3 tests/maps/spawn_check.py --update` and commit the new list.
+- `--data classic` or `--data rerelease` runs one data set; logs land in `build/spawn-check/`.
 
 ## Other tools
 
