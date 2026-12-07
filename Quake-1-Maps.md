@@ -6,6 +6,22 @@ Turn it on with `cm_quake1maps 1`. With it off, a Quake 1 map is refused with th
 
 ## Setting up a Quake 1 folder
 
+The quick way: run the setup script from the engine's source folder. It finds Quake (Steam or GOG, the re-release or the original), links its paks and soundtrack into a `quake1` folder in your OpenTech2 user folder, copies the monster and projectile models where the game looks for them (with the re-release's HD models when you have them), and writes the item and monster definitions and `entity.dat`:
+
+```
+python3 tools/setup_quake1.py
+```
+
+If it can't find Quake, point at it with `--quake "<Quake's folder>"`. `--dest <folder>` picks another place for the `quake1` folder, `--copy` copies the paks and music instead of linking them (it copies anyway where links can't be made), and `--force` replaces definition files you already have (the old ones are kept as `.bak`). Running it again is safe: it keeps your definition files unless you add `--force`.
+
+Then start the game with:
+
+```
+OpenTech2 +set game quake1 +set cm_quake1maps 1 +map start
+```
+
+The rest of this section is what the script does, for doing it by hand or changing it.
+
 Make a mod folder for it, for example `quake1` in your OpenTech2 user folder (`~/.local/share/OpenTech2/quake1` on Linux), and put these in it:
 
 | What | Where | Why |
