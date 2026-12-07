@@ -1,6 +1,6 @@
 # Quake 1 maps
 
-OpenTech2 can load Quake 1 maps (the BSP 29 format) and play them with Quake II's gameplay: Quake II's player, weapons and physics, with Quake 1's monsters, items and level layout. It's off by default and meant for tinkering; nothing ships with it. You need your own copy of Quake (the re-release from Steam or GOG works).
+OpenTech2 can load Quake 1 maps (the BSP 29 format) and play them with Quake II's gameplay: Quake II's player, weapons and physics, with Quake 1's monsters, items and level layout. It's off by default, and you need your own copy of Quake (the re-release from Steam or GOG works); none of Quake's data ships with OpenTech2. It isn't in a release yet: build from `main`. The project page has an overview: [Quake 1 maps](https://rizilla-og.github.io/OPtech2/quake1.html).
 
 Turn it on with `cm_quake1maps 1`. With it off, a Quake 1 map is refused with the message "Quake 1 map: set cm_quake1maps 1 to load it", and every other map is untouched.
 
